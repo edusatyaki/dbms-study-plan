@@ -4,208 +4,211 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>DBMS 7-Day Plan</title>
-<meta name="description" content="Seven-day DBMS plan for the RU23 cohort: Data World slides first, then the day's assignment, with a track for each student.">
+<meta name="description" content="Seven-day DBMS plan for the RU23 cohort: Data World slides in the middle, the day's assignment on the right, and your plan on the left.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Mona+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
 :root{
-  --paper:#fbfaf7; --card:#ffffff; --ink:#1f2328; --muted:#5d6470; --faint:#8a909a;
-  --rule:#e3e0d8; --accent:#2f5d8a; --accent-soft:#eaf0f6; --warn:#8a5a14; --warn-soft:#f8f1e4;
-  --ok:#2f6b45;
+  --side:#16191d; --side-2:#1f2329; --side-ink:#ffffff; --side-muted:#b2b9c7; --side-rule:#2c3138;
+  --paper:#ffffff; --panel:#f5f7fa; --card:#ffffff; --ink:#16191d; --muted:#5b6271; --faint:#8b93a3;
+  --rule:#e3e7ee; --blue:#0673f9; --blue-dark:#0a66c2; --blue-soft:#eaf3ff; --sky:#7bacea;
+  --amber:#f5a623; --amber-ink:#a86a00; --amber-soft:#fff5e3; --green:#007a51; --green-soft:#e6f4ee;
+  --radius:12px;
 }
 @media (prefers-color-scheme: dark){
   :root:not([data-theme="light"]){
-    --paper:#16181b; --card:#1d2024; --ink:#e7e5e0; --muted:#a8adb5; --faint:#7d838c;
-    --rule:#30343a; --accent:#8db4dc; --accent-soft:#1f2a36; --warn:#e0b66a; --warn-soft:#2b2418; --ok:#7cc495;
+    --paper:#111418; --panel:#0c0f12; --card:#1a1e24; --ink:#eef1f5; --muted:#a3abb9; --faint:#7c8595;
+    --rule:#2a3038; --blue:#4d9bff; --blue-dark:#7bacea; --blue-soft:#132338; --amber-ink:#f5b94a; --amber-soft:#2a2012;
+    --green:#4cc38a; --green-soft:#10261c; --side:#0b0d10; --side-2:#15181d; --side-rule:#23272e;
   }
 }
 :root[data-theme="dark"]{
-  --paper:#16181b; --card:#1d2024; --ink:#e7e5e0; --muted:#a8adb5; --faint:#7d838c;
-  --rule:#30343a; --accent:#8db4dc; --accent-soft:#1f2a36; --warn:#e0b66a; --warn-soft:#2b2418; --ok:#7cc495;
+  --paper:#111418; --panel:#0c0f12; --card:#1a1e24; --ink:#eef1f5; --muted:#a3abb9; --faint:#7c8595;
+  --rule:#2a3038; --blue:#4d9bff; --blue-dark:#7bacea; --blue-soft:#132338; --amber-ink:#f5b94a; --amber-soft:#2a2012;
+  --green:#4cc38a; --green-soft:#10261c; --side:#0b0d10; --side-2:#15181d; --side-rule:#23272e;
 }
 *{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 "IBM Plex Sans",system-ui,sans-serif}
-a{color:var(--accent)}
-.wrap{max-width:880px;margin:0 auto;padding:0 16px}
-header.top{padding:56px 0 28px;border-bottom:1px solid var(--rule)}
-.byline{font-size:13px;letter-spacing:.06em;color:var(--muted);text-transform:uppercase}
-h1,h2,h3{font-family:"Source Serif 4",Georgia,serif;line-height:1.2;font-weight:700}
-h1{font-size:clamp(34px,6vw,50px);margin:10px 0 14px}
-h2{font-size:28px;margin:48px 0 12px}
-h3{font-size:20px;margin:28px 0 8px}
-.lede{font-size:18px;color:var(--muted);max-width:640px;margin:0}
-.dates{margin-top:18px;font-size:14px;color:var(--muted)}
-p{margin:0 0 12px}
-.memo p{max-width:680px}
-.small{font-size:14px;color:var(--muted)}
-
-/* finder */
-.finder{background:var(--card);border:1px solid var(--rule);border-radius:10px;padding:20px;margin-top:16px}
-.finder label{font-weight:600;display:block;margin-bottom:6px}
-.finder-row{display:flex;gap:8px;flex-wrap:wrap}
-.finder input{flex:1 1 260px;min-width:0;font:inherit;padding:10px 12px;border:1px solid var(--rule);border-radius:8px;background:var(--paper);color:var(--ink)}
+html,body{height:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.55 "Mona Sans","Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-text-size-adjust:100%}
+a{color:var(--blue)}
+h1,h2,h3,h4{font-weight:600;line-height:1.2;margin:0}
 button{font:inherit;cursor:pointer}
-.btn{padding:10px 14px;border-radius:8px;border:1px solid var(--rule);background:var(--paper);color:var(--ink)}
-.me{margin-top:18px;border-top:1px solid var(--rule);padding-top:16px}
-.me h3{margin-top:0}
-.me ul{margin:8px 0 0;padding-left:20px}
+.kicker{font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--amber)}
+.small{font-size:13px;color:var(--muted)}
+
+/* ---------- three-panel shell ---------- */
+.app{display:grid;grid-template-columns:320px minmax(0,1fr) 420px;height:100vh}
+.left{background:var(--side);color:var(--side-ink);overflow-y:auto;padding:22px 20px 28px;border-right:1px solid var(--side-rule)}
+.mid{overflow-y:auto;padding:28px 32px 40px;background:var(--paper)}
+.right{overflow-y:auto;background:var(--panel);border-left:1px solid var(--rule);padding:24px 22px 40px}
+.left a{color:var(--sky)}
+
+/* ---------- left panel ---------- */
+.brand{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.brand .by{font-size:12px;color:var(--side-muted)}
+.theme{background:transparent;border:1px solid var(--side-rule);color:var(--side-muted);border-radius:8px;padding:5px 10px;font-size:12px}
+.left h1{font-size:28px;margin:18px 0 6px;letter-spacing:-.01em}
+.left h1 span{color:var(--sky)}
+.left .lede{color:var(--side-muted);font-size:14px;margin:0 0 4px}
+.left .dates{color:var(--side-muted);font-size:12px;margin:8px 0 0}
+.sec{margin-top:22px;padding-top:18px;border-top:1px solid var(--side-rule)}
+.sec h2{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--amber);margin-bottom:10px}
+.days{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:4px}
+.days button{width:100%;text-align:left;background:transparent;border:1px solid transparent;color:var(--side-ink);border-radius:10px;padding:8px 10px;display:flex;gap:10px;align-items:center}
+.days button:hover{background:var(--side-2)}
+.days button[aria-selected="true"]{background:var(--blue);border-color:var(--blue)}
+.days .dn{font-family:"JetBrains Mono",monospace;font-size:12px;width:44px;flex:none;color:var(--side-muted)}
+.days button[aria-selected="true"] .dn{color:#dbe9ff}
+.days .dt{font-size:14px;line-height:1.3}
+.days .dp{margin-left:auto;font-size:11px;color:var(--side-muted);flex:none}
+.days button[aria-selected="true"] .dp{color:#dbe9ff}
+.finder label{display:block;font-size:13px;color:var(--side-muted);margin-bottom:6px}
+.finder-row{display:flex;gap:6px}
+.finder input{flex:1;min-width:0;font:inherit;font-size:14px;padding:9px 11px;border-radius:8px;border:1px solid var(--side-rule);background:var(--side-2);color:var(--side-ink)}
+.finder input::placeholder{color:#7c8595}
+.finder input:focus{outline:2px solid var(--blue);outline-offset:0}
+.ghost{background:transparent;border:1px solid var(--side-rule);color:var(--side-muted);border-radius:8px;padding:8px 10px;font-size:13px}
+.me{margin-top:12px;background:var(--side-2);border:1px solid var(--side-rule);border-radius:10px;padding:12px 14px}
+.me h3{font-size:15px;margin-bottom:6px}
+.me h3 span{color:var(--amber)}
+.me p{margin:0 0 6px;font-size:13px;color:var(--side-muted)}
+.me ul{margin:6px 0 0;padding-left:18px;font-size:13px;color:var(--side-ink)}
 .me li{margin-bottom:6px}
+.how p{font-size:13px;color:var(--side-muted);margin:0 0 10px}
+.how strong{color:var(--side-ink);font-weight:600}
+.tracks{display:flex;flex-direction:column;gap:6px}
+.tracks div{border:1px solid var(--side-rule);border-radius:10px;padding:9px 12px;font-size:13px;color:var(--side-muted)}
+.tracks div.mine{border-color:var(--amber);background:rgba(245,166,35,.08)}
+.tracks b{color:var(--side-ink);font-weight:600;display:flex;justify-content:space-between}
+.tracks b span{color:var(--side-muted);font-weight:400;font-size:12px}
+details{border-top:1px solid var(--side-rule);padding:12px 0 0;margin-top:14px}
+details summary{cursor:pointer;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--amber);font-weight:600;list-style:none}
+details summary::after{content:" +";color:var(--side-muted)}
+details[open] summary::after{content:" \2212"}
+.plat{margin-top:10px;font-size:13px;color:var(--side-muted)}
+.plat p{margin:0 0 8px}
+.plat b{color:var(--side-ink);font-weight:600}
+ol.night{margin:10px 0 0;padding-left:20px;font-size:13px;color:var(--side-muted)}
+ol.night li{margin-bottom:6px}
+.foot{margin-top:22px;font-size:12px;color:#7c8595}
 
-table.tracks{width:100%;border-collapse:collapse;margin-top:12px;font-size:15px}
-table.tracks th,table.tracks td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--rule);vertical-align:top}
-table.tracks th{font-size:13px;color:var(--muted);font-weight:500}
-table.tracks td:first-child{font-weight:600;white-space:nowrap}
-tr.mine td{background:var(--accent-soft)}
-
-/* week tabs */
-.weeknav{position:sticky;top:0;z-index:5;background:var(--paper);border-bottom:1px solid var(--rule);margin-top:40px}
-.weeknav .wrap{display:flex;gap:4px;overflow-x:auto;padding-top:8px;padding-bottom:0;scrollbar-width:none}
-.weeknav button{border:0;background:none;color:var(--muted);padding:10px 12px;border-bottom:2px solid transparent;white-space:nowrap;font-size:15px}
-.weeknav button[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--accent);font-weight:600}
-.weekhead .kicker{font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--accent);margin-top:32px}
-.weekhead h2{margin-top:6px}
-.callout{background:var(--accent-soft);border-left:3px solid var(--accent);padding:12px 16px;border-radius:0 8px 8px 0;margin:14px 0}
-.callout.warn{background:var(--warn-soft);border-left-color:var(--warn)}
-.decks{display:flex;flex-wrap:wrap;gap:8px 18px;margin:6px 0 0;padding:0;list-style:none}
-.class{background:var(--card);border:1px solid var(--rule);border-radius:10px;padding:18px 20px}
-.class h4{margin:14px 0 4px;font-size:15px}
-.class h4:first-child{margin-top:0}
-.class ul{margin:4px 0 0;padding-left:20px}
-.class li{margin-bottom:4px}
-.asked{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.asked > div{background:var(--card);border:1px solid var(--rule);border-radius:10px;padding:14px 18px}
-.asked > div.focus{border-color:var(--accent);box-shadow:inset 3px 0 0 var(--accent)}
-.asked h4{margin:0 0 6px;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--accent)}
-.asked ol{margin:0;padding-left:20px}
-.asked li{margin-bottom:4px}
-.asked .you{font-size:12px;color:var(--muted);text-transform:none;letter-spacing:0;font-weight:400}
-table.theory{width:100%;border-collapse:collapse;font-size:15px}
-table.theory td,table.theory th{padding:9px 8px;border-bottom:1px solid var(--rule);text-align:left;vertical-align:top}
-table.theory th{font-size:13px;color:var(--muted);font-weight:500}
-table.theory td:nth-child(4){white-space:nowrap;color:var(--muted)}
-.tablewrap{overflow-x:auto}
-
-.day{margin-top:26px}
-.dayhead{display:flex;justify-content:space-between;align-items:baseline;gap:12px;border-bottom:1px solid var(--rule);padding-bottom:6px}
-.dayhead strong{font-size:16px}
-.dayhead span{font-size:13px;color:var(--muted);white-space:nowrap}
-.tier{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:12px 0 6px}
-.prob{display:flex;gap:10px;align-items:flex-start;padding:9px 12px;border:1px solid var(--rule);border-radius:8px;background:var(--card);margin-bottom:6px}
-.prob input{margin-top:5px;width:16px;height:16px;accent-color:var(--accent);flex:none}
-.prob .num{font-family:"IBM Plex Mono",monospace;font-size:13px;color:var(--faint);margin-top:2px;flex:none;width:30px}
-.prob .body{flex:1;min-width:0}
-.prob .meta{font-size:13px;color:var(--muted)}
-.prob .note{font-size:14px;color:var(--muted);margin-top:2px}
-.prob a{font-weight:500;text-decoration-thickness:1px;text-underline-offset:3px}
-.prob.opt{opacity:.62}
-.prob.opt .tag{font-size:12px;color:var(--warn);margin-left:6px}
-.prob.done a{text-decoration:line-through}
-.checkpoint{border:1px solid var(--accent);border-radius:10px;padding:16px 18px;margin-top:28px;background:var(--card)}
-.checkpoint h4{margin:0 0 6px}
-.progress{font-size:14px;color:var(--muted);margin-top:6px}
-
-.platforms{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:8px}
-.platforms div{border:1px solid var(--rule);border-radius:10px;padding:14px 16px;background:var(--card)}
-.platforms strong{display:block}
-.platforms .role{font-size:13px;color:var(--accent)}
-.platforms p{font-size:14px;color:var(--muted);margin:6px 0 0}
-ol.night{columns:2;column-gap:32px;padding-left:22px}
-ol.night li{break-inside:avoid;margin-bottom:8px}
-footer{margin:64px 0 40px;padding-top:16px;border-top:1px solid var(--rule);font-size:13px;color:var(--muted)}
-.theme{position:absolute;top:16px;right:16px}
-@media (max-width:640px){
-  .asked,.platforms{grid-template-columns:1fr}
-  ol.night{columns:1}
-  header.top{padding-top:44px}
-  table.theory td:nth-child(5),table.theory th:nth-child(5){display:none}
-}
-@media print{.weeknav,.finder,.theme{display:none}}
-</style>
-
-<style>
-.step{display:flex;align-items:baseline;gap:10px;margin:36px 0 10px}
-.step .n{font-family:"IBM Plex Mono",monospace;font-size:13px;color:#fff;background:var(--accent);border-radius:50%;width:24px;height:24px;display:inline-flex;align-items:center;justify-content:center;flex:none;transform:translateY(-2px)}
-:root[data-theme="dark"] .step .n{color:#16181b}
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .step .n{color:#16181b}}
-.step h3{margin:0}
-.deckbar{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 12px}
-.deckbar button{border:1px solid var(--rule);background:var(--card);color:var(--ink);padding:7px 12px;border-radius:8px;font-size:14px}
-.deckbar button[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft);font-weight:600}
-.frame{position:relative;width:100%;padding-top:56.25%;border:1px solid var(--rule);border-radius:10px;overflow:hidden;background:var(--card)}
+/* ---------- middle ---------- */
+.dayhead h2{font-size:30px;letter-spacing:-.01em;margin:6px 0 8px}
+.dayhead p{color:var(--muted);max-width:720px;margin:0}
+.panel-title{display:flex;align-items:center;gap:10px;margin:26px 0 12px}
+.panel-title .n{width:24px;height:24px;border-radius:50%;background:var(--blue);color:#fff;font-size:12px;font-weight:600;display:inline-flex;align-items:center;justify-content:center;flex:none}
+.panel-title h3{font-size:18px}
+.deckbar{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.deckbar button{border:1px solid var(--rule);background:var(--card);color:var(--ink);padding:7px 12px;border-radius:999px;font-size:13px}
+.deckbar button[aria-pressed="true"]{background:var(--blue);border-color:var(--blue);color:#fff;font-weight:500}
+.frame{position:relative;width:100%;padding-top:56.25%;border-radius:var(--radius);overflow:hidden;background:#000;border:1px solid var(--rule)}
 .frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
-.deckmeta{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font-size:14px;margin-top:8px}
-.quiz{background:var(--card);border:1px solid var(--rule);border-radius:10px;padding:14px 18px;margin-top:14px}
-.quiz h4{margin:0 0 8px;font-size:15px}
-.quiz .q{margin-bottom:10px}
-.quiz .opts{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
-.quiz .opts button{border:1px solid var(--rule);background:var(--paper);color:var(--ink);padding:5px 10px;border-radius:6px;font-size:14px}
-.quiz .opts button.right{border-color:var(--ok);color:var(--ok);font-weight:600}
-.quiz .opts button.wrong{border-color:var(--warn);color:var(--warn);text-decoration:line-through}
-.learn{margin:6px 0 0;padding-left:20px}
-.learn li{margin-bottom:4px}
-.task{display:flex;gap:10px;align-items:flex-start;padding:9px 12px;border:1px solid var(--rule);border-radius:8px;background:var(--card);margin-bottom:6px}
-.task input{margin-top:5px;width:16px;height:16px;accent-color:var(--accent);flex:none}
-.task .meta{font-size:13px;color:var(--muted)}
-.task.opt{opacity:.62}
-.task.done .body > span:first-child{text-decoration:line-through}
-.task .tag,.prob .tag{font-size:12px;color:var(--warn);margin-left:6px}
+.deckmeta{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font-size:13px;margin-top:8px;color:var(--muted)}
+.deckmeta a{font-weight:500}
+.twocol{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:18px}
+.box{background:var(--card);border:1px solid var(--rule);border-radius:var(--radius);padding:16px 18px}
+.box h4{font-size:14px;margin-bottom:10px}
+.quiz .q{margin-bottom:12px;font-size:14px}
+.quiz .q:last-child{margin-bottom:0}
+.opts{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.opts button{border:1px solid var(--rule);background:var(--paper);color:var(--ink);padding:5px 10px;border-radius:8px;font-size:13px}
+.opts button.right{border-color:var(--green);background:var(--green-soft);color:var(--green);font-weight:600}
+.opts button.wrong{border-color:var(--amber);color:var(--amber-ink);text-decoration:line-through}
+.learn{margin:0;padding-left:18px;font-size:14px}
+.learn li{margin-bottom:6px}
+.asked{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.asked .box.focus{border-color:var(--blue);box-shadow:inset 3px 0 0 var(--blue)}
+.asked h4{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--blue)}
+.asked .you{color:var(--amber-ink);text-transform:none;letter-spacing:0;font-weight:500;margin-left:4px}
+.asked ol{margin:0;padding-left:18px;font-size:14px}
+.asked li{margin-bottom:6px}
+.next{margin-top:26px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.btn{border:1px solid var(--rule);background:var(--card);color:var(--ink);border-radius:8px;padding:9px 14px;font-size:14px}
+.btn.primary{background:var(--blue);border-color:var(--blue);color:#fff;font-weight:500}
+
+/* ---------- right ---------- */
+.right h2{font-size:20px;margin:4px 0 4px}
+.prog{margin:12px 0 4px}
+.bar{height:6px;border-radius:999px;background:var(--rule);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--green);width:0;transition:width .25s}
+.prog p{margin:6px 0 0;font-size:13px;color:var(--muted)}
+.tier{display:flex;align-items:baseline;justify-content:space-between;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:20px 0 8px}
+.tier span{font-weight:400;letter-spacing:0;text-transform:none}
+.hint{font-size:13px;color:var(--muted);margin:-4px 0 8px}
+.item{display:flex;gap:10px;align-items:flex-start;background:var(--card);border:1px solid var(--rule);border-radius:10px;padding:10px 12px;margin-bottom:6px}
+.item input{margin-top:3px;width:16px;height:16px;accent-color:var(--green);flex:none}
+.item .num{font-family:"JetBrains Mono",monospace;font-size:12px;color:var(--faint);flex:none;width:26px;margin-top:1px}
+.item .body{flex:1;min-width:0;font-size:14px}
+.item a{font-weight:500;color:var(--ink);text-decoration:none;border-bottom:1px solid var(--rule)}
+.item a:hover{color:var(--blue);border-bottom-color:var(--blue)}
+.item .meta{font-size:12px;color:var(--muted)}
+.item .diff-Easy{color:var(--green)} .item .diff-Medium{color:var(--amber-ink)} .item .diff-Hard{color:#d14343}
+.item .note{font-size:13px;color:var(--muted);margin-top:3px}
+.item.opt{opacity:.6}
+.item .tag{display:inline-block;font-size:11px;color:var(--amber-ink);background:var(--amber-soft);border-radius:6px;padding:1px 6px;margin-left:4px}
+.item.done{background:var(--green-soft);border-color:transparent}
+.item.done .title{text-decoration:line-through;text-decoration-color:var(--faint)}
+
+/* ---------- responsive ---------- */
+.topbar{display:none}
+.jump{display:none;margin-top:10px;font-weight:500}
+@media (max-width:1280px){
+  .app{grid-template-columns:290px minmax(0,1fr) 380px}
+  .mid{padding:24px 24px 36px}
+  .twocol,.asked{grid-template-columns:1fr}
+}
+@media (max-width:1020px){
+  .app{display:block;height:auto}
+  .left,.mid,.right{overflow:visible}
+  .topbar{display:flex;position:sticky;top:0;z-index:20;background:var(--side);color:#fff;align-items:center;justify-content:space-between;padding:10px 16px;gap:10px}
+  .topbar b{font-weight:600;white-space:nowrap}
+  .jump{display:inline-block !important}
+  .topbar select{font:inherit;font-size:14px;background:var(--side-2);color:#fff;border:1px solid var(--side-rule);border-radius:8px;padding:6px 8px;max-width:58vw}
+  .topbar button{background:transparent;border:1px solid var(--side-rule);color:#fff;border-radius:8px;padding:6px 10px;font-size:13px}
+  .left{display:none;border-right:0;padding:18px 16px 24px}
+  body.menu-open .left{display:block}
+  .mid{padding:20px 16px 8px}
+  .right{border-left:0;border-top:1px solid var(--rule);padding:20px 16px 40px}
+  .dayhead h2{font-size:24px}
+}
 </style>
 </head>
 <body>
-<button class="btn theme" id="themeBtn" aria-label="Toggle colour theme">Theme</button>
-<header class="top"><div class="wrap">
-  <div class="byline">Satyaki Das &middot; RU23 placement prep</div>
-  <h1>DBMS in 7 Days</h1>
-  <p class="lede">One week, one topic a day. Each day starts with the Data World slides for that topic, then the problems and tasks that make it stick.</p>
-  <p class="dates">Day 1 is Monday 30 November 2026. Day 7 is Sunday 6 December 2026.</p>
-</div></header>
+<div class="topbar"><b>DBMS &middot; 7 Days</b><select id="daySelect" aria-label="Choose a day"></select><button type="button" id="menuBtn" aria-expanded="false">Plan</button></div>
+<div class="app">
+  <aside class="left" aria-label="Your plan">
+    <div class="brand"><span class="by">Satyaki Das &middot; RU23 placement prep</span><button class="theme" id="themeBtn" type="button">Theme</button></div>
+    <h1>DBMS in <span>7 Days</span></h1>
+    <p class="lede">One topic a day. Slides in the middle, assignment on the right.</p>
+    <p class="dates">Monday 30 November to Sunday 6 December 2026</p>
 
-<main class="wrap">
-  <section class="memo">
-    <h2>How each day works</h2>
-    <p><strong>First, the slides.</strong> Every day opens with the Data World decks for that topic, the same 15 modules from <a href="https://satyakidas-sys.github.io/DBMS/">the Data World site</a>, in order from 01 Data Modeling to 15 Final Session. Go through them, then answer the quick check under each deck.</p>
-    <p><strong>Then, the assignment.</strong> The problems come from the PlacePrep-DBMS ladder, picked for that day's topic. Core problems first, Extra problems after. Days 5 to 7 also have theory tasks to do on paper or in PostgreSQL.</p>
-    <p><strong>Your track decides the load.</strong> Each of you is on one of five tracks, based on the role you are being lined up for, your Core CS and DSA scores and your LeetCode history. Find your name below and the page will mark what is required for you and what is optional. Your ticks stay in this browser.</p>
-  </section>
+    <div class="sec"><h2>Days</h2><ul class="days" id="dayList" role="tablist"></ul></div>
 
-  <section id="find">
-    <h2>Find your plan</h2>
-    <div class="finder">
+    <div class="sec finder"><h2>Find your plan</h2>
       <label for="who">Your name or enrolment number</label>
-      <div class="finder-row">
-        <input id="who" list="roster" autocomplete="off" placeholder="Start typing, e.g. 230157">
-        <button class="btn" id="clearMe" type="button">Clear</button>
-      </div>
+      <div class="finder-row"><input id="who" list="roster" autocomplete="off" placeholder="e.g. 230157"><button class="ghost" id="clearMe" type="button">Clear</button></div>
       <datalist id="roster"></datalist>
       <div id="me"></div>
     </div>
-    <div class="tablewrap">
-    <table class="tracks" id="trackTable">
-      <thead><tr><th>Track</th><th>What it means</th><th>Students</th></tr></thead>
-      <tbody></tbody>
-    </table>
+
+    <div class="sec how"><h2>How each day works</h2>
+      <p><strong>Middle: the class content.</strong> The Data World Canva decks for the day, in order. Go through them, then try the quick check under the slides.</p>
+      <p><strong>Right: the assignment.</strong> Theory tasks where there are any, then Core problems, then Extra. Tick them off as you go; ticks stay in this browser.</p>
+      <p><strong>Your track sets the load.</strong> Pick your name above and the right panel marks what is required for you and what is optional.</p>
     </div>
-  </section>
-</main>
 
-<nav class="weeknav" aria-label="Days"><div class="wrap" id="dayTabs" role="tablist"></div></nav>
-<main class="wrap" id="dayPanel" role="tabpanel"></main>
+    <div class="sec"><h2>Tracks</h2><div class="tracks" id="tracks"></div></div>
 
-<main class="wrap">
-  <section>
-    <h2>Platforms</h2>
-    <p class="memo">Each platform does one job. The assignment names the platform for every problem so you never have to choose.</p>
-    <div class="platforms" id="platforms"></div>
-  </section>
-  <section>
-    <h2>The night before an interview</h2>
-    <p class="memo">What to reread in forty minutes, in order of how often it is actually asked.</p>
-    <ol class="night" id="night"></ol>
-  </section>
-  <footer>Slides from <a href="https://satyakidas-sys.github.io/DBMS/">Data World</a>, problems from PlacePrep-DBMS, both by Satyaki Das. Tracks reflect the RU23 consolidated sheet as of 17 November 2026; if your track looks wrong, talk to me.</footer>
-</main>
+    <details><summary>Platforms</summary><div class="plat" id="platforms"></div></details>
+    <details><summary>Night before an interview</summary><ol class="night" id="night"></ol></details>
+
+    <p class="foot">Slides from <a href="https://satyakidas-sys.github.io/DBMS/">Data World</a>, problems from PlacePrep-DBMS, both by Satyaki Das. Tracks follow the RU23 consolidated sheet as of 17 November 2026. If yours looks wrong, talk to me.</p>
+  </aside>
+
+  <main class="mid" id="mid" aria-label="Class content"></main>
+  <section class="right" id="right" aria-label="Assignment"></section>
+</div>
 
 <script>
 // 7-day plan: Data World decks first, then the day's assignment from the PlacePrep-DBMS ladder.
@@ -422,14 +425,14 @@ let curDay = store.get('day', 1);
 const deckSel = {};
 
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-function dayDate(d){ const a = new Date(START); a.setDate(a.getDate()+d-1); return a.toLocaleDateString('en-GB', {weekday:'long', day:'numeric', month:'long'}); }
+function dayDate(d, opts){ const a = new Date(START); a.setDate(a.getDate()+d-1); return a.toLocaleDateString('en-GB', opts || {weekday:'long', day:'numeric', month:'long'}); }
 function noteText(n){ return n.replace(/ — /g, '. ').replace(/—/g, ', ').replace(/\. ([a-z])/g, (m,c)=>'. '+c.toUpperCase()); }
 
 function status(tr, day, kind, p){
   if(kind === 'warmup') return (tr === 'F' || (me && me.notes.includes('bridge'))) ? 'do' : 'opt';
   if(!tr) return 'do';
-  const core = kind === 'core';
   if(kind === 'theory') return (tr === 'M' && day !== 7) ? 'opt' : 'do';
+  const core = kind === 'core';
   switch(tr){
     case 'P': return 'do';
     case 'S': return core ? 'do' : 'opt';
@@ -438,24 +441,43 @@ function status(tr, day, kind, p){
     case 'M': return ((day === 4 || day === 7) && core) ? 'do' : 'opt';
   }
 }
+function requiredIds(D){
+  const tr = me ? me.track : null, ids = [];
+  (D.theory||[]).forEach((t,i) => { if(status(tr, D.day, 'theory') === 'do') ids.push(`t${D.day}-${i}`); });
+  ['warmup','core','extra'].forEach(kind => (D[kind]||[]).forEach(n => { if(status(tr, D.day, kind, PROBS[n]) === 'do') ids.push('p'+n); }));
+  return ids;
+}
+function dayProgress(D){ const ids = requiredIds(D); return [ids.filter(i=>done.has(i)).length, ids.length]; }
 
+/* ---------- left ---------- */
+function renderDayList(){
+  document.getElementById('dayList').innerHTML = DAYS.map(D => {
+    const [a,b] = dayProgress(D);
+    return `<li><button role="tab" data-d="${D.day}" aria-selected="${D.day===curDay}"><span class="dn">Day ${D.day}</span><span class="dt">${esc(D.title)}</span><span class="dp">${a}/${b}</span></button></li>`;
+  }).join('');
+  document.querySelectorAll('#dayList button').forEach(b => b.onclick = () => goDay(+b.dataset.d));
+  const sel = document.getElementById('daySelect');
+  sel.innerHTML = DAYS.map(D => `<option value="${D.day}"${D.day===curDay?' selected':''}>Day ${D.day}: ${esc(D.title)}</option>`).join('');
+}
+function goDay(d){
+  curDay = d; store.set('day', d); renderDayList(); renderDay();
+  document.getElementById('mid').scrollTop = 0; document.getElementById('right').scrollTop = 0;
+  document.body.classList.remove('menu-open'); document.getElementById('menuBtn').setAttribute('aria-expanded','false');
+  if(window.innerWidth <= 1020) window.scrollTo({top:0, behavior:'smooth'});
+}
 function renderTracks(){
   const counts = {}; STUDENTS.forEach(s => counts[s.track] = (counts[s.track]||0)+1);
-  document.querySelector('#trackTable tbody').innerHTML = Object.entries(TRACKS).map(([k,t]) =>
-    `<tr class="${me && me.track===k ? 'mine' : ''}"><td>${esc(t.name)}</td><td>${esc(t.text)}</td><td>${counts[k]||0}</td></tr>`).join('');
+  document.getElementById('tracks').innerHTML = Object.entries(TRACKS).map(([k,t]) =>
+    `<div class="${me && me.track===k ? 'mine' : ''}"><b>${esc(t.name)}<span>${counts[k]||0} students</span></b>${esc(t.text)}</div>`).join('');
 }
-
 function renderMe(){
   const box = document.getElementById('me');
-  if(!me){ box.innerHTML = '<p class="small" style="margin:12px 0 0">Pick your name and each day below will mark what is required for you and what is optional.</p>'; return; }
+  if(!me){ box.innerHTML = ''; return; }
   const t = TRACKS[me.track], first = me.name.split(' ')[0];
   const notes = me.notes.map(n => `<li>${esc(NOTES[n])}</li>`).join('');
-  box.innerHTML = `<div class="me"><h3>${esc(first)}, you are on the ${esc(t.name)} track</h3><p>${esc(t.text)}</p>
-    ${notes ? `<p style="margin-top:12px;font-weight:600">Specifically for you</p><ul>${notes}</ul>` : ''}</div>`;
+  box.innerHTML = `<div class="me"><h3>${esc(first)}, you are on the <span>${esc(t.name)}</span> track</h3><p>${esc(t.text)}</p>${notes ? `<ul>${notes}</ul>` : ''}</div>`;
 }
-
-function setMe(s){ me = s; store.set('me', s ? s.enrol : null); renderMe(); renderTracks(); renderDay(); }
-
+function setMe(s){ me = s; store.set('me', s ? s.enrol : null); renderMe(); renderTracks(); renderDayList(); renderDay(); }
 function initFinder(){
   document.getElementById('roster').innerHTML = STUDENTS.map(s => `<option value="${esc(s.name)} (${s.enrol})"></option>`).join('');
   const inp = document.getElementById('who');
@@ -469,115 +491,104 @@ function initFinder(){
   document.getElementById('clearMe').onclick = () => { inp.value=''; setMe(null); inp.focus(); };
 }
 
-function renderTabs(){
-  document.getElementById('dayTabs').innerHTML = DAYS.map(d =>
-    `<button role="tab" data-d="${d.day}" aria-selected="${d.day===curDay}">Day ${d.day}</button>`).join('');
-  document.querySelectorAll('#dayTabs button').forEach(b => b.onclick = () => {
-    curDay = +b.dataset.d; store.set('day', curDay); renderTabs(); renderDay();
-    window.scrollTo({top: document.querySelector('.weeknav').offsetTop, behavior:'smooth'});
-  });
-}
-
+/* ---------- middle ---------- */
 function quizHtml(k){
-  const qs = quizFor(k); if(!qs.length) return '';
-  return `<div class="quiz"><h4>Quick check: ${esc(DW[k][0])}</h4>${qs.map((q,i) => `<div class="q"><div>${esc(q.q)}</div><div class="opts">${q.options.map((o,j) =>
-    `<button type="button" data-ans="${q.ans}" data-j="${j}">${esc(o)}</button>`).join('')}</div></div>`).join('')}</div>`;
+  const qs = quizFor(k);
+  if(!qs.length) return `<p class="small" style="margin:0">No quick check for this deck. Use the "Make sure you can explain" list instead.</p>`;
+  return qs.map(q => `<div class="q"><div>${esc(q.q)}</div><div class="opts">${q.options.map((o,j) =>
+    `<button type="button" data-ans="${q.ans}" data-j="${j}">${esc(o)}</button>`).join('')}</div></div>`).join('');
 }
-
 function deckHtml(D){
   const sel = deckSel[D.day] || D.decks[0];
   return `<div class="deckbar" role="group" aria-label="Decks">${D.decks.map(k =>
       `<button type="button" data-deck="${k}" aria-pressed="${k===sel}">${esc(DW[k][0])}</button>`).join('')}</div>
     <div class="frame"><iframe loading="lazy" src="${deckEmbed(sel)}" title="${esc(DW[sel][0])} slides" allowfullscreen allow="fullscreen"></iframe></div>
-    <div class="deckmeta"><span class="small">Use the arrows inside the slides to move through the deck.</span><a href="${deckView(sel)}" target="_blank" rel="noopener">Open ${esc(DW[sel][0])} in Canva</a></div>
-    ${quizHtml(sel)}`;
+    <div class="deckmeta"><span>Use the arrows inside the slides to move through the deck.</span><a href="${deckView(sel)}" target="_blank" rel="noopener">Open in Canva</a></div>
+    <a class="jump" href="#right">Jump to today's assignment</a>
+    <div class="twocol">
+      <div class="box quiz"><h4>Quick check: ${esc(DW[sel][0])}</h4>${quizHtml(sel)}</div>
+      <div class="box"><h4>Make sure you can explain</h4><ul class="learn">${D.learn.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>
+    </div>`;
+}
+function renderMid(D){
+  const tr = me ? me.track : null, fp = tr === 'P', fs = tr === 'S' || tr === 'F';
+  let h = `<div class="dayhead"><div class="kicker">Day ${D.day} &middot; ${dayDate(D.day)}</div><h2>${esc(D.title)}</h2><p>${esc(D.why)}</p></div>
+    <div class="panel-title"><span class="n">1</span><h3>Class content: Data World slides</h3></div>
+    <div id="decks">${deckHtml(D)}</div>
+    <div class="panel-title"><span class="n">3</span><h3>What you will be asked</h3></div>
+    <div class="asked">
+      <div class="box ${fs?'focus':''}"><h4>Service companies${fs?'<span class="you">your list</span>':''}</h4><ol>${D.service.map(x=>`<li>${esc(x)}</li>`).join('')}</ol></div>
+      <div class="box ${fp?'focus':''}"><h4>Product companies${fp?'<span class="you">your list</span>':''}</h4><ol>${D.product.map(x=>`<li>${esc(x)}</li>`).join('')}</ol></div>
+    </div>
+    ${tr === 'D' ? '<p class="small" style="margin-top:8px">Data and AIML track: prepare the service list fully, and the SQL questions from the product list.</p>' : ''}
+    <div class="next">${D.day>1 ? `<button class="btn" data-go="${D.day-1}">Day ${D.day-1}: ${esc(DAYS[D.day-2].title)}</button>` : '<span></span>'}${D.day<7 ? `<button class="btn primary" data-go="${D.day+1}">Day ${D.day+1}: ${esc(DAYS[D.day].title)}</button>` : ''}</div>`;
+  const mid = document.getElementById('mid');
+  mid.innerHTML = h;
+  mid.querySelectorAll('[data-go]').forEach(b => b.onclick = () => goDay(+b.dataset.go));
+  bindDecks(D);
+}
+function bindDecks(D){
+  const mid = document.getElementById('mid');
+  mid.querySelectorAll('.deckbar button').forEach(b => b.onclick = () => {
+    deckSel[D.day] = +b.dataset.deck; document.getElementById('decks').innerHTML = deckHtml(D); bindDecks(D);
+  });
+  mid.querySelectorAll('.opts button').forEach(b => b.onclick = () => {
+    const right = +b.dataset.j === +b.dataset.ans;
+    b.classList.add(right ? 'right' : 'wrong');
+    if(right) b.parentElement.querySelectorAll('button').forEach(x => x.disabled = true);
+  });
 }
 
+/* ---------- right ---------- */
 function probRow(p, st, tr){
   const id = 'p'+p.n, isDone = done.has(id);
-  const meta = p.platform === 'LeetCode' ? `LeetCode ${p.lc} &middot; ${p.diff}` : esc(p.platform);
-  return `<label class="prob${st==='opt'?' opt':''}${isDone?' done':''}"><input type="checkbox" data-id="${id}"${isDone?' checked':''}>
-    <span class="num">${String(p.n).padStart(3,'0')}</span><span class="body"><a href="${esc(p.url)}" target="_blank" rel="noopener">${esc(p.title)}</a>
-    <span class="meta"> &middot; ${meta}</span>${st==='opt' && tr ? '<span class="tag">optional for you</span>' : ''}
+  const meta = p.platform === 'LeetCode' ? `LeetCode ${p.lc} &middot; <span class="diff-${p.diff}">${p.diff}</span>` : esc(p.platform);
+  return `<label class="item${st==='opt'?' opt':''}${isDone?' done':''}"><input type="checkbox" data-id="${id}"${isDone?' checked':''}>
+    <span class="num">${String(p.n).padStart(3,'0')}</span><span class="body"><a class="title" href="${esc(p.url)}" target="_blank" rel="noopener">${esc(p.title)}</a>
+    <div class="meta">${meta}${st==='opt' && tr ? '<span class="tag">optional for you</span>' : ''}</div>
     ${p.note ? `<div class="note">${esc(noteText(p.note))}</div>` : ''}</span></label>`;
 }
-
-function requiredIds(D){
-  const tr = me ? me.track : null, ids = [];
-  (D.theory||[]).forEach((t,i) => { if(status(tr, D.day, 'theory') === 'do') ids.push(`t${D.day}-${i}`); });
-  ['warmup','core','extra'].forEach(kind => (D[kind]||[]).forEach(n => { if(status(tr, D.day, kind, PROBS[n]) === 'do') ids.push('p'+n); }));
-  return ids;
-}
-function progText(D){ const ids = requiredIds(D); return `${ids.filter(i=>done.has(i)).length} of ${ids.length} ${me ? 'required items' : 'items'} done today.`; }
-
-function renderDay(){
-  const D = DAYS[curDay-1], tr = me ? me.track : null;
-  let h = `<div class="weekhead"><div class="kicker">Day ${D.day} &middot; ${dayDate(D.day)}</div><h2>${esc(D.title)}</h2></div>
-    <p class="memo">${esc(D.why)}</p>`;
-
-  h += `<div class="step"><span class="n">1</span><h3>Data World slides</h3></div>
-    <p class="small">${D.decks.length > 1 ? `${D.decks.length} decks today. Go through them in order.` : 'One deck today.'}</p><div id="decks">${deckHtml(D)}</div>`;
-
-  h += `<div class="step"><span class="n">2</span><h3>Today's assignment</h3></div>
-    <p style="font-weight:600;margin-bottom:2px">Make sure you can explain</p><ul class="learn">${D.learn.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>
-    <p class="progress" id="prog">${progText(D)}</p>`;
-
+function progHtml(D){ const [a,b] = dayProgress(D); return `<div class="bar"><i style="width:${b ? Math.round(100*a/b) : 0}%"></i></div><p>${a} of ${b} ${me ? 'required items' : 'items'} done</p>`; }
+function renderRight(D){
+  const tr = me ? me.track : null;
+  let h = `<div class="kicker">Day ${D.day} &middot; ${dayDate(D.day, {weekday:'short', day:'numeric', month:'short'})}</div>
+    <div class="panel-title" style="margin:8px 0 0"><span class="n">2</span><h3>Today's assignment</h3></div>
+    <div class="prog" id="prog">${progHtml(D)}</div>`;
   if(D.theory){
-    h += `<div class="tier">Theory tasks</div>`;
+    h += `<div class="tier">Theory tasks<span>${D.theory.reduce((s,t)=>s+t[2],0)} min</span></div>`;
     D.theory.forEach(([t,where,mins], i) => {
       const id = `t${D.day}-${i}`, st = status(tr, D.day, 'theory'), isDone = done.has(id);
-      h += `<label class="task${st==='opt'?' opt':''}${isDone?' done':''}"><input type="checkbox" data-id="${id}"${isDone?' checked':''}><span class="body"><span>${esc(t)}</span>
-        <span class="meta"> &middot; ${esc(where)} &middot; ${mins} min</span>${st==='opt' && tr ? '<span class="tag">optional for you</span>' : ''}</span></label>`;
+      h += `<label class="item${st==='opt'?' opt':''}${isDone?' done':''}"><input type="checkbox" data-id="${id}"${isDone?' checked':''}><span class="body"><span class="title">${esc(t)}</span>
+        <div class="meta">${esc(where)} &middot; ${mins} min${st==='opt' && tr ? '<span class="tag">optional for you</span>' : ''}</div></span></label>`;
     });
   }
   if(D.warmup){
-    h += `<div class="tier">Warm-up: HackerRank basics</div><p class="small" style="margin-top:-2px">Required for the Foundations track and anyone told to start here. Others can skip straight to Core.</p>`;
+    h += `<div class="tier">Warm-up<span>HackerRank basics</span></div><p class="hint">Required for the Foundations track and anyone told to start here. Others can go straight to Core.</p>`;
     D.warmup.forEach(n => h += probRow(PROBS[n], status(tr, D.day, 'warmup', PROBS[n]), tr));
   }
-  h += `<div class="tier">${esc(D.coreLabel || 'Core: do these first')}</div>`;
+  h += `<div class="tier">${esc(D.coreLabel || 'Core')}<span>do these first</span></div>`;
   D.core.forEach(n => h += probRow(PROBS[n], status(tr, D.day, 'core', PROBS[n]), tr));
-  h += `<div class="tier">Extra: when Core is done</div>`;
+  h += `<div class="tier">Extra<span>when Core is done</span></div>`;
   D.extra.forEach(n => h += probRow(PROBS[n], status(tr, D.day, 'extra', PROBS[n]), tr));
-
-  const fp = tr === 'P', fs = tr === 'S' || tr === 'F';
-  h += `<div class="step"><span class="n">3</span><h3>What you will be asked</h3></div><div class="asked">
-    <div class="${fs?'focus':''}"><h4>Service companies ${fs?'<span class="you">(your list)</span>':''}</h4><ol>${D.service.map(x=>`<li>${esc(x)}</li>`).join('')}</ol></div>
-    <div class="${fp?'focus':''}"><h4>Product companies ${fp?'<span class="you">(your list)</span>':''}</h4><ol>${D.product.map(x=>`<li>${esc(x)}</li>`).join('')}</ol></div></div>`;
-  if(tr === 'D') h += `<p class="small" style="margin-top:8px">Data and AIML track: prepare the service list fully, and the SQL questions from the product list.</p>`;
-  if(D.day < 7) h += `<p class="small" style="margin-top:24px">Tomorrow: Day ${D.day+1}, ${esc(DAYS[D.day].title.toLowerCase())}.</p>`;
-
-  document.getElementById('dayPanel').innerHTML = h;
-  bind(D);
-}
-
-function bind(D){
-  const panel = document.getElementById('dayPanel');
-  panel.querySelectorAll('input[type=checkbox]').forEach(cb => cb.onchange = () => {
+  const right = document.getElementById('right');
+  right.innerHTML = h;
+  right.querySelectorAll('input[type=checkbox]').forEach(cb => cb.onchange = () => {
     cb.checked ? done.add(cb.dataset.id) : done.delete(cb.dataset.id);
     cb.closest('label').classList.toggle('done', cb.checked);
     store.set('done', [...done]);
-    document.getElementById('prog').textContent = progText(D);
+    document.getElementById('prog').innerHTML = progHtml(D);
+    renderDayList();
   });
-  const bindDecks = () => {
-    panel.querySelectorAll('.deckbar button').forEach(b => b.onclick = () => {
-      deckSel[D.day] = +b.dataset.deck; document.getElementById('decks').innerHTML = deckHtml(D); bindDecks();
-    });
-    panel.querySelectorAll('.quiz .opts button').forEach(b => b.onclick = () => {
-      const right = +b.dataset.j === +b.dataset.ans;
-      b.classList.add(right ? 'right' : 'wrong');
-      if(right) b.parentElement.querySelectorAll('button').forEach(x => x.disabled = true);
-    });
-  };
-  bindDecks();
 }
+function renderDay(){ const D = DAYS[curDay-1]; renderMid(D); renderRight(D); }
 
+/* ---------- misc ---------- */
 function renderStatic(){
   document.getElementById('platforms').innerHTML = PLATFORMS.map(([n,r,t,u]) =>
-    `<div><strong>${u ? `<a href="${u}" target="_blank" rel="noopener">${esc(n)}</a>` : esc(n)}</strong><span class="role">${esc(r)}</span><p>${esc(t)}</p></div>`).join('');
+    `<p><b>${u ? `<a href="${u}" target="_blank" rel="noopener">${esc(n)}</a>` : esc(n)}</b>, ${esc(r.toLowerCase())}. ${esc(t)}</p>`).join('');
   document.getElementById('night').innerHTML = NIGHT.map(x => `<li>${esc(x)}</li>`).join('');
 }
-
-(function theme(){
+(function(){
   const btn = document.getElementById('themeBtn');
   const saved = store.get('theme', null); if(saved) document.documentElement.dataset.theme = saved;
   btn.onclick = () => {
@@ -585,9 +596,12 @@ function renderStatic(){
     const next = cur === 'dark' ? 'light' : 'dark';
     document.documentElement.dataset.theme = next; store.set('theme', next);
   };
+  const mb = document.getElementById('menuBtn');
+  mb.onclick = () => { const open = document.body.classList.toggle('menu-open'); mb.setAttribute('aria-expanded', open); mb.textContent = open ? 'Close' : 'Plan'; };
+  document.getElementById('daySelect').onchange = e => goDay(+e.target.value);
 })();
 
-renderTracks(); renderMe(); initFinder(); renderTabs(); renderDay(); renderStatic();
+renderTracks(); renderMe(); initFinder(); renderDayList(); renderDay(); renderStatic();
 </script>
 </body>
 </html>
