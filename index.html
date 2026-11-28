@@ -135,6 +135,20 @@ ol.night li{margin-bottom:6px}
 .labframe iframe{width:100%;height:100%;border:0;display:block}
 .btn.green{background:var(--green);border-color:var(--green);color:#fff;font-weight:500}
 
+.videos{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
+.vid{background:var(--card);border:1px solid var(--rule);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column}
+.vid .thumb{position:relative;padding-top:56.25%;background:#000;border:0;width:100%;display:block}
+.vid .thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.vid .thumb .play{position:absolute;left:50%;top:50%;width:54px;height:38px;margin:-19px 0 0 -27px;border-radius:10px;background:rgba(0,0,0,.72);display:flex;align-items:center;justify-content:center}
+.vid .thumb .play::after{content:"";border-style:solid;border-width:9px 0 9px 15px;border-color:transparent transparent transparent #fff;margin-left:3px}
+.vid .thumb:hover .play{background:#e62117}
+.vid iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.vid .vb{padding:10px 12px 12px}
+.vid .vt{font-size:14px;font-weight:600;line-height:1.3}
+.vid .vc{font-size:12px;color:var(--muted);margin-top:2px}
+.vid .vw{font-size:13px;color:var(--muted);margin-top:6px}
+.vid .vl{font-size:12px;margin-top:6px;display:inline-block}
+
 /* ---------- right ---------- */
 .right h2{font-size:20px;margin:4px 0 4px}
 .prog{margin:12px 0 4px}
@@ -202,6 +216,7 @@ ol.night li{margin-bottom:6px}
 
     <div class="sec how"><h2>How each day works</h2>
       <p><strong>Middle: the class content.</strong> The Data World Canva decks for the day, in order. Go through them, then try the quick check under the slides.</p>
+      <p><strong>Videos.</strong> Under the slides there are two or three YouTube videos for the day, for when a topic needs a second explanation.</p>
       <p><strong>Right: the assignment.</strong> Theory tasks where there are any, then Core problems, then Extra. Tick them off as you go; ticks stay in this browser.</p>
       <p><strong>Your track sets the load.</strong> Pick your name above and the right panel marks what is required for you and what is optional.</p>
     </div>
@@ -341,6 +356,7 @@ const START = new Date(2026, 10, 30); // Day 1 = Monday 30 Nov 2026
 
 const DAYS = [
   {day: 1, title: "Data modeling and joins", decks: [1, 2],
+   videos: [["xsg9BDiwiJE", "Entity Relationship Diagram (ERD) Tutorial, Part 1", "Lucid Software", "Entities, attributes and cardinality, to go with deck 01."], ["aY7z4HcHm5M", "SQL Joins Basics (Visually Explained)", "Data with Baraa", "INNER, LEFT, RIGHT and FULL with clear visuals, to go with deck 02."]],
    why: "Most of you can already write a join. Marks get lost on two things: a fan-out that quietly doubles a SUM, and NOT IN returning nothing because of one NULL.",
    learn: ["Logical execution order: FROM, ON, JOIN, WHERE, GROUP BY, HAVING, SELECT, DISTINCT, ORDER BY, LIMIT", "Filter in ON vs filter in WHERE, and how the second turns a LEFT JOIN into an INNER", "Anti-join three ways: NOT IN, NOT EXISTS, LEFT JOIN ... IS NULL, and what NULL does to each"],
    warmup: [6, 7, 8, 9, 10, 26, 27],
@@ -349,6 +365,7 @@ const DAYS = [
    service: ["Two tables on paper: write the output of INNER, LEFT, RIGHT and FULL.", "DELETE vs TRUNCATE vs DROP.", "What is a self-join and where is it used?", "Primary key vs foreign key, with an example."],
    product: ["This report's revenue is 3x too high after a join. Diagnose it.", "NOT IN vs NOT EXISTS vs anti-join on a nullable column: semantics and cost.", "Moving a predicate from WHERE to ON: what changes and why?"]},
   {day: 2, title: "Set operators, GROUP BY and HAVING", decks: [3],
+   videos: [["H3RH_qfl1oc", "Mastering SQL Set Operators: Union, Union All, Intersect, Minus", "Data World Solution", "The four set operators side by side."], ["nNrgRVIzeHg", "Advanced Aggregate Functions in SQL (GROUP BY, HAVING vs. WHERE)", "Becoming a Data Scientist", "Exactly the WHERE vs HAVING question you will be asked."]],
    why: "Grouping is where most online-round problems live. HAVING COUNT > 1 alone answers a surprising number of them.",
    learn: ["UNION vs UNION ALL (the dedup sort is not free), INTERSECT, EXCEPT", "WHERE vs HAVING: before and after aggregation", "COUNT(*) vs COUNT(col) vs COUNT(DISTINCT col)", "Relational division: customers who bought all products"],
    core: [48, 49, 50, 51, 52, 37, 64, 65, 66],
@@ -356,6 +373,7 @@ const DAYS = [
    service: ["Difference between WHERE and HAVING, with an example.", "UNION vs UNION ALL: which is faster and why?", "Find duplicate rows, then delete them keeping one."],
    product: ["Count the rows produced by a CROSS JOIN of 3 tables, then justify it.", "Customers who bought every product: write it two ways.", "EXCEPT vs NOT EXISTS on a 50M-row table."]},
   {day: 3, title: "Subqueries, correlated and not", decks: [4, 5],
+   videos: [["tvBp81WVrCA", "SQL Subquery (Visually Explained), with Correlated Subquery", "Data with Baraa", "Every subquery shape, then the correlated one."], ["nTSy4vVVq_o", "SQL Subqueries and Correlated Subqueries", "KnowHow Academy", "A second explanation of the per-row model, if the first did not click."]],
    why: "This is the day that separates writing SQL from structuring it. Correlated subqueries are where queries become correct but far too slow.",
    learn: ["Subquery shapes: scalar, row, table, and where each is legal", "Correlated vs non-correlated: the per-row execution model", "IN vs EXISTS vs JOIN: same answer, three cost profiles", "Nth highest salary: subquery, LIMIT/OFFSET, and the NULL-on-empty trap"],
    core: [88, 89, 90, 100, 103, 111, 127, 128],
@@ -363,6 +381,7 @@ const DAYS = [
    service: ["What is a correlated subquery? Give an example.", "Write the Nth highest salary using a subquery.", "Customers who never placed an order.", "Can a subquery return multiple rows in a WHERE = clause?"],
    product: ["Rewrite this correlated subquery so it stops running per row.", "Second highest salary when there is only one row: what should come back?", "When would the optimizer turn your IN into a join?"]},
   {day: 4, title: "CTEs, views and window functions", decks: [6],
+   videos: [["oPRi0P3Louk", "SQL CTEs Made Simple For Beginners", "The Art of Intelligence", "Basic, multiple and recursive CTEs, to go with deck 06."], ["Szs7i8CgGhg", "SQL Recursive CTEs Explained Simply", "Matador Software", "Anchor and recursive term, for the manager-chain question."], ["cXhv4kmIzFw", "SQL Ranking Window Functions: ROW_NUMBER, RANK, DENSE_RANK, NTILE", "Data with Baraa", "Stands in for the window-functions deck Data World does not have."]],
    why: "Window functions are now the default SQL round at most product and analytics companies, and the most common reason a strong candidate runs out of time. Data World has no deck for them, so the reading list below does that job.",
    learn: ["CTE vs derived table vs view; recursive CTE for a manager chain", "ROW_NUMBER vs RANK vs DENSE_RANK on a dataset with ties", "Frames: ROWS vs RANGE, and the default frame that breaks running totals on ties", "LEAD / LAG for streaks and growth; why WHERE rn = 1 fails without a CTE"],
    core: [139, 140, 146, 147, 153, 162, 164, 171],
@@ -370,6 +389,7 @@ const DAYS = [
    service: ["What is a CTE? What is a view? How are they different?", "RANK vs DENSE_RANK: the output on a tie, on paper.", "Top 2 earners per department.", "PARTITION BY vs GROUP BY."],
    product: ["Gaps and islands: each user's longest streak of consecutive active days.", "Your running total is wrong on tied timestamps. Explain the default frame.", "Manager chain of arbitrary depth: recursive CTE with a cycle guard."]},
   {day: 5, title: "Normalization and schema design", decks: [7],
+   videos: [["GFQaEYEc8_8", "Learn Database Normalization: 1NF, 2NF, 3NF, 4NF, 5NF", "Decomplexify", "One running example taken through every normal form."], ["RDTeFvA5ZdQ", "Database Normalization Explained: 1NF, 2NF, 3NF & BCNF", "Stick & Learn", "A shorter pass that stops at BCNF, good for revision."]],
    why: "Normalization is asked in almost every TCS, Infosys, Wipro, Cognizant and Accenture round. Product companies ask the same thing as \"design the schema for this\".",
    learn: ["Keys: super, candidate, primary, alternate, foreign, surrogate", "Functional dependencies, attribute closure, finding candidate keys", "1NF, 2NF, 3NF, BCNF on one running example; partial vs transitive dependency", "ER to tables: where the foreign key goes for 1:1, 1:N and M:N"],
    theory: [
@@ -382,6 +402,7 @@ const DAYS = [
    service: ["Normalize this table to 3NF. The most-asked DBMS question there is.", "Define 1NF, 2NF, 3NF and BCNF with one example each.", "Primary key vs unique key vs candidate key.", "What is a transitive dependency?"],
    product: ["Design the schema for a food-delivery order flow. Now add ratings.", "Where would you denormalize this, and what does it cost on writes?", "This schema is in 3NF but not BCNF. Show the anomaly it still allows."]},
   {day: 6, title: "Transactions and indexing", decks: [8, 9],
+   videos: [["LoxO-P7hhUQ", "SQL Transactions and ACID Properties", "Hayk Simonyan", "ACID with examples, to go with deck 08."], ["AiYvR8yBMaU", "Transactions, ACID, and Isolation Levels (DDIA chapter 7)", "Ben Dicken", "Anomalies and isolation levels, the part product interviews dig into."], ["aZjYr87r1b8", "B Trees and B+ Trees: How they are useful in Databases", "Abdul Bari", "The classic B+ tree lecture, to go with deck 09."]],
    why: "Everyone can recite ACID. Few can say which isolation level a booking system needs, or why a query on 100 million rows takes 40 seconds. That is where the interview goes next.",
    learn: ["ACID with a bank transfer for each letter; COMMIT, ROLLBACK, SAVEPOINT", "Dirty read, non-repeatable read, phantom, lost update, and the isolation level that stops each", "Deadlock: wait-for graph, prevention, timeout", "B+ tree, clustered vs non-clustered, composite index and the left-prefix rule, reading EXPLAIN"],
    theory: [
@@ -394,6 +415,7 @@ const DAYS = [
    service: ["Explain ACID with an example. Expect this one every single time.", "List the isolation levels and what each prevents.", "What is a deadlock and how do you avoid it?", "Clustered vs non-clustered index. Advantages and disadvantages of indexing."],
    product: ["Choose an isolation level for seat booking, then name what still breaks.", "Index on (a, b): does WHERE b = ? use it?", "This query takes 40s on 100M rows. Walk me through the plan.", "Why did the planner choose a sequential scan over your index?"]},
   {day: 7, title: "MongoDB, final session and the mock", decks: [10, 11, 12, 13, 14, 15],
+   videos: [["-56x56UppqQ", "MongoDB Crash Course", "Traversy Media", "Shell basics, CRUD and queries in one sitting, before the lab."], ["iNDsrGMpty8", "The Ultimate MongoDB Crash Course featuring Code With Harry", "Akamai Developers", "A longer beginner walkthrough using Compass and Atlas."]],
    why: "The last day closes the loop: enough hands-on MongoDB to answer SQL vs NoSQL with a reason, then the Interview 15 against the clock, then a mock with a partner. The MongoDB practice runs in the Atlas Shell Lab, a mongosh simulator in the browser, so there is nothing to install.",
    lab: [11, 12, 13, 14],
    learn: ["Documents vs rows; when to embed and when to reference", "insertOne, find, $set, $gt; a $match then $group pipeline", "SQL vs NoSQL as a choice with reasons, not a definition"],
@@ -551,6 +573,12 @@ function renderMid(D){
   let h = `<div class="dayhead"><div class="kicker">Day ${D.day} &middot; ${dayDate(D.day)}</div><h2>${esc(D.title)}</h2><p>${esc(D.why)}</p></div>
     <div class="panel-title"><span class="n">1</span><h3>Class content: Data World slides</h3></div>
     <div id="decks">${deckHtml(D)}</div>
+    ${D.videos ? `<div class="panel-title"><span class="n" style="background:#e62117">&#9654;</span><h3>Video references</h3></div>
+    <p class="small" style="margin:-4px 0 12px">Watch after the slides if a topic needs a second explanation. Click a video to play it here.</p>
+    <div class="videos">${D.videos.map(([id,title,ch,why]) => `<div class="vid"><button type="button" class="thumb" data-yt="${id}" aria-label="Play ${esc(title)}">
+      <img src="https://i.ytimg.com/vi/${id}/hqdefault.jpg" alt="" loading="lazy"><span class="play"></span></button>
+      <div class="vb"><div class="vt">${esc(title)}</div><div class="vc">${esc(ch)}</div><div class="vw">${esc(why)}</div>
+      <a class="vl" href="https://www.youtube.com/watch?v=${id}" target="_blank" rel="noopener">Watch on YouTube</a></div></div>`).join('')}</div>` : ''}
     <div class="panel-title"><span class="n">3</span><h3>What you will be asked</h3></div>
     <div class="asked">
       <div class="box ${fs?'focus':''}"><h4>Service companies${fs?'<span class="you">your list</span>':''}</h4><ol>${D.service.map(x=>`<li>${esc(x)}</li>`).join('')}</ol></div>
@@ -561,6 +589,11 @@ function renderMid(D){
   const mid = document.getElementById('mid');
   mid.innerHTML = h;
   mid.querySelectorAll('[data-go]').forEach(b => b.onclick = () => goDay(+b.dataset.go));
+  mid.querySelectorAll('[data-yt]').forEach(b => b.onclick = () => {
+    const f = document.createElement('div'); f.className = 'thumb';
+    f.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${b.dataset.yt}?autoplay=1&rel=0" title="YouTube video" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;
+    b.replaceWith(f);
+  });
   bindDecks(D);
 }
 function bindDecks(D){
