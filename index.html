@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>DBMS Study Plan</title>
-<meta name="description" content="Six-week DBMS placement plan for the RU23 cohort, with a track for each student.">
+<title>DBMS 7-Day Plan</title>
+<meta name="description" content="Seven-day DBMS plan for the RU23 cohort: Data World slides first, then the day's assignment, with a track for each student.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -123,22 +123,51 @@ footer{margin:64px 0 40px;padding-top:16px;border-top:1px solid var(--rule);font
 }
 @media print{.weeknav,.finder,.theme{display:none}}
 </style>
+
+<style>
+.step{display:flex;align-items:baseline;gap:10px;margin:36px 0 10px}
+.step .n{font-family:"IBM Plex Mono",monospace;font-size:13px;color:#fff;background:var(--accent);border-radius:50%;width:24px;height:24px;display:inline-flex;align-items:center;justify-content:center;flex:none;transform:translateY(-2px)}
+:root[data-theme="dark"] .step .n{color:#16181b}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .step .n{color:#16181b}}
+.step h3{margin:0}
+.deckbar{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 12px}
+.deckbar button{border:1px solid var(--rule);background:var(--card);color:var(--ink);padding:7px 12px;border-radius:8px;font-size:14px}
+.deckbar button[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft);font-weight:600}
+.frame{position:relative;width:100%;padding-top:56.25%;border:1px solid var(--rule);border-radius:10px;overflow:hidden;background:var(--card)}
+.frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.deckmeta{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font-size:14px;margin-top:8px}
+.quiz{background:var(--card);border:1px solid var(--rule);border-radius:10px;padding:14px 18px;margin-top:14px}
+.quiz h4{margin:0 0 8px;font-size:15px}
+.quiz .q{margin-bottom:10px}
+.quiz .opts{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.quiz .opts button{border:1px solid var(--rule);background:var(--paper);color:var(--ink);padding:5px 10px;border-radius:6px;font-size:14px}
+.quiz .opts button.right{border-color:var(--ok);color:var(--ok);font-weight:600}
+.quiz .opts button.wrong{border-color:var(--warn);color:var(--warn);text-decoration:line-through}
+.learn{margin:6px 0 0;padding-left:20px}
+.learn li{margin-bottom:4px}
+.task{display:flex;gap:10px;align-items:flex-start;padding:9px 12px;border:1px solid var(--rule);border-radius:8px;background:var(--card);margin-bottom:6px}
+.task input{margin-top:5px;width:16px;height:16px;accent-color:var(--accent);flex:none}
+.task .meta{font-size:13px;color:var(--muted)}
+.task.opt{opacity:.62}
+.task.done .body > span:first-child{text-decoration:line-through}
+.task .tag,.prob .tag{font-size:12px;color:var(--warn);margin-left:6px}
+</style>
 </head>
 <body>
 <button class="btn theme" id="themeBtn" aria-label="Toggle colour theme">Theme</button>
 <header class="top"><div class="wrap">
   <div class="byline">Satyaki Das &middot; RU23 placement prep</div>
-  <h1>DBMS Study Plan</h1>
-  <p class="lede">Six weeks of DBMS for the RU23 cohort. The SQL comes first because it decides the online round, and the theory follows because it decides the interview.</p>
-  <p class="dates">Week 0 starts Monday 30 November 2026. Week 6 ends Sunday 17 January 2027.</p>
+  <h1>DBMS in 7 Days</h1>
+  <p class="lede">One week, one topic a day. Each day starts with the Data World slides for that topic, then the problems and tasks that make it stick.</p>
+  <p class="dates">Day 1 is Monday 30 November 2026. Day 7 is Sunday 6 December 2026.</p>
 </div></header>
 
 <main class="wrap">
   <section class="memo">
-    <h2>How this plan works</h2>
-    <p>This page merges two things you already know: the 15 Data World modules we used in class, and the PlacePrep-DBMS curriculum with its 154-problem free practice ladder. The Data World decks are linked inside the week they belong to, so you revise the slides and practise the same topic in the same week.</p>
-    <p>Not everyone needs the same load. Each of you has been put on one of five tracks, based on the role you are being lined up for, your Core CS and DSA scores, and your LeetCode history. The track changes three things: which ladder problems are required and which are optional, which interview question list you prepare, and whether you start with Week 0.</p>
-    <p>Every week has the same shape: one 90-minute class, six practice days, and a checkpoint on day 7. Tick problems off as you go. Your ticks stay in this browser.</p>
+    <h2>How each day works</h2>
+    <p><strong>First, the slides.</strong> Every day opens with the Data World decks for that topic, the same 15 modules from <a href="https://satyakidas-sys.github.io/DBMS/">the Data World site</a>, in order from 01 Data Modeling to 15 Final Session. Go through them, then answer the quick check under each deck.</p>
+    <p><strong>Then, the assignment.</strong> The problems come from the PlacePrep-DBMS ladder, picked for that day's topic. Core problems first, Extra problems after. Days 5 to 7 also have theory tasks to do on paper or in PostgreSQL.</p>
+    <p><strong>Your track decides the load.</strong> Each of you is on one of five tracks, based on the role you are being lined up for, your Core CS and DSA scores and your LeetCode history. Find your name below and the page will mark what is required for you and what is optional. Your ticks stay in this browser.</p>
   </section>
 
   <section id="find">
@@ -154,20 +183,20 @@ footer{margin:64px 0 40px;padding-top:16px;border-top:1px solid var(--rule);font
     </div>
     <div class="tablewrap">
     <table class="tracks" id="trackTable">
-      <thead><tr><th>Track</th><th>What it means</th><th>Load</th><th>Students</th></tr></thead>
+      <thead><tr><th>Track</th><th>What it means</th><th>Students</th></tr></thead>
       <tbody></tbody>
     </table>
     </div>
   </section>
 </main>
 
-<nav class="weeknav" aria-label="Weeks"><div class="wrap" id="weekTabs" role="tablist"></div></nav>
-<main class="wrap" id="weekPanel" role="tabpanel"></main>
+<nav class="weeknav" aria-label="Days"><div class="wrap" id="dayTabs" role="tablist"></div></nav>
+<main class="wrap" id="dayPanel" role="tabpanel"></main>
 
 <main class="wrap">
   <section>
     <h2>Platforms</h2>
-    <p class="memo">Each platform does one job. If you spread yourself across all of them you will finish none, which is why the ladder names the platform for every problem.</p>
+    <p class="memo">Each platform does one job. The assignment names the platform for every problem so you never have to choose.</p>
     <div class="platforms" id="platforms"></div>
   </section>
   <section>
@@ -175,233 +204,194 @@ footer{margin:64px 0 40px;padding-top:16px;border-top:1px solid var(--rule);font
     <p class="memo">What to reread in forty minutes, in order of how often it is actually asked.</p>
     <ol class="night" id="night"></ol>
   </section>
-  <footer>Built from PlacePrep-DBMS and the <a href="https://satyakidas-sys.github.io/DBMS/">Data World</a> modules by Satyaki Das. Tracks reflect the RU23 consolidated sheet as of 17 November 2026; if your track looks wrong, talk to me.</footer>
+  <footer>Slides from <a href="https://satyakidas-sys.github.io/DBMS/">Data World</a>, problems from PlacePrep-DBMS, both by Satyaki Das. Tracks reflect the RU23 consolidated sheet as of 17 November 2026; if your track looks wrong, talk to me.</footer>
 </main>
 
 <script>
-// Hand-written week content, merged from PlacePrep-DBMS and the Data World module set.
-const DECK = id => id;
+// 7-day plan: Data World decks first, then the day's assignment from the PlacePrep-DBMS ladder.
 const DW = {
-  1: ["01 Data Modeling", "https://www.canva.com/design/DAGzIvoS68k/kagxFI1vsAEVMsiknUV-eA/view"],
-  2: ["02 Joining", "https://www.canva.com/design/DAGzIoUODDE/L7YBebWitOUxZcxQ6M7P1A/view"],
-  3: ["03 Set Operators", "https://www.canva.com/design/DAGzrZ1HhqQ/OIGOuEQiOF40-1YDF-2qpw/view"],
-  4: ["04 Sub Query (Non-Correlated)", "https://www.canva.com/design/DAGzrb_aG9c/CtaPSGjLzbD8Hz5vCe1lnA/view"],
-  5: ["05 Sub Query (Correlated)", "https://www.canva.com/design/DAGz9fGffqQ/Tjm9Z3AjcY6rMgTjHdAW2g/view"],
-  6: ["06 CTE & View", "https://www.canva.com/design/DAG0b9zc6j0/QCqcm27sR6LSAwTHkjMn_w/view"],
-  7: ["07 Normalization", "https://www.canva.com/design/DAG3VLLbcDc/eETtcBwGDKcpxxgLDK7IkA/view"],
-  8: ["08 Transaction", "https://www.canva.com/design/DAG3pO8Yw0s/8y57XB5moVyrRqGQ0q-58Q/view"],
-  9: ["09 Indexing", "https://www.canva.com/design/DAG4RAFo2JI/84ZAWELgxFUbH_YCqJW8FA/view"],
-  10: ["10 MongoDB Install", "https://www.canva.com/design/DAGyAY8wQwA/oA38fpvXM8sAGJjI1jwfOw/view"],
-  11: ["11 CRUD Operations", "https://www.canva.com/design/DAG47fVqzrc/E_NOfyrT2Lj0Wn-Rzs0xZg/view"],
-  12: ["12 Update & Query Ops", "https://www.canva.com/design/DAG5ckkOVgk/BndPSuA2Nhx_FeO2Wv9f-Q/view"],
-  13: ["13 Embedding", "https://www.canva.com/design/DAG5QELiBu0/jbDUl6rdsCX4FrtHiBHFDg/view"],
-  14: ["14 Aggregation", "https://www.canva.com/design/DAG5lQAWkwA/f4tO6lE3WHI56eQ7zYu33A/view"],
-  15: ["15 Final Session", "https://www.canva.com/design/DAG5zZWZ_i4/15f0EsxMki-pjqpD1Ak54Q/view"]
+  1: ["01 Data Modeling", "DAGzIvoS68k/kagxFI1vsAEVMsiknUV-eA"],
+  2: ["02 Joining", "DAGzIoUODDE/L7YBebWitOUxZcxQ6M7P1A"],
+  3: ["03 Set Operators", "DAGzrZ1HhqQ/OIGOuEQiOF40-1YDF-2qpw"],
+  4: ["04 Sub Query (Non-Correlated)", "DAGzrb_aG9c/CtaPSGjLzbD8Hz5vCe1lnA"],
+  5: ["05 Sub Query (Correlated)", "DAGz9fGffqQ/Tjm9Z3AjcY6rMgTjHdAW2g"],
+  6: ["06 CTE & View", "DAG0b9zc6j0/QCqcm27sR6LSAwTHkjMn_w"],
+  7: ["07 Normalization", "DAG3VLLbcDc/eETtcBwGDKcpxxgLDK7IkA"],
+  8: ["08 Transaction", "DAG3pO8Yw0s/8y57XB5moVyrRqGQ0q-58Q"],
+  9: ["09 Indexing", "DAG4RAFo2JI/84ZAWELgxFUbH_YCqJW8FA"],
+  10: ["10 MongoDB Install", "DAGyAY8wQwA/oA38fpvXM8sAGJjI1jwfOw"],
+  11: ["11 CRUD Operations", "DAG47fVqzrc/E_NOfyrT2Lj0Wn-Rzs0xZg"],
+  12: ["12 Update & Query Ops", "DAG5ckkOVgk/BndPSuA2Nhx_FeO2Wv9f-Q"],
+  13: ["13 Embedding", "DAG5QELiBu0/jbDUl6rdsCX4FrtHiBHFDg"],
+  14: ["14 Aggregation", "DAG5lQAWkwA/f4tO6lE3WHI56eQ7zYu33A"],
+  15: ["15 Final Session", "DAG5zZWZ_i4/15f0EsxMki-pjqpD1Ak54Q"]
+};
+const deckView = id => `https://www.canva.com/design/${DW[id][1]}/view`;
+const deckEmbed = id => `https://www.canva.com/design/${DW[id][1]}/view?embed`;
+
+const quizData = {
+    1: [ // Data Modeling (Intro / Generic)
+        { q: "What does SQL stand for?", options: ["Structured Query Language", "Simple Query Logic", "System Question List", "None"], ans: 0 },
+        { q: "What is a Relational Database?", options: ["Collection of tables", "Collection of files", "Collection of objects", "None"], ans: 0 }
+    ],
+    2: [ // Joining (Test: Data Modeling)
+        { q: "What does ERD stand for?", options: ["Entity Relationship Diagram", "Entity Role Data", "Entry Row Database", "None"], ans: 0 },
+        { q: "A primary key must be:", options: ["Null", "Duplicate", "Unique", "Optional"], ans: 2 }
+    ],
+    3: [ // Set Operators (Test: Joining)
+        { q: "Which join returns only matching rows?", options: ["Left Join", "Right Join", "Inner Join", "Full Join"], ans: 2 },
+        { q: "Which join returns all rows from left table?", options: ["Left Join", "Right Join", "Inner Join", "Cross Join"], ans: 0 }
+    ],
+    4: [ // Sub Query Non-Corr (Test: Set Operators)
+        { q: "Which operator combines results and removes duplicates?", options: ["UNION ALL", "UNION", "INTERSECT", "MINUS"], ans: 1 },
+        { q: "Which operator returns common rows between two sets?", options: ["UNION", "EXCEPT", "INTERSECT", "CROSS"], ans: 2 }
+    ],
+    5: [ // Sub Query Corr (Test: Sub Query Non-Corr)
+        { q: "A non-correlated subquery executes:", options: ["Once for entire query", "Once per row", "Twice", "Never"], ans: 0 },
+        { q: "Can a non-correlated subquery run independently?", options: ["Yes", "No", "Only sometimes", "Never"], ans: 0 }
+    ],
+    6: [ // CTE & View (Test: Sub Query Corr)
+        { q: "A correlated subquery executes:", options: ["Once for entire query", "Once per row", "Randomly", "Never"], ans: 1 },
+        { q: "Does a correlated subquery depend on the outer query?", options: ["No", "Yes", "Maybe", "Sometimes"], ans: 1 }
+    ],
+    7: [ // Normalization (Test: CTE & View)
+        { q: "What is a CTE?", options: ["Common Table Expression", "Common Text Entry", "Central Table Entity", "None"], ans: 0 },
+        { q: "A View is known as a:", options: ["Physical Table", "Virtual Table", "Stored Procedure", "Trigger"], ans: 1 }
+    ],
+    8: [ // Transaction (Test: Normalization)
+        { q: "1NF requires columns to be:", options: ["Atomic", "Duplicate", "Null", "Complex"], ans: 0 },
+        { q: "The goal of normalization is to reduce:", options: ["Performance", "Redundancy", "Security", "Storage"], ans: 1 }
+    ],
+    9: [ // Indexing (Test: Transaction)
+        { q: "What does ACID stand for?", options: ["Atomicity, Consistency, Isolation, Durability", "All, Clear, In, Data", "Auto, Create, Insert, Delete", "None"], ans: 0 },
+        { q: "Which command saves a transaction?", options: ["ROLLBACK", "SAVEPOINT", "COMMIT", "END"], ans: 2 }
+    ],
+    10: [ // MongoDB Install (Test: Indexing)
+        { q: "Indexes are used to:", options: ["Slow down writes", "Speed up retrieval", "Hide data", "Encrypt data"], ans: 1 },
+        { q: "Which data structure is commonly used for indexes?", options: ["Stack", "Queue", "B-Tree", "Linked List"], ans: 2 }
+    ],
+    11: [ // CRUD Ops (Test: MongoDB Install)
+        { q: "MongoDB is a ___ database.", options: ["Relational", "NoSQL", "Graph", "Key-Value"], ans: 1 },
+        { q: "Data in MongoDB is stored in:", options: ["Tables", "Rows", "BSON Documents", "CSV"], ans: 2 }
+    ],
+    12: [ // Update & Query Ops (Test: CRUD Ops)
+        { q: "Which command inserts a document?", options: ["addOne", "insertOne", "put", "push"], ans: 1 },
+        { q: "Which command finds documents?", options: ["search", "select", "find", "get"], ans: 2 }
+    ],
+    13: [ // Embedding (Test: Update & Query Ops)
+        { q: "Which operator updates a value?", options: ["$set", "$get", "$put", "$update"], ans: 0 },
+        { q: "Which operator is used for 'greater than'?", options: ["$gt", "$lt", "$eq", "$gte"], ans: 0 }
+    ],
+    14: [ // Aggregation (Test: Embedding)
+        { q: "Embedding is preferred when data is:", options: ["Accessed together", "Rarely accessed", "Large", "Unrelated"], ans: 0 },
+        { q: "What is the alternative to Embedding?", options: ["Referencing", "Deleting", "Copying", "Sharding"], ans: 0 }
+    ],
+    15: [ // Final Session (Test: Aggregation)
+        { q: "Which stage filters documents in aggregation?", options: ["$group", "$match", "$sort", "$project"], ans: 1 },
+        { q: "Which stage groups documents?", options: ["$filter", "$match", "$group", "$limit"], ans: 2 }
+    ]
 };
 
+// In Data World each module's quiz checks the module before it, so module k's questions live at k+1.
+const quizFor = k => quizData[k + 1] || [];
+
 const TRACKS = {
-  P: {name: "Product", hrs: "9 to 10 hours a week",
-      text: "You are being lined up for product companies, so you do the whole ladder: every Core row and every Extra row. In class, answer from the product-based list. You will be asked why, not what."},
-  S: {name: "Service + SQL round", hrs: "7 to 8 hours a week",
-      text: "Core rows every day without fail. Extra rows on the days the Core set felt slow. Prepare the service-based question lists properly, because they come up in almost every written round and interview."},
-  F: {name: "Foundations", hrs: "7 hours a week, plus Week 0",
-      text: "Week 0 is not optional for you. After that, Core rows only, and any Hard problem is marked optional until you have finished the rest of the day. The theory days in Weeks 4 and 5 matter most: normalization and ACID come up in nearly every service-company round."},
-  D: {name: "Data & AIML", hrs: "8 hours a week in Weeks 1 to 3, 6 after",
-      text: "For data and AIML roles the SQL round is the interview, so Weeks 1 to 3 are where you go heavy: Core and Extra both, plus DataLemur and StrataScratch in Week 3. In Weeks 4 to 6 do the theory days and the Core rows, and leave the Extra rows for later."},
-  M: {name: "Maintenance", hrs: "3 to 4 hours a week",
-      text: "Keep the edge without the full load. Window functions in Week 3 and the Interview 15 in Week 6 are the parts to do properly. Everything else is marked optional, and the theory days are there if a conversion or joining interview comes up."}
+  P: {name: "Product", text: "Every Core and every Extra problem, every day. Answer from the product-company list: you will be asked why, not what."},
+  S: {name: "Service + SQL round", text: "All Core problems, every day. Extra problems when the Core set went quickly. Prepare the service-company list properly."},
+  F: {name: "Foundations", text: "Start Day 1 with the warm-up set. After that, Core problems only, and any Hard problem is optional for you. Days 5 and 6 matter most: normalization and ACID come up in almost every service-company round."},
+  D: {name: "Data & AIML", text: "For data and AIML roles the SQL round is the interview. On Days 1 to 4 do Core and Extra both. On Days 5 to 7 do the Core problems and the theory tasks."},
+  M: {name: "Maintenance", text: "Keep your edge without the full load. Day 4 (window functions) and Day 7 (the Interview 15) are the ones to do properly. Everything else is optional."}
 };
 
 const NOTES = {
-  bridge: "Do all of Week 0 before Week 1 starts. Everything after it assumes you can write a SELECT with GROUP BY without looking anything up.",
-  lc_none: "There is no LeetCode profile on your resume. Create an account (or link the one you have) and solve the ladder there, so the count shows up when a recruiter looks.",
-  lc_low: "Your LeetCode count is still low, so do the Extra rows in Weeks 1 and 2 as well, not only the Core ones.",
-  lc_easy: "Most of what you have solved so far is Easy. From Week 2 onwards, do the Medium Core problems of each day first.",
-  stretch: "You have room for more. Add DataLemur and StrataScratch in Week 3, and the CMU 15-445 lectures on MVCC and B+ trees in Weeks 5 and 6.",
-  slow: "Give yourself extra time. If a ladder day runs long, spread it over two evenings instead of skipping it. Skipped days are what break the sequence."
+  bridge: "Do the warm-up set at the top of Day 1 before anything else. The rest of the week assumes you can write a SELECT with GROUP BY without looking anything up.",
+  lc_none: "There is no LeetCode profile on your resume. Create an account (or link the one you have) and solve the problems there, so the count shows up when a recruiter looks.",
+  lc_low: "Your LeetCode count is still low, so on Days 1 and 2 do the Extra problems as well, not only the Core ones.",
+  lc_easy: "Most of what you have solved so far is Easy. From Day 3 onwards, do the Medium Core problems of the day first.",
+  stretch: "You have room for more. On Day 4 add a few window-function problems from DataLemur, and on Day 6 watch the CMU 15-445 lecture on B+ trees.",
+  slow: "Give yourself extra time. If a day runs long, finish it the next morning instead of skipping it. Skipped days are what break the sequence."
 };
 
-const START = new Date(2026, 10, 30); // Monday 30 Nov 2026, Week 0
+const START = new Date(2026, 10, 30); // Day 1 = Monday 30 Nov 2026
 
-const BRIDGE = {
-  week: 0, title: "Week 0: The bridge",
-  lede: "A short week for anyone who needs the basics back before the real course starts. Foundations students do all of it. Everyone else can do the quiz on day 6 to check where they are and skip the rest.",
-  decks: [1, 2, 3],
-  days: [
-    {d: 1, t: "Tables and keys", m: 60, items: [
-      ["Go through the 01 Data Modeling deck, then install PostgreSQL locally and create two tables that share a key.", null],
-      ["Select All", "https://www.hackerrank.com/challenges/select-all-sql/problem"],
-      ["Select By ID", "https://www.hackerrank.com/challenges/select-by-id/problem"],
-      ["Revising the Select Query II", "https://www.hackerrank.com/challenges/revising-the-select-query-2/problem"]]},
-    {d: 2, t: "Filtering and sorting", m: 60, items: [
-      ["Weather Observation Station 1", "https://www.hackerrank.com/challenges/weather-observation-station-1/problem"],
-      ["Weather Observation Station 4", "https://www.hackerrank.com/challenges/weather-observation-station-4/problem"],
-      ["Weather Observation Station 6", "https://www.hackerrank.com/challenges/weather-observation-station-6/problem"],
-      ["Weather Observation Station 7", "https://www.hackerrank.com/challenges/weather-observation-station-7/problem"]]},
-    {d: 3, t: "Aggregates", m: 60, items: [
-      ["Revising Aggregations: The Sum Function", "https://www.hackerrank.com/challenges/revising-aggregations-sum/problem"],
-      ["Revising Aggregations: Averages", "https://www.hackerrank.com/challenges/revising-aggregations-the-average-function/problem"],
-      ["Weather Observation Station 2", "https://www.hackerrank.com/challenges/weather-observation-station-2/problem"],
-      ["Weather Observation Station 13", "https://www.hackerrank.com/challenges/weather-observation-station-13/problem"]]},
-    {d: 4, t: "First joins", m: 60, items: [
-      ["Go through the 02 Joining deck. On your two tables from day 1, write INNER, LEFT and FULL joins and compare the row counts.", null],
-      ["Asian Population", "https://www.hackerrank.com/challenges/asian-population/problem"]]},
-    {d: 5, t: "Set operators", m: 45, items: [
-      ["Go through the 03 Set Operators deck. Write one UNION and one UNION ALL on your own tables and explain the difference to someone.", null]]},
-    {d: 6, t: "Check yourself", m: 30, items: [
-      ["Open the Data World site and pass the knowledge check for modules 01 to 04 without notes.", "https://satyakidas-sys.github.io/DBMS/"],
-      ["Redo anything from days 1 to 5 that you could not finish alone.", null]]}
-  ]
-};
-
-const WEEKS = [
-  {week: 1, title: "Grouping, joins and the NULL trap", short: "Grouping & Joins", arc: "SQL",
-   lede: "Most of you can already write a join. Marks get lost on two things: a fan-out that quietly doubles a SUM, and NOT IN returning nothing because of one NULL. This week starts there.",
-   decks: [1, 2],
-   recap: ["Logical execution order, written on the board by a student", "Three-valued logic: what does NULL = NULL return?", "COUNT(*) vs COUNT(col) vs COUNT(DISTINCT col)"],
-   core: [
-     ["Execution order as the mental model", "FROM, ON, JOIN, WHERE, GROUP BY, HAVING, SELECT, DISTINCT, ORDER BY, LIMIT. This is why a SELECT alias fails in WHERE but works in ORDER BY."],
-     ["WHERE vs HAVING", "before and after aggregation; HAVING with no GROUP BY; why a bare column in SELECT errors."],
-     ["Filter placement in an outer join", "a condition in ON versus in WHERE, and how the second one turns a LEFT JOIN back into an INNER."],
-     ["All join types", "plus self-join, semi-join and anti-join, each written three ways."],
-     ["The NULL trap, live", "NOT IN against a nullable column returns zero rows. NOT EXISTS and LEFT JOIN ... IS NULL do not."],
-     ["Fan-out", "join a 1:N table, watch the SUM double, then fix it by aggregating before the join."],
-     ["Product extension", "GROUPING SETS, ROLLUP, CUBE, and joining on an inequality (BETWEEN a validity range)."]],
-   drill: ["Employees Earning More Than Their Managers", "Rising Temperature (self-join, then date arithmetic)"],
-   service: ["Two tables on paper: write the output of INNER, LEFT, RIGHT and FULL.", "Difference between WHERE and HAVING, with an example.", "DELETE vs TRUNCATE vs DROP.", "Find duplicate rows, then delete them keeping one.", "What is a self-join and where is it used?"],
-   product: ["This report's revenue is 3x too high after a join. Diagnose it.", "NOT IN vs NOT EXISTS vs anti-join on a nullable column: semantics and cost.", "Moving a predicate from WHERE to ON: what changes and why?", "Count the rows produced by a CROSS JOIN of 3 tables, then justify it."],
-   checkpoint: "45-minute timed set: four unseen join and grouping problems, plus 15 theory MCQs on keys and join types.",
-   carry: "One page in your own notes: every way you have seen to express \"rows in A with no match in B\", with how each one treats NULL. It gets checked in the Week 2 recap."},
-  {week: 2, title: "Subqueries, CTEs and set logic", short: "Subqueries & CTEs", arc: "SQL",
-   lede: "This is the week that separates writing SQL from structuring it. Correlated subqueries are where queries become correct but far too slow, and that gap is exactly what a product interview probes.",
-   decks: [3, 4, 5, 6],
-   recap: ["The anti-join page, collected and spot-checked", "The fan-out bug, re-run on a fresh schema", "One student explains filter-in-ON vs filter-in-WHERE"],
-   core: [
-     ["Subquery shapes", "scalar, row, table, and where each is legal: SELECT, FROM, WHERE, HAVING."],
-     ["Correlated vs non-correlated", "the per-row execution model, and when the optimizer decorrelates it anyway."],
-     ["IN vs EXISTS vs JOIN", "same answer, three cost profiles. EXISTS stops at the first match."],
-     ["Derived tables to CTEs", "readability, reuse, and the Postgres MATERIALIZED / NOT MATERIALIZED fence."],
-     ["Recursive CTE", "anchor plus recursive term; walk a manager chain and generate a date spine."],
-     ["Set operations", "UNION vs UNION ALL (the dedup sort is not free), INTERSECT, EXCEPT."],
-     ["The rewrite drill", "one correlated subquery, rewritten as a join and as a CTE, timed against each other."]],
-   drill: ["Department Top Three Salaries, subquery version only (windows come next week)"],
-   service: ["What is a correlated subquery? Give an example.", "UNION vs UNION ALL: which is faster and why?", "Write the Nth highest salary using a subquery.", "Customers who never placed an order.", "Can a subquery return multiple rows in a WHERE = clause?"],
-   product: ["Rewrite this correlated subquery so it stops running per row.", "Manager chain of arbitrary depth: recursive CTE, with a cycle guard.", "When does a CTE hurt you compared to an inline subquery?", "EXCEPT vs NOT EXISTS on a 50M-row table."],
-   checkpoint: "Attempt the HackerRank SQL (Intermediate) certification unaided, in one sitting.",
-   carry: "Bring one correlated subquery you wrote this week. You will rewrite it as a window function at the board in the Week 3 recap."},
-  {week: 3, title: "Window functions", short: "Window Functions", arc: "SQL",
-   lede: "The single most useful week of the six. Window functions are now the default SQL coding round at Amazon, Flipkart, Walmart and every analytics-heavy role, and they are the most common reason a strong candidate runs out of time.",
-   decks: [],
-   deckNote: "Data World has no deck for window functions, so this week runs on the class and the ladder. DataLemur's free window-function tutorial is a good companion read.",
-   recap: ["Your own correlated subqueries, rewritten with OVER()", "Same output, one table scan, shown side by side"],
-   core: [
-     ["Anatomy", "OVER (PARTITION BY ... ORDER BY ... frame). PARTITION BY keeps rows; GROUP BY collapses them."],
-     ["ROW_NUMBER vs RANK vs DENSE_RANK", "one dataset with ties, three output columns printed together. This one slide answers half of all window questions."],
-     ["Frames", "ROWS BETWEEN vs RANGE BETWEEN, and the default frame that silently changes a running total when there are ties."],
-     ["Aggregates as windows", "running total, moving average, share of the partition total."],
-     ["LEAD / LAG", "consecutive-day streaks, month-over-month growth, gaps and islands."],
-     ["NTILE, FIRST_VALUE, LAST_VALUE", "and why LAST_VALUE returns the current row unless you give it a frame."],
-     ["Why WHERE rn = 1 fails", "execution order again; wrap it in a CTE, or use QUALIFY where the dialect has it."],
-     ["Top-N per group, three ways", "correlated subquery, self-join, window, with row counts compared."]],
-   drill: ["Human Traffic of Stadium, the classic consecutive-rows problem"],
-   service: ["RANK vs DENSE_RANK: the output on a tie, on paper.", "Third-highest salary using DENSE_RANK.", "Difference between PARTITION BY and GROUP BY.", "Top 2 earners per department."],
-   product: ["Gaps and islands: find each user's longest streak of consecutive active days.", "Running account balance, with the frame written out explicitly.", "Median per group without a MEDIAN function.", "Your running total is wrong on tied timestamps. Explain the default frame.", "Sessionize an event log: a new session after 30 idle minutes."],
-   checkpoint: "60-minute mock SQL round: four problems, at least one needing a window function, editor autocomplete off.",
-   carry: "The SQL part of the course ends here. Bring a list of every problem you could not finish in 15 minutes. That list is your revision set for the rest of the course."},
-  {week: 4, title: "Schema design: ER, keys, FDs and normal forms", short: "Schema & Normalization", arc: "Theory",
-   lede: "The big one for service-company interviews. Normalization is asked in almost every TCS, Infosys, Wipro, Cognizant and Accenture round. Product companies ask the same material as \"design the schema for this\".",
-   decks: [1, 7],
-   recap: ["SQL closing mock: three problems in 20 minutes, silent, graded", "Scores shared: this is the cohort's SQL baseline going into placements"],
-   core: [
-     ["ER essentials", "composite, derived and multivalued attributes, cardinality, total vs partial participation, weak entities, ternary relationships."],
-     ["ER to relational mapping", "the rules for 1:1, 1:N, M:N, weak entities and multivalued attributes; where the foreign key actually goes, and why."],
-     ["Keys", "super, candidate, primary, alternate, composite, foreign, surrogate; the natural vs surrogate tradeoff."],
-     ["Functional dependencies", "Armstrong's axioms, attribute closure, finding every candidate key from an FD set, canonical cover."],
-     ["1NF to 2NF to 3NF to BCNF", "on one running schema, decomposed live, naming the partial or transitive dependency at each step."],
-     ["Lossless join and dependency preservation", "the 3NF vs BCNF tradeoff, and the standard schema where BCNF loses a dependency."],
-     ["Denormalization", "when a read-heavy system deliberately goes backwards."],
-     ["Live build", "design the schema for a placement portal: students, companies, drives, rounds, offers."]],
-   drill: ["Given one unnormalized table, reach BCNF on paper in 8 minutes"],
-   service: ["Normalize this table to 3NF. The most-asked DBMS question there is.", "Define 1NF, 2NF, 3NF and BCNF with one example each.", "Primary key vs unique key vs candidate key.", "What is a foreign key, and what does ON DELETE CASCADE do?", "Draw the ER diagram for a library management system.", "What is a transitive dependency?"],
-   product: ["Design the schema for a food-delivery order flow. Now add ratings.", "Where would you denormalize this, and what does it cost on writes?", "Surrogate key vs natural key for a multi-tenant table.", "Derive every candidate key from this FD set.", "This schema is in 3NF but not BCNF. Show the anomaly it still allows."],
+const DAYS = [
+  {day: 1, title: "Data modeling and joins", decks: [1, 2],
+   why: "Most of you can already write a join. Marks get lost on two things: a fan-out that quietly doubles a SUM, and NOT IN returning nothing because of one NULL.",
+   learn: ["Logical execution order: FROM, ON, JOIN, WHERE, GROUP BY, HAVING, SELECT, DISTINCT, ORDER BY, LIMIT", "Filter in ON vs filter in WHERE, and how the second turns a LEFT JOIN into an INNER", "Anti-join three ways: NOT IN, NOT EXISTS, LEFT JOIN ... IS NULL, and what NULL does to each"],
+   warmup: [6, 7, 8, 9, 10, 26, 27],
+   core: [1, 2, 3, 4, 5, 18, 19, 36],
+   extra: [11, 12, 13, 17, 20, 21, 33, 34],
+   service: ["Two tables on paper: write the output of INNER, LEFT, RIGHT and FULL.", "DELETE vs TRUNCATE vs DROP.", "What is a self-join and where is it used?", "Primary key vs foreign key, with an example."],
+   product: ["This report's revenue is 3x too high after a join. Diagnose it.", "NOT IN vs NOT EXISTS vs anti-join on a nullable column: semantics and cost.", "Moving a predicate from WHERE to ON: what changes and why?"]},
+  {day: 2, title: "Set operators, GROUP BY and HAVING", decks: [3],
+   why: "Grouping is where most online-round problems live. HAVING COUNT > 1 alone answers a surprising number of them.",
+   learn: ["UNION vs UNION ALL (the dedup sort is not free), INTERSECT, EXCEPT", "WHERE vs HAVING: before and after aggregation", "COUNT(*) vs COUNT(col) vs COUNT(DISTINCT col)", "Relational division: customers who bought all products"],
+   core: [48, 49, 50, 51, 52, 37, 64, 65, 66],
+   extra: [22, 23, 24, 25, 67, 68, 79, 80, 81],
+   service: ["Difference between WHERE and HAVING, with an example.", "UNION vs UNION ALL: which is faster and why?", "Find duplicate rows, then delete them keeping one."],
+   product: ["Count the rows produced by a CROSS JOIN of 3 tables, then justify it.", "Customers who bought every product: write it two ways.", "EXCEPT vs NOT EXISTS on a 50M-row table."]},
+  {day: 3, title: "Subqueries, correlated and not", decks: [4, 5],
+   why: "This is the day that separates writing SQL from structuring it. Correlated subqueries are where queries become correct but far too slow.",
+   learn: ["Subquery shapes: scalar, row, table, and where each is legal", "Correlated vs non-correlated: the per-row execution model", "IN vs EXISTS vs JOIN: same answer, three cost profiles", "Nth highest salary: subquery, LIMIT/OFFSET, and the NULL-on-empty trap"],
+   core: [88, 89, 90, 100, 103, 111, 127, 128],
+   extra: [101, 102, 112, 113, 114, 119, 120, 129],
+   service: ["What is a correlated subquery? Give an example.", "Write the Nth highest salary using a subquery.", "Customers who never placed an order.", "Can a subquery return multiple rows in a WHERE = clause?"],
+   product: ["Rewrite this correlated subquery so it stops running per row.", "Second highest salary when there is only one row: what should come back?", "When would the optimizer turn your IN into a join?"]},
+  {day: 4, title: "CTEs, views and window functions", decks: [6],
+   why: "Window functions are now the default SQL round at most product and analytics companies, and the most common reason a strong candidate runs out of time. Data World has no deck for them, so the reading list below does that job.",
+   learn: ["CTE vs derived table vs view; recursive CTE for a manager chain", "ROW_NUMBER vs RANK vs DENSE_RANK on a dataset with ties", "Frames: ROWS vs RANGE, and the default frame that breaks running totals on ties", "LEAD / LAG for streaks and growth; why WHERE rn = 1 fails without a CTE"],
+   core: [139, 140, 146, 147, 153, 162, 164, 171],
+   extra: [121, 133, 148, 154, 165, 172, 182, 183],
+   service: ["What is a CTE? What is a view? How are they different?", "RANK vs DENSE_RANK: the output on a tie, on paper.", "Top 2 earners per department.", "PARTITION BY vs GROUP BY."],
+   product: ["Gaps and islands: each user's longest streak of consecutive active days.", "Your running total is wrong on tied timestamps. Explain the default frame.", "Manager chain of arbitrary depth: recursive CTE with a cycle guard."]},
+  {day: 5, title: "Normalization and schema design", decks: [7],
+   why: "Normalization is asked in almost every TCS, Infosys, Wipro, Cognizant and Accenture round. Product companies ask the same thing as \"design the schema for this\".",
+   learn: ["Keys: super, candidate, primary, alternate, foreign, surrogate", "Functional dependencies, attribute closure, finding candidate keys", "1NF, 2NF, 3NF, BCNF on one running example; partial vs transitive dependency", "ER to tables: where the foreign key goes for 1:1, 1:N and M:N"],
    theory: [
-     [1, "FD and attribute closure", "15 closure and candidate-key problems, worked by hand before checking any answer.", 60, "GfG, GATE PYQ"],
-     [2, "Normalization by hand", "Five unnormalized tables to BCNF. Write the FD set first, every time.", 70, "GfG, InterviewBit"],
-     [3, "ER modelling", "Draw and map to tables: library, hospital, e-commerce checkout.", 60, "Paper"],
-     [4, "Schema build", "Write real DDL for one design: keys, constraints, indexes. Load sample rows and query them.", 75, "PostgreSQL, DB Fiddle"],
-     [5, "Theory MCQs", "30 questions on ER, keys and normal forms, in the service-company written-round format.", 45, "InterviewBit, GfG"],
-     [6, "GATE-grade practice", "20 timed previous-year questions on functional dependencies and normalization.", 60, "GATE PYQ"]],
-   checkpoint: "Paired viva, 30 minutes each way: one of you designs a schema out loud, the other interviews from the service-based list.",
-   carry: "One schema, fully normalized, with DDL that runs. Week 5 uses your own schema to show lost updates and phantom reads."},
-  {week: 5, title: "Transactions, ACID, concurrency and isolation", short: "Transactions & ACID", arc: "Theory",
-   lede: "Everyone can recite ACID. Very few can say which isolation level a booking system needs, or what breaks at the level below it. That is where a product interview goes right after the recitation.",
-   decks: [8],
-   recap: ["Six schemas on screen: name the highest normal form and the violating dependency", "Ten seconds each, no discussion until all six are done"],
-   core: [
-     ["ACID, precisely", "a bank transfer for each letter, plus what enforces it: atomicity by the undo log, durability by the WAL, isolation by locks or MVCC, consistency by constraints and the application."],
-     ["Transaction states", "COMMIT, ROLLBACK, SAVEPOINT."],
-     ["Schedules and serializability", "conflict serializability via a precedence graph, drawn and checked for cycles live; view serializability named and bounded."],
-     ["Recoverable, cascadeless, strict schedules", "and why strict is what real engines implement."],
-     ["The four anomalies", "dirty read, non-repeatable read, phantom, lost update, each reproduced in two live psql sessions."],
-     ["The isolation matrix", "four levels against four anomalies, built by the class rather than shown."],
-     ["2PL", "basic, conservative, strict, rigorous; why strict 2PL prevents cascading aborts."],
-     ["Deadlock", "wait-for graph detection, wait-die vs wound-wait, timeouts in practice."],
-     ["MVCC", "how Postgres and InnoDB give readers a snapshot instead of a lock; SELECT ... FOR UPDATE; write skew surviving Repeatable Read."],
-     ["Recovery", "WAL, checkpoints, undo/redo, ARIES at the concept level."]],
-   drill: ["Two terminals, one seat inventory: oversell it, then fix it three ways"],
-   service: ["Explain ACID with an example. Expect this one every single time.", "List the isolation levels and what each prevents.", "What is a deadlock and how do you avoid it?", "What is a transaction? COMMIT vs ROLLBACK vs SAVEPOINT.", "Dirty read vs non-repeatable read vs phantom read."],
-   product: ["Choose an isolation level for seat booking, then name what still breaks.", "Two users decrement the same counter. Walk through the lost update, then prevent it.", "MVCC vs pessimistic locking: read behaviour, write behaviour, cost.", "Is this schedule conflict serializable? Draw the graph.", "Where does write skew survive Repeatable Read, and what fixes it?"],
+     ["Attribute closure: 10 problems by hand. Find every candidate key before checking the answer.", "GfG, GATE PYQ", 45],
+     ["Take three unnormalized tables to BCNF. Write the FD set first, every time.", "GfG, InterviewBit", 45],
+     ["Draw the ER diagram for a library system, map it to tables, and write the DDL in PostgreSQL.", "Paper, PostgreSQL", 40],
+     ["20 MCQs on keys and normal forms, timed.", "InterviewBit, GfG", 25]],
+   core: [191, 192, 195, 200],
+   extra: [196, 199, 203, 204],
+   service: ["Normalize this table to 3NF. The most-asked DBMS question there is.", "Define 1NF, 2NF, 3NF and BCNF with one example each.", "Primary key vs unique key vs candidate key.", "What is a transitive dependency?"],
+   product: ["Design the schema for a food-delivery order flow. Now add ratings.", "Where would you denormalize this, and what does it cost on writes?", "This schema is in 3NF but not BCNF. Show the anomaly it still allows."]},
+  {day: 6, title: "Transactions and indexing", decks: [8, 9],
+   why: "Everyone can recite ACID. Few can say which isolation level a booking system needs, or why a query on 100 million rows takes 40 seconds. That is where the interview goes next.",
+   learn: ["ACID with a bank transfer for each letter; COMMIT, ROLLBACK, SAVEPOINT", "Dirty read, non-repeatable read, phantom, lost update, and the isolation level that stops each", "Deadlock: wait-for graph, prevention, timeout", "B+ tree, clustered vs non-clustered, composite index and the left-prefix rule, reading EXPLAIN"],
    theory: [
-     [1, "ACID and transaction states", "Write all four properties from memory with your own example, then 20 MCQs.", 45, "GfG"],
-     [2, "Serializability", "15 schedules: conflict serializable or not, with the precedence graph drawn for each.", 70, "GATE PYQ, GfG"],
-     [3, "Isolation, hands-on", "Two psql sessions: reproduce all four anomalies, then re-run at each isolation level and record what changed.", 75, "PostgreSQL"],
-     [4, "Locking and deadlock", "2PL variants; wait-die vs wound-wait worked problems; wait-for graph detection.", 60, "GATE PYQ"],
-     [5, "MVCC and recovery", "Read the Postgres MVCC chapter; try FOR UPDATE and FOR SHARE; sketch how the WAL replays after a crash.", 60, "PG Docs, CMU 15-445"],
-     [6, "Timed theory", "25 previous-year questions on serializability, locking and recovery.", 60, "GATE PYQ"]],
-   checkpoint: "45-minute written test: one precedence graph, one isolation-level justification, one deadlock scenario, eight short answers.",
-   carry: "The isolation matrix filled in from memory, plus the one sentence you will actually say when asked which isolation level you would pick."},
-  {week: 6, title: "Indexing, query optimization and scale", short: "Indexing & Optimization", arc: "Theory",
-   lede: "This is where product interviews separate candidates. \"This query takes 40 seconds on 100 million rows\" cannot be answered from a definition. It needs the plan, the index, and a reason.",
-   decks: [9, 15],
-   deckNote: "Decks 10 to 14 (MongoDB) are useful background for the SQL vs NoSQL question on day 5 of the theory track.",
-   recap: ["Isolation matrix reproduced from memory", "One deadlock scenario, resolved out loud"],
-   core: [
-     ["Storage below the table", "pages, heap files, the buffer pool; row-store vs column-store and which workload each suits."],
-     ["B+ tree", "structure, fan-out, height at realistic row counts; why B+ beats B-tree on disk and beats hash for range scans."],
-     ["Clustered vs non-clustered", "covering indexes and the index-only scan."],
-     ["Composite indexes and the left-prefix rule", "will an index on (a, b) serve WHERE b = ? Answer before it is explained."],
-     ["The index killers", "a function around the column, a leading-wildcard LIKE, an implicit cast, low selectivity, OR across columns. Each reproduced, each plan read."],
-     ["Reading EXPLAIN ANALYZE", "seq scan vs index scan vs bitmap heap scan; estimated vs actual rows, and what a bad estimate tells you."],
-     ["Join algorithms", "nested loop, hash join, sort-merge, and when the planner picks each."],
-     ["Scaling out", "partitioning, sharding (range, hash, directory), picking a shard key; replication and read replicas."],
-     ["CAP, BASE, SQL vs NoSQL", "as an argument for a choice, not a definition."]],
-   drill: ["Full mock-interview format walked through", "One-page revision sheet handed out"],
-   service: ["What is an index? Types of indexes.", "Clustered vs non-clustered index.", "Advantages and disadvantages of indexing.", "SQL vs NoSQL: when would you use each?", "What is a view? A stored procedure? A trigger?"],
-   product: ["This query takes 40s on 100M rows. Walk me through the plan.", "Index on (a, b): does WHERE b = ? use it? What about WHERE a = ? ORDER BY b?", "Design the indexes for this read/write mix, and say what they cost on insert.", "Pick a shard key for a rides table. Now defend it against hot partitions.", "Height of a B+ tree over 100M rows, given the fan-out.", "Why did the planner choose a sequential scan over your index?"],
+     ["Write the isolation matrix (4 levels x 4 anomalies) from memory, then check it.", "GfG", 20],
+     ["Two psql sessions: reproduce a dirty read or lost update, then fix it with a higher isolation level or SELECT ... FOR UPDATE.", "PostgreSQL", 45],
+     ["10 serializability problems: draw the precedence graph for each.", "GATE PYQ", 40],
+     ["Make a 1M-row table, time a query, add an index, compare EXPLAIN ANALYZE before and after.", "PostgreSQL", 40]],
+   core: [224, 227, 230, 207],
+   extra: [215, 218, 221, 208, 211, 212],
+   service: ["Explain ACID with an example. Expect this one every single time.", "List the isolation levels and what each prevents.", "What is a deadlock and how do you avoid it?", "Clustered vs non-clustered index. Advantages and disadvantages of indexing."],
+   product: ["Choose an isolation level for seat booking, then name what still breaks.", "Index on (a, b): does WHERE b = ? use it?", "This query takes 40s on 100M rows. Walk me through the plan.", "Why did the planner choose a sequential scan over your index?"]},
+  {day: 7, title: "MongoDB, final session and the mock", decks: [10, 11, 12, 13, 14, 15],
+   why: "The last day closes the loop: enough MongoDB to answer SQL vs NoSQL with a reason, then the Interview 15 against the clock, then a mock with a partner.",
+   learn: ["Documents vs rows; when to embed and when to reference", "insertOne, find, $set, $gt; a $match then $group pipeline", "SQL vs NoSQL as a choice with reasons, not a definition"],
    theory: [
-     [1, "B+ trees by hand", "Insert and delete through splits and merges on paper; compute the height for a given fan-out and row count.", 60, "GATE PYQ, Paper"],
-     [2, "Index, measured", "Generate a 1M-row table; time a query; add the index; run EXPLAIN ANALYZE before and after and note both.", 70, "PostgreSQL"],
-     [3, "The index killers", "Reproduce all five on your own table; read the plan each time; write one line on why the index was skipped.", 65, "PostgreSQL"],
-     [4, "Composite index design", "Use The Index, Luke chapters 1 to 3, then design indexes for five given query workloads.", 60, "use-the-index-luke.com"],
-     [5, "Scale and NoSQL", "Schema, shard key and index plan for three systems: ride-hailing trips, ticket booking, chat messages.", 70, "Paper, CMU 15-445"],
-     [6, "Revision sheet", "Condense all six weeks onto one page, in your own handwriting. This is what you reread before every interview.", 45, "Paper"]],
-   ladderNote: "This week's ladder is the Interview 15: the problems that come up most, across every pattern. Day 6 has no new problems: a 45-minute SQL round and a 30-minute theory viva run by your partner, then swap.",
-   checkpoint: "Re-solve every problem still unticked, timed. Then write the one-page revision sheet by hand. Course complete.",
-   carry: "Exit criterion: solve a Medium LeetCode database problem in under 12 minutes, normalize any table to BCNF on paper, and give a reasoned answer, not a definition, to \"why is this query slow\"."}
+     ["Install MongoDB, insert ten documents, run one find with a filter and one $match + $group aggregation.", "MongoDB", 40],
+     ["Solve the Interview 15 below in one sitting, timed. Aim for under 12 minutes per Medium.", "LeetCode, HackerRank", 120],
+     ["Peer mock: 45-minute SQL round, then a 30-minute theory viva from the question lists of all seven days. Swap and repeat.", "Partner", 75],
+     ["Write your one-page revision sheet by hand. This is what you reread before every interview.", "Paper", 30]],
+   coreLabel: "The Interview 15: re-solve, timed",
+   core: [233, 234, 235, 238, 239, 240, 243, 244, 245, 248, 249, 250, 253, 254, 255],
+   extra: [236, 237, 241, 242],
+   service: ["SQL vs NoSQL: when would you use each?", "What is a view? A stored procedure? A trigger?", "Embedding vs referencing in MongoDB."],
+   product: ["Pick a shard key for a rides table. Now defend it against hot partitions.", "Model chat messages in MongoDB: embed or reference, and why.", "Height of a B+ tree over 100M rows, given the fan-out."]}
 ];
 
 const PLATFORMS = [
-  ["LeetCode Database", "Main SQL practice, Weeks 1 to 3", "The free problems in the database set are enough. Premium adds volume, not new patterns.", "https://leetcode.com/problemset/database/"],
-  ["HackerRank SQL", "Volume and certification", "Good for join drills and for the SQL (Intermediate) certificate, which several service recruiters recognise.", "https://www.hackerrank.com/domains/sql"],
-  ["Data World", "Slides and quick checks", "The 15 module decks used in class, each with a short knowledge check before it opens.", "https://satyakidas-sys.github.io/DBMS/"],
-  ["DataLemur", "Interview realism, Week 3", "Questions taken from real FAANG and fintech rounds. The free tier has enough window and analytics problems.", "https://datalemur.com/"],
-  ["StrataScratch", "Analytics style, Week 3", "Company-tagged problems with messier schemas. The closest thing to a real product-company data round.", "https://www.stratascratch.com/"],
-  ["GeeksforGeeks DBMS", "Theory MCQs, Weeks 4 to 6", "The format service-company written rounds actually use. Speed matters more than depth here.", "https://www.geeksforgeeks.org/dbms/"],
+  ["Data World", "Slides and quick checks", "The 15 module decks, each with a short knowledge check.", "https://satyakidas-sys.github.io/DBMS/"],
+  ["LeetCode Database", "Main SQL practice", "The free problems in the database set are enough. Premium adds volume, not new patterns.", "https://leetcode.com/problemset/database/"],
+  ["HackerRank SQL", "Volume and certification", "Good for join drills and the SQL (Intermediate) certificate, which several service recruiters recognise.", "https://www.hackerrank.com/domains/sql"],
+  ["DataLemur", "Window functions, Day 4", "Questions from real FAANG and fintech rounds. The free tier is enough.", "https://datalemur.com/"],
+  ["GeeksforGeeks DBMS", "Theory MCQs, Days 5 and 6", "The format service-company written rounds actually use.", "https://www.geeksforgeeks.org/dbms/"],
   ["InterviewBit DBMS", "Structured theory", "Ordered coverage of ER, normalization and transactions, with short model answers.", "https://www.interviewbit.com/dbms-interview-questions/"],
-  ["GATE previous-year questions", "Rigour, Weeks 4 to 6", "Normalization, serializability and B+ trees are asked more precisely here than in any interview. That is the point.", null],
-  ["PostgreSQL, locally", "Every hands-on day", "Two psql sessions show isolation anomalies better than any article. EXPLAIN ANALYZE is required in Week 6.", "https://www.postgresql.org/download/"],
-  ["Use The Index, Luke", "Reference, Week 6", "The clearest free explanation of composite indexes and why the planner ignores yours.", "https://use-the-index-luke.com/"],
-  ["CMU 15-445", "Optional depth, Weeks 5 and 6", "For anyone aiming at top product companies: lectures on MVCC, join algorithms and B+ trees.", "https://15445.courses.cs.cmu.edu/"]
+  ["PostgreSQL, locally", "Hands-on days", "Two psql sessions show isolation anomalies better than any article.", "https://www.postgresql.org/download/"],
+  ["Use The Index, Luke", "Reference, Day 6", "The clearest free explanation of composite indexes.", "https://use-the-index-luke.com/"]
 ];
 
 const NIGHT = [
@@ -420,63 +410,58 @@ const NIGHT = [
 ];
 
 const STUDENTS = [{"name":"A M Yeeshu","enrol":230111,"track":"M","notes":[]},{"name":"Abhay Pratap Rana","enrol":230055,"track":"D","notes":[]},{"name":"Abhijeet Kumar Shah","enrol":230036,"track":"F","notes":["bridge"]},{"name":"Abhishek Meena","enrol":230137,"track":"D","notes":["bridge","stretch","slow"]},{"name":"Adithya Kammati","enrol":230145,"track":"M","notes":[]},{"name":"Aditya Raj Sharma","enrol":230123,"track":"F","notes":["bridge"]},{"name":"Agrapujya Lashkari","enrol":230070,"track":"S","notes":[]},{"name":"Akash G","enrol":230098,"track":"S","notes":[]},{"name":"Aman Kumar","enrol":230064,"track":"F","notes":[]},{"name":"Aman Kumar","enrol":230065,"track":"M","notes":[]},{"name":"Amod Ranjan","enrol":230089,"track":"M","notes":[]},{"name":"Ankush","enrol":230146,"track":"D","notes":["bridge","slow"]},{"name":"Anuj Kumar Singh","enrol":230073,"track":"M","notes":[]},{"name":"Aryan Soni","enrol":230049,"track":"S","notes":[]},{"name":"Ashwin Sathiyamoorthy","enrol":230051,"track":"D","notes":[]},{"name":"Asmit Kumar","enrol":230063,"track":"M","notes":["lc_low"]},{"name":"Aviral Singh","enrol":230135,"track":"S","notes":[]},{"name":"Ayush Gupta","enrol":230092,"track":"S","notes":["bridge"]},{"name":"Belal Raza","enrol":230094,"track":"F","notes":["lc_none"]},{"name":"Bhavani Shanker Pichuka","enrol":230138,"track":"P","notes":["stretch"]},{"name":"Bhavishya Sahay","enrol":230071,"track":"M","notes":[]},{"name":"C. Murali Madhav","enrol":230115,"track":"D","notes":["lc_none"]},{"name":"Charan Adithya","enrol":230075,"track":"S","notes":["lc_low"]},{"name":"Dally R","enrol":230143,"track":"F","notes":["lc_low","slow"]},{"name":"Deepanshu Mehta","enrol":230124,"track":"P","notes":[]},{"name":"Dibyajyoti Behera","enrol":230052,"track":"M","notes":[]},{"name":"Divyanshi Sachan","enrol":230069,"track":"D","notes":["bridge","slow"]},{"name":"Gangadhar Yadav","enrol":230038,"track":"M","notes":[]},{"name":"Harsh Gupta","enrol":230093,"track":"D","notes":["bridge","lc_none"]},{"name":"Himanshu Rawat","enrol":230096,"track":"M","notes":[]},{"name":"J Amathziah","enrol":230139,"track":"D","notes":["stretch"]},{"name":"Janhvi Yadav","enrol":230117,"track":"M","notes":["lc_none"]},{"name":"Jithendranath Akula","enrol":230120,"track":"S","notes":[]},{"name":"Kalash Kumari Thakur","enrol":230136,"track":"D","notes":["slow"]},{"name":"Kanhaiya Kumar","enrol":230062,"track":"P","notes":["stretch"]},{"name":"Karthik Reddy","enrol":230035,"track":"P","notes":[]},{"name":"Kartik Yadav","enrol":230068,"track":"P","notes":["stretch"]},{"name":"Kush Agarwal","enrol":230050,"track":"M","notes":[]},{"name":"Mahendra Parihar","enrol":230140,"track":"F","notes":[]},{"name":"Manasa Chinnam","enrol":230078,"track":"F","notes":["lc_none","slow"]},{"name":"Manish Kumar","enrol":230152,"track":"P","notes":[]},{"name":"Mann Vaswani","enrol":230132,"track":"M","notes":[]},{"name":"Manshu Saini","enrol":230118,"track":"M","notes":[]},{"name":"Manu Vahan","enrol":230125,"track":"F","notes":["bridge","slow"]},{"name":"Meenaksh Singhania","enrol":230040,"track":"D","notes":["slow"]},{"name":"Meesala Sree Sai Nath","enrol":230103,"track":"M","notes":[]},{"name":"Mehak Jain","enrol":230079,"track":"M","notes":[]},{"name":"Monu Kumar","enrol":230113,"track":"M","notes":["lc_low"]},{"name":"Nikhil Raj","enrol":230080,"track":"D","notes":["stretch"]},{"name":"Nilesh Chakrabarty","enrol":230053,"track":"F","notes":["lc_none","slow"]},{"name":"Pintu Singh","enrol":230105,"track":"F","notes":["bridge","slow"]},{"name":"Pottabathini Vivekananda","enrol":230077,"track":"P","notes":["stretch"]},{"name":"Prabhat Kumar","enrol":230130,"track":"M","notes":[]},{"name":"Pranay Sarkar","enrol":230047,"track":"S","notes":["bridge","lc_easy","slow"]},{"name":"Pranay Vishwakarma","enrol":230083,"track":"D","notes":["stretch"]},{"name":"Prashant Kumar","enrol":230101,"track":"M","notes":[]},{"name":"Prerak Arya","enrol":230039,"track":"M","notes":[]},{"name":"Prince Sahoo","enrol":230060,"track":"P","notes":["stretch"]},{"name":"Priyanshu Jangra","enrol":230157,"track":"P","notes":["lc_none"]},{"name":"Pugazhendhi J","enrol":230066,"track":"P","notes":["stretch"]},{"name":"Raman Luhach","enrol":230107,"track":"P","notes":[]},{"name":"Ravi Yadav","enrol":230131,"track":"F","notes":["bridge","slow"]},{"name":"Rhythm Jain","enrol":230088,"track":"D","notes":["bridge","lc_low","slow"]},{"name":"Rishabh Gusain","enrol":230158,"track":"F","notes":["lc_low","slow"]},{"name":"Ritesh Patil","enrol":230056,"track":"D","notes":["lc_low"]},{"name":"Ritik Raj","enrol":230106,"track":"P","notes":[]},{"name":"Ronit Kumar Choudhary","enrol":230074,"track":"D","notes":["bridge","lc_none"]},{"name":"Sahil Sarawgi","enrol":230153,"track":"M","notes":["lc_none"]},{"name":"Sai Kiran Bompelliwar","enrol":230046,"track":"P","notes":["stretch"]},{"name":"Sai Vikas","enrol":230121,"track":"M","notes":["lc_none"]},{"name":"Saloni Sharma","enrol":230087,"track":"D","notes":[]},{"name":"Samarth Shekhar","enrol":230042,"track":"F","notes":["lc_none"]},{"name":"Samyak Mittal","enrol":230091,"track":"M","notes":[]},{"name":"Sanskar Singh","enrol":230058,"track":"F","notes":["bridge","slow"]},{"name":"Satyam Kaushik","enrol":230151,"track":"F","notes":["bridge","lc_none"]},{"name":"Satyarth","enrol":230059,"track":"F","notes":["lc_none","slow"]},{"name":"Shashwat","enrol":230127,"track":"F","notes":["bridge","lc_low"]},{"name":"Shivansh Gupta","enrol":230054,"track":"S","notes":["bridge","slow"]},{"name":"Shiven Ahuja","enrol":230114,"track":"P","notes":[]},{"name":"Siddhartha Shukla","enrol":230104,"track":"F","notes":["bridge","lc_none","slow"]},{"name":"Soniya Malviya","enrol":230159,"track":"M","notes":[]},{"name":"Soumyaranjan Behera","enrol":230102,"track":"F","notes":["bridge","slow"]},{"name":"Subham Mahapatra","enrol":230037,"track":"M","notes":["lc_none"]},{"name":"Sugat Athawale","enrol":230109,"track":"F","notes":["bridge","slow"]},{"name":"Suyash Parmar","enrol":230057,"track":"F","notes":["bridge","slow"]},{"name":"Tejmul Movin","enrol":230141,"track":"F","notes":["bridge","slow"]},{"name":"Udita","enrol":230082,"track":"S","notes":[]},{"name":"Vaiditya Tanwar","enrol":230086,"track":"M","notes":["lc_none"]},{"name":"Vishesh Rao","enrol":230129,"track":"S","notes":["slow"]},{"name":"Vishesh Rao","enrol":230043,"track":"S","notes":["bridge","lc_easy"]},{"name":"Vivek","enrol":230119,"track":"M","notes":[]},{"name":"Yash Goyal","enrol":230048,"track":"S","notes":["lc_none"]},{"name":"Yash Lunawat","enrol":230110,"track":"M","notes":[]},{"name":"Yashi Gupta","enrol":230072,"track":"M","notes":["lc_none"]}];
-const LADDER = [{"week":1,"days":[{"day":1,"title":"Inner & outer joins","mins":75,"problems":[{"n":1,"title":"Combine Two Tables","platform":"LeetCode","lc":175,"diff":"Easy","tier":"core","note":"LEFT JOIN keeps the unmatched row. INNER would silently drop it — the whole distinction in one problem.","url":"https://leetcode.com/problems/combine-two-tables/"},{"n":2,"title":"Replace Employee ID With The Unique Identifier","platform":"LeetCode","lc":1378,"diff":"Easy","tier":"core","note":"Same shape, reversed direction. Confirms you read which table is preserved.","url":"https://leetcode.com/problems/replace-employee-id-with-the-unique-identifier/"},{"n":3,"title":"Product Sales Analysis I","platform":"LeetCode","lc":1068,"diff":"Easy","tier":"core","note":"Join on a two-column key.","url":"https://leetcode.com/problems/product-sales-analysis-i/"},{"n":4,"title":"Customer Who Visited but Did Not Make Any Transactions","platform":"LeetCode","lc":1581,"diff":"Easy","tier":"core","note":"Your first anti-join. Write it as LEFT JOIN … IS NULL, then again as NOT EXISTS.","url":"https://leetcode.com/problems/customer-who-visited-but-did-not-make-any-transactions/"},{"n":5,"title":"Rising Temperature","platform":"LeetCode","lc":197,"diff":"Easy","tier":"core","note":"Self-join on a date offset. Do not use LAG yet — that is Week 3.","url":"https://leetcode.com/problems/rising-temperature/"},{"n":6,"title":"Revising the Select Query I","platform":"HackerRank","lc":null,"diff":null,"tier":"extra","note":"","url":"https://www.hackerrank.com/challenges/revising-the-select-query/problem?isFullScreen=true"},{"n":7,"title":"Japanese Cities' Attributes","platform":"HackerRank","lc":null,"diff":null,"tier":"extra","note":"","url":"https://www.hackerrank.com/challenges/japanese-cities-attributes/problem?isFullScreen=false"},{"n":8,"title":"Weather Observation Station 3","platform":"HackerRank","lc":null,"diff":null,"tier":"extra","note":"","url":"https://www.hackerrank.com/challenges/weather-observation-station-3/problem?isFullScreen=false"},{"n":9,"title":"Weather Observation Station 5","platform":"HackerRank","lc":null,"diff":null,"tier":"extra","note":"","url":"https://www.hackerrank.com/challenges/weather-observation-station-5/problem?isFullScreen=false"},{"n":10,"title":"Higher Than 75 Marks","platform":"HackerRank","lc":null,"diff":null,"tier":"extra","note":"","url":"https://www.hackerrank.com/challenges/more-than-75-marks/problem?isFullScreen=true"},{"n":11,"title":"Find Customer Referee","platform":"LeetCode","lc":584,"diff":"Easy","tier":"extra","note":"","url":"https://leetcode.com/problems/find-customer-referee/"},{"n":12,"title":"Big Countries","platform":"LeetCode","lc":595,"diff":"Easy","tier":"extra","note":"","url":"https://leetcode.com/problems/big-countries/"},{"n":13,"title":"Recyclable and Low Fat Products","platform":"LeetCode","lc":1757,"diff":"Easy","tier":"extra","note":"","url":"https://leetcode.com/problems/recyclable-and-low-fat-products/"}]},{"day":2,"title":"Join then aggregate","mins":90,"problems":[{"n":17,"title":"Average Time of Process per Machine","platform":"LeetCode","lc":1661,"diff":"Easy","tier":"core","note":"Self-join, then aggregate the difference.","url":"https://leetcode.com/problems/average-time-of-process-per-machine/"},{"n":18,"title":"Employee Bonus","platform":"LeetCode","lc":577,"diff":"Easy","tier":"core","note":"LEFT JOIN with a NULL-aware filter. The NULL row must survive.","url":"https://leetcode.com/problems/employee-bonus/"},{"n":19,"title":"Students and Examinations","platform":"LeetCode","lc":1280,"diff":"Easy","tier":"core","note":"CROSS JOIN builds the full grid, LEFT JOIN fills it. The only place CROSS JOIN is the right answer.","url":"https://leetcode.com/problems/students-and-examinations/"},{"n":20,"title":"Managers with at Least 5 Direct Reports","platform":"LeetCode","lc":570,"diff":"Medium","tier":"core","note":"Self-join plus HAVING.","url":"https://leetcode.com/problems/managers-with-at-least-5-direct-reports/"},{"n":21,"title":"Confirmation Rate","platform":"LeetCode","lc":1934,"diff":"Medium","tier":"core","note":"LEFT JOIN plus conditional aggregate; absent rows must round to 0.00, not NULL.","url":"https://leetcode.com/problems/confirmation-rate/"},{"n":22,"title":"Project Employees I","platform":"LeetCode","lc":1075,"diff":"Easy","tier":"extra","note":"","url":"https://leetcode.com/problems/project-employees-i/"},{"n":23,"title":"Average Selling Price","platform":"LeetCode","lc":1251,"diff":"Easy","tier":"extra","note":"","url":"https://leetcode.com/problems/average-selling-price/"},{"n":24,"title":"Queries Quality and Percentage","platform":"LeetCode","lc":1211,"diff":"Easy","tier":"extra","note":"","url":"https://leetcode.com/problems/queries-quality-and-percentage/"},{"n":25,"title":"Percentage of Users Attended a Contest","platform":"LeetCode","lc":1633,"diff":"Easy","tier":"extra","note":"","url":"https://leetcode.com/problems/percentage-of-users-attended-a-contest/"},{"n":26,"title":"Average Population","platform":"HackerRank","lc":null,"diff":null,"tier":"extra","note":"","url":"https://www.hackerrank.com/challenges/average-population/problem?isFullScreen=true"},{"n":27,"title":"Japan Population","platform":"HackerRank","lc":null,"diff":null,"tier":"extra","note":"","url":"https://www.hackerrank.com/challenges/japan-population/problem?isFullScreen=true"},{"n":28,"title":"Top Earners","platform":"HackerRank","lc":null,"diff":null,"tier":"extra","note":"","url":"https://www.hackerrank.com/challenges/earnings-of-employees?isFullScreen=true"},{"n":29,"title":"Revising Aggregations - The Count Function","platform":"HackerRank","lc":null,"diff":null,"tier":"extra","note":"","url":"https://www.hackerrank.com/challenges/revising-aggregations-the-count-function/problem?isFullScreen=true"}]},{"day":3,"title":"Multi-table joins","mins":90,"problems":[{"n":33,"title":"Top Travellers","platform":"LeetCode","lc":1407,"diff":"Easy","tier":"core","note":"Aggregate over an outer join — COALESCE the NULL before it reaches SUM.","url":"https://leetcode.com/problems/top-travellers/"},{"n":34,"title":"Market Analysis I","platform":"LeetCode","lc":1158,"diff":"Medium","tier":"core","note":"Two joins, one aggregate, one date filter. Watch the fan-out.","url":"https://leetcode.com/problems/market-analysis-i/"},{"n":35,"title":"Bank Account Summary II","platform":"LeetCode","lc":1587,"diff":"Easy","tier":"core","note":"Join, then HAVING on the aggregate.","url":"https://leetcode.com/problems/bank-account-summary-ii/"},{"n":36,"title":"Employees Earning More Than Their Managers","platform":"LeetCode","lc":181,"diff":"Easy","tier":"core","note":"Self-join comparison — asked verbatim in interviews.","url":"https://leetcode.com/problems/employees-earning-more-than-their-managers/"},{"n":37,"title":"Employees With Missing Information","platform":"LeetCode","lc":1965,"diff":"Easy","tier":"core","note":"UNION of two anti-joins, ordered.","url":"https://leetcode.com/problems/employees-with-missing-information/"},{"n":38,"title":"Article Views I","platform":"LeetCode","lc":1148,"diff":"Easy","tier":"extra","note":"","url":"https://leetcode.com/problems/article-views-i/"},{"n":39,"title":"User Activity for the Past 30 Days I","platform":"LeetCode","lc":1141,"diff":"Easy","tier":"extra","note":"","url":"https://leetcode.com/problems/user-activity-for-the-past-30-days-i/"},{"n":40,"title":"Game Play Analysis I","platform":"LeetCode","lc":511,"diff":"Easy","tier":"extra","note":"","url":"https://leetcode.com/problems/game-play-analysis-i/"},{"n":41,"title":"Population Census","platform":"HackerRank","lc":null,"diff":null,"tier":"extra","note":"","url":"https://www.hackerrank.com/challenges/asian-population/problem?isFullScreen=true"},{"n":42,"title":"African Cities","platform":"HackerRank","lc":null,"diff":null,"tier":"extra","note":"","url":"https://www.hackerrank.com/challenges/african-cities/problem?isFullScreen=true"},{"n":43,"title":"Average Population of Each Continent","platform":"HackerRank","lc":null,"diff":null,"tier":"extra","note":"","url":"https://www.hackerrank.com/challenges/average-population-of-each-continent/problem?isFullScreen=true"},{"n":44,"title":"The Report","platform":"HackerRank","lc":null,"diff":null,"tier":"extra","note":"","url":"https://www.hackerrank.com/challenges/the-report?isFullScreen=true"}]},{"day":4,"title":"GROUP BY and HAVING","mins":85,"problems":[{"n":48,"title":"Number of Unique Subjects Taught by Each Teacher","platform":"LeetCode","lc":2356,"diff":"Easy","tier":"core","note":"COUNT(DISTINCT) vs COUNT.","url":"https://leetcode.com/problems/number-of-unique-subjects-taught-by-each-teacher/"},{"n":49,"title":"Classes With at Least 5 Students","platform":"LeetCode","lc":596,"diff":"Easy","tier":"core","note":"HAVING after GROUP BY — the template for every threshold question.","url":"https://leetcode.com/problems/classes-with-at-least-5-students/"},{"n":50,"title":"Find Followers Count","platform":"LeetCode","lc":1729,"diff":"Easy","tier":"core","note":"The simplest group-and-count. Two minutes.","url":"https://leetcode.com/problems/find-followers-count/"},{"n":51,"title":"Biggest Single Number","platform":"LeetCode","lc":619,"diff":"Easy","tier":"core","note":"HAVING COUNT = 1, then MAX over the result.","url":"https://leetcode.com/problems/biggest-single-number/"},{"n":52,"title":"Duplicate Emails","platform":"LeetCode","lc":182,"diff":"Easy","tier":"core","note":"HAVING COUNT > 1 — memorise this shape, it returns all course.","url":"https://leetcode.com/problems/duplicate-emails/"},{"n":53,"title":"Not Boring Movies","platform":"LeetCode","lc":620,"diff":"Easy","tier":"extra","note":"","url":"https://leetcode.com/problems/not-boring-movies/"},{"n":54,"title":"Swap Sex of Employees","platform":"LeetCode","lc":627,"diff":"Easy","tier":"extra","note":"","url":"https://leetcode.com/problems/swap-salary/"},{"n":55,"title":"Calculate Special Bonus","platform":"LeetCode","lc":1873,"diff":"Easy","tier":"extra","note":"","url":"https://leetcode.com/problems/calculate-special-bonus/"},{"n":56,"title":"Invalid Tweets","platform":"LeetCode","lc":1683,"diff":"Easy","tier":"extra","note":"","url":"https://leetcode.com/problems/invalid-tweets/"},{"n":57,"title":"Top Competitors","platform":"HackerRank","lc":null,"diff":null,"tier":"extra","note":"","url":"https://www.hackerrank.com/challenges/full-score?isFullScreen=true"},{"n":58,"title":"Ollivander's Inventory","platform":"HackerRank","lc":null,"diff":null,"tier":"extra","note":"","url":"https://www.hackerrank.com/challenges/harry-potter-and-wands?isFullScreen=true"},{"n":59,"title":"Challenges","platform":"HackerRank","lc":null,"diff":null,"tier":"extra","note":"","url":"https://www.hackerrank.com/challenges/challenges?isFullScreen=true"}]},{"day":5,"title":"Grouping, harder","mins":90,"problems":[{"n":64,"title":"Customer Placing the Largest Number of Orders","platform":"LeetCode","lc":586,"diff":"Easy","tier":"core","note":"Group, order, limit. Then ask yourself what happens on a tie.","url":"https://leetcode.com/problems/customer-placing-the-largest-number-of-orders/"},{"n":65,"title":"Actors and Directors Who Cooperated At Least Three Times","platform":"LeetCode","lc":1050,"diff":"Easy","tier":"core","note":"GROUP BY on two columns.","url":"https://leetcode.com/problems/actors-and-directors-who-cooperated-at-least-three-times/"},{"n":66,"title":"Sales Analysis III","platform":"LeetCode","lc":1084,"diff":"Easy","tier":"core","note":"HAVING with MIN and MAX over a date range — both bounds must be inside.","url":"https://leetcode.com/problems/sales-analysis-iii/"},{"n":67,"title":"Daily Leads and Partners","platform":"LeetCode","lc":1693,"diff":"Easy","tier":"core","note":"Two COUNT(DISTINCT) in a single pass.","url":"https://leetcode.com/problems/daily-leads-and-partners/"},{"n":68,"title":"Find Total Time Spent by Each Employee","platform":"LeetCode","lc":1741,"diff":"Easy","tier":"core","note":"SUM of a difference, grouped on two keys.","url":"https://leetcode.com/problems/find-total-time-spent-by-each-employee/"},{"n":69,"title":"Find Books with No Available Copies","platform":"LeetCode","lc":3570,"diff":"Easy","tier":"extra","note":"","url":"https://leetcode.com/problems/find-books-with-no-available-copies/"},{"n":70,"title":"Find Users with High Token Usage","platform":"LeetCode","lc":3793,"diff":"Easy","tier":"extra","note":"","url":"https://leetcode.com/problems/find-users-with-high-token-usage/"},{"n":71,"title":"Contest Leaderboard","platform":"HackerRank","lc":null,"diff":null,"tier":"extra","note":"","url":"https://www.hackerrank.com/challenges/contest-leaderboard?isFullScreen=true"},{"n":72,"title":"The Blunder","platform":"HackerRank","lc":null,"diff":null,"tier":"extra","note":"","url":"https://www.hackerrank.com/challenges/the-blunder?isFullScreen=true"},{"n":73,"title":"Population Density Difference","platform":"HackerRank","lc":null,"diff":null,"tier":"extra","note":"","url":"https://www.hackerrank.com/challenges/population-density-difference/problem?isFullScreen=false"}]},{"day":6,"title":"The hard three","mins":95,"problems":[{"n":79,"title":"Customers Who Bought All Products","platform":"LeetCode","lc":1045,"diff":"Medium","tier":"core","note":"Relational division: COUNT(DISTINCT) equals the total. A real interview favourite.","url":"https://leetcode.com/problems/customers-who-bought-all-products/"},{"n":80,"title":"Product Sales Analysis III","platform":"LeetCode","lc":1070,"diff":"Medium","tier":"core","note":"First year per product. Solve it without windows now — you will rewrite it in Week 3.","url":"https://leetcode.com/problems/product-sales-analysis-iii/"},{"n":81,"title":"Trips and Users","platform":"LeetCode","lc":262,"diff":"Hard","tier":"core","note":"Hard. Two joins, a filtered aggregate and rounding. Budget 25 minutes and do not look.","url":"https://leetcode.com/problems/trips-and-users/"},{"n":82,"title":"SQL Project Planning","platform":"HackerRank","lc":null,"diff":null,"tier":"extra","note":"","url":"https://www.hackerrank.com/challenges/sql-projects?isFullScreen=true"},{"n":83,"title":"Placements","platform":"HackerRank","lc":null,"diff":null,"tier":"extra","note":"","url":"https://www.hackerrank.com/challenges/placements?isFullScreen=true"},{"n":84,"title":"15 Days of Learning SQL","platform":"HackerRank","lc":null,"diff":null,"tier":"extra","note":"","url":"https://www.hackerrank.com/challenges/15-days-of-learning-sql/problem?isFullScreen=true"}]}]},{"week":2,"days":[{"day":1,"title":"Non-correlated subqueries","mins":80,"problems":[{"n":88,"title":"Customers Who Never Order","platform":"LeetCode","lc":183,"diff":"Easy","tier":"core","note":"NOT IN — and the one case where it is safe, because the column is NOT NULL.","url":"https://leetcode.com/problems/customers-who-never-order/"},{"n":89,"title":"Sales Person","platform":"LeetCode","lc":607,"diff":"Easy","tier":"core","note":"NOT IN over a subquery that itself joins.","url":"https://leetcode.com/problems/sales-person/"},{"n":90,"title":"Employees Whose Manager Left the Company","platform":"LeetCode","lc":1978,"diff":"Easy","tier":"core","note":"Anti-join with an extra condition.","url":"https://leetcode.com/problems/employees-whose-manager-left-the-company/"},{"n":91,"title":"Triangle Judgement","platform":"LeetCode","lc":610,"diff":"Easy","tier":"core","note":"CASE in SELECT, no join at all. A reminder that not every problem needs one.","url":"https://leetcode.com/problems/triangle-judgement/"},{"n":92,"title":"Find Valid Emails","platform":"LeetCode","lc":3436,"diff":"Easy","tier":"extra","note":"","url":"https://leetcode.com/problems/find-valid-emails/"},{"n":93,"title":"Find Products with Valid Serial Numbers","platform":"LeetCode","lc":3465,"diff":"Easy","tier":"extra","note":"","url":"https://leetcode.com/problems/find-products-with-valid-serial-numbers/"},{"n":94,"title":"Type of Triangle","platform":"HackerRank","lc":null,"diff":null,"tier":"extra","note":"","url":"https://www.hackerrank.com/challenges/what-type-of-triangle?isFullScreen=true"},{"n":95,"title":"New Companies","platform":"HackerRank","lc":null,"diff":null,"tier":"extra","note":"","url":"https://www.hackerrank.com/challenges/the-company/problem?isFullScreen=true"}]},{"day":2,"title":"Derived tables","mins":85,"problems":[{"n":100,"title":"Delete Duplicate Emails","platform":"LeetCode","lc":196,"diff":"Easy","tier":"core","note":"DELETE driven by a subquery. MySQL forces the derived-table wrapper — learn why.","url":"https://leetcode.com/problems/delete-duplicate-emails/"},{"n":101,"title":"The Number of Employees Which Report to Each Employee","platform":"LeetCode","lc":1731,"diff":"Easy","tier":"core","note":"Self-join, aggregate, ROUND.","url":"https://leetcode.com/problems/the-number-of-employees-which-report-to-each-employee/"},{"n":102,"title":"Primary Department for Each Employee","platform":"LeetCode","lc":1789,"diff":"Easy","tier":"core","note":"UNION of two mutually exclusive cases.","url":"https://leetcode.com/problems/primary-department-for-each-employee/"},{"n":103,"title":"Consecutive Numbers","platform":"LeetCode","lc":180,"diff":"Medium","tier":"core","note":"Three-way self-join. This is the pre-window way — you need it to appreciate LAG.","url":"https://leetcode.com/problems/consecutive-numbers/"},{"n":104,"title":"Symmetric Pairs","platform":"HackerRank","lc":null,"diff":null,"tier":"extra","note":"","url":"https://www.hackerrank.com/challenges/symmetric-pairs?isFullScreen=true"},{"n":105,"title":"Interviews","platform":"HackerRank","lc":null,"diff":null,"tier":"extra","note":"","url":"https://www.hackerrank.com/challenges/interviews?isFullScreen=true"},{"n":106,"title":"Binary Tree Nodes","platform":"HackerRank","lc":null,"diff":null,"tier":"extra","note":"","url":"https://www.hackerrank.com/challenges/binary-search-tree-1/problem?isFullScreen=true"}]},{"day":3,"title":"Correlated subqueries","mins":90,"problems":[{"n":111,"title":"Product Price at a Given Date","platform":"LeetCode","lc":1164,"diff":"Medium","tier":"core","note":"Correlated MAX(date) on or before a target. The classic as-of query.","url":"https://leetcode.com/problems/product-price-at-a-given-date/"},{"n":112,"title":"Last Person to Fit in the Bus","platform":"LeetCode","lc":1204,"diff":"Medium","tier":"core","note":"Running total written as a correlated sum — before windows exist.","url":"https://leetcode.com/problems/last-person-to-fit-in-the-bus/"},{"n":113,"title":"Count Salary Categories","platform":"LeetCode","lc":1907,"diff":"Medium","tier":"core","note":"UNION of counted buckets, including buckets with zero rows.","url":"https://leetcode.com/problems/count-salary-categories/"},{"n":114,"title":"Exchange Seats","platform":"LeetCode","lc":626,"diff":"Medium","tier":"core","note":"CASE on parity with a correlated COUNT for the last row.","url":"https://leetcode.com/problems/exchange-seats/"}]},{"day":4,"title":"Subquery plus aggregate","mins":90,"problems":[{"n":119,"title":"Movie Rating","platform":"LeetCode","lc":1341,"diff":"Medium","tier":"core","note":"Two independent aggregates, UNION-ed, each tie-broken by name.","url":"https://leetcode.com/problems/movie-rating/"},{"n":120,"title":"Investments in 2016","platform":"LeetCode","lc":585,"diff":"Medium","tier":"core","note":"Two correlated conditions on the same table at once.","url":"https://leetcode.com/problems/investments-in-2016/"},{"n":121,"title":"Restaurant Growth","platform":"LeetCode","lc":1321,"diff":"Medium","tier":"core","note":"Rolling 7-day sum by hand. Painful — that is the point.","url":"https://leetcode.com/problems/restaurant-growth/"},{"n":122,"title":"Friend Requests II: Who Has the Most Friends","platform":"LeetCode","lc":602,"diff":"Medium","tier":"core","note":"UNION ALL to normalise a bidirectional edge list first.","url":"https://leetcode.com/problems/friend-requests-ii-who-has-the-most-friends/"}]},{"day":5,"title":"The salary trilogy","mins":85,"problems":[{"n":127,"title":"Second Highest Salary","platform":"LeetCode","lc":176,"diff":"Medium","tier":"core","note":"Three ways: subquery, LIMIT/OFFSET, and later DENSE_RANK. The NULL-on-empty case is the trap.","url":"https://leetcode.com/problems/second-highest-salary/"},{"n":128,"title":"Nth Highest Salary","platform":"LeetCode","lc":177,"diff":"Medium","tier":"core","note":"The same, parameterised. Know the OFFSET arithmetic cold.","url":"https://leetcode.com/problems/nth-highest-salary/"},{"n":129,"title":"Department Top Three Salaries","platform":"LeetCode","lc":185,"diff":"Hard","tier":"core","note":"Hard. Subquery version only today — Week 3 rewrites it in three lines.","url":"https://leetcode.com/problems/department-top-three-salaries/"}]},{"day":6,"title":"Recursion and hierarchies","mins":90,"problems":[{"n":133,"title":"Analyze Organization Hierarchy","platform":"LeetCode","lc":3482,"diff":"Hard","tier":"core","note":"Hard. Recursive CTE: anchor term, recursive term, termination. Then re-solve anything above you could not finish in 15 minutes.","url":"https://leetcode.com/problems/analyze-organization-hierarchy/"}]}]},{"week":3,"days":[{"day":1,"title":"Ranking","mins":80,"problems":[{"n":139,"title":"Rank Scores","platform":"LeetCode","lc":178,"diff":"Medium","tier":"core","note":"DENSE_RANK in one line. Then write it with RANK and diff the output.","url":"https://leetcode.com/problems/rank-scores/"},{"n":140,"title":"Department Highest Salary","platform":"LeetCode","lc":184,"diff":"Medium","tier":"core","note":"RANK with PARTITION BY — partitioning keeps rows, grouping collapses them.","url":"https://leetcode.com/problems/department-highest-salary/"}]},{"day":2,"title":"Frames and running totals","mins":95,"problems":[{"n":146,"title":"Capital Gain/Loss","platform":"LeetCode","lc":1393,"diff":"Medium","tier":"core","note":"Conditional SUM expressed as a window.","url":"https://leetcode.com/problems/capital-gainloss/"},{"n":147,"title":"Game Play Analysis IV","platform":"LeetCode","lc":550,"diff":"Medium","tier":"core","note":"MIN date per player plus a date offset — retention, asked constantly.","url":"https://leetcode.com/problems/game-play-analysis-iv/"},{"n":148,"title":"Human Traffic of Stadium","platform":"LeetCode","lc":601,"diff":"Hard","tier":"core","note":"Hard. Gaps and islands, the canonical version. Budget 30 minutes.","url":"https://leetcode.com/problems/human-traffic-of-stadium/"}]},{"day":3,"title":"LEAD and LAG","mins":100,"problems":[{"n":153,"title":"Find Students Who Improved","platform":"LeetCode","lc":3421,"diff":"Medium","tier":"core","note":"LAG inside a partition — the simplest previous-row comparison.","url":"https://leetcode.com/problems/find-students-who-improved/"},{"n":154,"title":"Seasonal Sales Analysis","platform":"LeetCode","lc":3564,"diff":"Medium","tier":"core","note":"Rank within a group after aggregating.","url":"https://leetcode.com/problems/seasonal-sales-analysis/"},{"n":155,"title":"Find Consistently Improving Employees","platform":"LeetCode","lc":3580,"diff":"Medium","tier":"core","note":"Several LAG conditions stacked.","url":"https://leetcode.com/problems/find-consistently-improving-employees/"},{"n":156,"title":"Find Users with Persistent Behavior Patterns","platform":"LeetCode","lc":3832,"diff":"Hard","tier":"core","note":"Hard. Streak detection — the pattern behind every 'consecutive days' question.","url":"https://leetcode.com/problems/find-users-with-persistent-behavior-patterns/"}]},{"day":4,"title":"Pivot and conditional aggregation","mins":90,"problems":[{"n":162,"title":"Reformat Department Table","platform":"LeetCode","lc":1179,"diff":"Easy","tier":"core","note":"SUM(CASE WHEN) pivot. Memorise this shape.","url":"https://leetcode.com/problems/reformat-department-table/"},{"n":163,"title":"Rearrange Products Table","platform":"LeetCode","lc":1795,"diff":"Easy","tier":"core","note":"Unpivot with UNION ALL — the reverse operation.","url":"https://leetcode.com/problems/rearrange-products-table/"},{"n":164,"title":"Odd and Even Transactions","platform":"LeetCode","lc":3220,"diff":"Medium","tier":"core","note":"Two conditional sums side by side.","url":"https://leetcode.com/problems/odd-and-even-transactions/"},{"n":165,"title":"Monthly Transactions I","platform":"LeetCode","lc":1193,"diff":"Medium","tier":"core","note":"Group by month, then aggregate conditionally.","url":"https://leetcode.com/problems/monthly-transactions-i/"}]},{"day":5,"title":"Date and time","mins":90,"problems":[{"n":171,"title":"The Latest Login in 2020","platform":"LeetCode","lc":1890,"diff":"Easy","tier":"core","note":"MAX under a year filter.","url":"https://leetcode.com/problems/the-latest-login-in-2020/"},{"n":172,"title":"Analyze Subscription Conversion","platform":"LeetCode","lc":3497,"diff":"Medium","tier":"core","note":"Date arithmetic across two event types.","url":"https://leetcode.com/problems/analyze-subscription-conversion/"},{"n":173,"title":"Find COVID Recovery Patients","platform":"LeetCode","lc":3586,"diff":"Medium","tier":"core","note":"First and last event per group.","url":"https://leetcode.com/problems/find-covid-recovery-patients/"},{"n":174,"title":"Find Golden Hour Customers","platform":"LeetCode","lc":3705,"diff":"Medium","tier":"core","note":"Bucketing by hour of day.","url":"https://leetcode.com/problems/find-golden-hour-customers/"}]},{"day":6,"title":"String and regex","mins":85,"problems":[{"n":180,"title":"Fix Names in a Table","platform":"LeetCode","lc":1667,"diff":"Easy","tier":"core","note":"UPPER, LOWER, SUBSTRING, CONCAT.","url":"https://leetcode.com/problems/fix-names-in-a-table/"},{"n":181,"title":"Patients With a Condition","platform":"LeetCode","lc":1527,"diff":"Easy","tier":"core","note":"LIKE with a word-boundary trap — the naive pattern is wrong.","url":"https://leetcode.com/problems/patients-with-a-condition/"},{"n":182,"title":"Find Users With Valid E-Mails","platform":"LeetCode","lc":1517,"diff":"Easy","tier":"core","note":"REGEXP. Write the pattern before you touch the editor.","url":"https://leetcode.com/problems/find-users-with-valid-e-mails/"},{"n":183,"title":"DNA Pattern Recognition","platform":"LeetCode","lc":3475,"diff":"Medium","tier":"core","note":"Several regex conditions in one SELECT.","url":"https://leetcode.com/problems/dna-pattern-recognition/"},{"n":184,"title":"Draw The Triangle 1","platform":"HackerRank","lc":null,"diff":null,"tier":"extra","note":"","url":"https://www.hackerrank.com/challenges/draw-the-triangle-1?isFullScreen=true"},{"n":185,"title":"Draw The Triangle 2","platform":"HackerRank","lc":null,"diff":null,"tier":"extra","note":"","url":"https://www.hackerrank.com/challenges/draw-the-triangle-2?isFullScreen=true"},{"n":186,"title":"Print Prime Numbers","platform":"HackerRank","lc":null,"diff":null,"tier":"extra","note":"","url":"https://www.hackerrank.com/challenges/print-prime-numbers?isFullScreen=true"}]}]},{"week":4,"days":[{"day":1,"title":"Maintenance · self-referencing tables","mins":45,"problems":[{"n":191,"title":"Tree Node","platform":"LeetCode","lc":608,"diff":"Medium","tier":"core","note":"CASE over a self-referencing table — the exact structure you are normalising this week.","url":"https://leetcode.com/problems/tree-node/"},{"n":192,"title":"Immediate Food Delivery II","platform":"LeetCode","lc":1174,"diff":"Medium","tier":"core","note":"First order per customer.","url":"https://leetcode.com/problems/immediate-food-delivery-ii/"}]},{"day":2,"title":"Maintenance · overlap and imbalance","mins":45,"problems":[{"n":195,"title":"Find Overbooked Employees","platform":"LeetCode","lc":3611,"diff":"Medium","tier":"core","note":"Overlap detection across rows.","url":"https://leetcode.com/problems/find-overbooked-employees/"},{"n":196,"title":"Find Stores with Inventory Imbalance","platform":"LeetCode","lc":3626,"diff":"Medium","tier":"core","note":"Correlated comparison against a group aggregate.","url":"https://leetcode.com/problems/find-stores-with-inventory-imbalance/"}]},{"day":3,"title":"Maintenance · opposing conditions","mins":45,"problems":[{"n":199,"title":"Find Books with Polarized Opinions","platform":"LeetCode","lc":3642,"diff":"Medium","tier":"core","note":"Aggregate with two opposing conditions.","url":"https://leetcode.com/problems/find-books-with-polarized-opinions/"},{"n":200,"title":"Find Loyal Customers","platform":"LeetCode","lc":3657,"diff":"Medium","tier":"core","note":"Multi-condition HAVING.","url":"https://leetcode.com/problems/find-loyal-customers/"}]},{"day":4,"title":"Maintenance · period comparison","mins":45,"problems":[{"n":203,"title":"Find Drivers with Improved Fuel Efficiency","platform":"LeetCode","lc":3601,"diff":"Medium","tier":"core","note":"Period-over-period comparison.","url":"https://leetcode.com/problems/find-drivers-with-improved-fuel-efficiency/"},{"n":204,"title":"Find Emotionally Consistent Users","platform":"LeetCode","lc":3808,"diff":"Medium","tier":"core","note":"Variance-style reasoning in SQL.","url":"https://leetcode.com/problems/find-emotionally-consistent-users/"}]},{"day":5,"title":"Maintenance · pair generation","mins":50,"problems":[{"n":207,"title":"Find Product Recommendation Pairs","platform":"LeetCode","lc":3521,"diff":"Medium","tier":"core","note":"Self-join producing unordered pairs — the a.id < b.id trick.","url":"https://leetcode.com/problems/find-product-recommendation-pairs/"},{"n":208,"title":"Find Category Recommendation Pairs","platform":"LeetCode","lc":3554,"diff":"Hard","tier":"core","note":"Hard. The same trick, one level up.","url":"https://leetcode.com/problems/find-category-recommendation-pairs/"}]},{"day":6,"title":"Maintenance · string edge cases","mins":50,"problems":[{"n":211,"title":"First Letter Capitalization II","platform":"LeetCode","lc":3374,"diff":"Hard","tier":"core","note":"Hard. String manipulation with edge cases everywhere.","url":"https://leetcode.com/problems/first-letter-capitalization-ii/"},{"n":212,"title":"Find Invalid IP Addresses","platform":"LeetCode","lc":3451,"diff":"Hard","tier":"core","note":"Hard. Regex plus numeric range validation.","url":"https://leetcode.com/problems/find-invalid-ip-addresses/"}]}]},{"week":5,"days":[{"day":1,"title":"Medians","mins":45,"problems":[{"n":215,"title":"Find Students with Study Spiral Pattern","platform":"LeetCode","lc":3617,"diff":"Hard","tier":"core","note":"Hard. Windowed pattern detection.","url":"https://leetcode.com/problems/find-students-with-study-spiral-pattern/"}]},{"day":2,"title":"Sessions","mins":45,"problems":[{"n":218,"title":"Find Zombie Sessions","platform":"LeetCode","lc":3673,"diff":"Hard","tier":"core","note":"Hard. Sessionisation by idle gap — exactly the product-interview question.","url":"https://leetcode.com/problems/find-zombie-sessions/"}]},{"day":3,"title":"Graphs","mins":45,"problems":[{"n":221,"title":"Most Common Course Pairs","platform":"LeetCode","lc":3764,"diff":"Hard","tier":"core","note":"Hard. Pair generation plus frequency ranking.","url":"https://leetcode.com/problems/most-common-course-pairs/"}]},{"day":4,"title":"Recency","mins":40,"problems":[{"n":224,"title":"Find Churn Risk Customers","platform":"LeetCode","lc":3716,"diff":"Medium","tier":"core","note":"Recency logic against a threshold.","url":"https://leetcode.com/problems/find-churn-risk-customers/"}]},{"day":5,"title":"Aggregation to text","mins":40,"problems":[{"n":227,"title":"Group Sold Products By The Date","platform":"LeetCode","lc":1484,"diff":"Easy","tier":"core","note":"GROUP_CONCAT / STRING_AGG.","url":"https://leetcode.com/problems/group-sold-products-by-the-date/"}]},{"day":6,"title":"Ranges","mins":40,"problems":[{"n":230,"title":"List the Products Ordered in a Period","platform":"LeetCode","lc":1327,"diff":"Easy","tier":"core","note":"Date range plus HAVING.","url":"https://leetcode.com/problems/list-the-products-ordered-in-a-period/"}]}]},{"week":6,"days":[{"day":1,"title":"Warm-up","mins":60,"problems":[{"n":233,"title":"Combine Two Tables","platform":"LeetCode","lc":175,"diff":"Easy","tier":"core","note":"Under 4 minutes.","url":"https://leetcode.com/problems/combine-two-tables/"},{"n":234,"title":"Employees Earning More Than Their Managers","platform":"LeetCode","lc":181,"diff":"Easy","tier":"core","note":"Under 4 minutes.","url":"https://leetcode.com/problems/employees-earning-more-than-their-managers/"},{"n":235,"title":"Duplicate Emails","platform":"LeetCode","lc":182,"diff":"Easy","tier":"core","note":"Under 3 minutes.","url":"https://leetcode.com/problems/duplicate-emails/"},{"n":236,"title":"Revising the Select Query II","platform":"HackerRank","lc":null,"diff":null,"tier":"extra","note":"","url":"https://www.hackerrank.com/challenges/revising-the-select-query-2/problem?isFullScreen=true"},{"n":237,"title":"Weather Observation Station 4","platform":"HackerRank","lc":null,"diff":null,"tier":"extra","note":"","url":"https://www.hackerrank.com/challenges/weather-observation-station-4/problem?isFullScreen=false"}]},{"day":2,"title":"Fundamentals","mins":60,"problems":[{"n":238,"title":"Customers Who Never Order","platform":"LeetCode","lc":183,"diff":"Easy","tier":"core","note":"Under 3 minutes.","url":"https://leetcode.com/problems/customers-who-never-order/"},{"n":239,"title":"Rising Temperature","platform":"LeetCode","lc":197,"diff":"Easy","tier":"core","note":"Under 6 minutes.","url":"https://leetcode.com/problems/rising-temperature/"},{"n":240,"title":"Classes With at Least 5 Students","platform":"LeetCode","lc":596,"diff":"Easy","tier":"core","note":"Under 3 minutes.","url":"https://leetcode.com/problems/classes-with-at-least-5-students/"},{"n":241,"title":"Japanese Cities' Names","platform":"HackerRank","lc":null,"diff":null,"tier":"extra","note":"","url":"https://www.hackerrank.com/challenges/japanese-cities-name/problem?isFullScreen=true"},{"n":242,"title":"Weather Observation Station 20","platform":"HackerRank","lc":null,"diff":null,"tier":"extra","note":"","url":"https://www.hackerrank.com/challenges/weather-observation-station-20?isFullScreen=true"}]},{"day":3,"title":"The salary set","mins":70,"problems":[{"n":243,"title":"Second Highest Salary","platform":"LeetCode","lc":176,"diff":"Medium","tier":"core","note":"All three solutions, spoken aloud as you write.","url":"https://leetcode.com/problems/second-highest-salary/"},{"n":244,"title":"Nth Highest Salary","platform":"LeetCode","lc":177,"diff":"Medium","tier":"core","note":"Under 8 minutes.","url":"https://leetcode.com/problems/nth-highest-salary/"},{"n":245,"title":"Rank Scores","platform":"LeetCode","lc":178,"diff":"Medium","tier":"core","note":"Under 5 minutes.","url":"https://leetcode.com/problems/rank-scores/"}]},{"day":4,"title":"Partitions","mins":75,"problems":[{"n":248,"title":"Department Highest Salary","platform":"LeetCode","lc":184,"diff":"Medium","tier":"core","note":"Under 8 minutes.","url":"https://leetcode.com/problems/department-highest-salary/"},{"n":249,"title":"Exchange Seats","platform":"LeetCode","lc":626,"diff":"Medium","tier":"core","note":"Under 10 minutes.","url":"https://leetcode.com/problems/exchange-seats/"},{"n":250,"title":"Customers Who Bought All Products","platform":"LeetCode","lc":1045,"diff":"Medium","tier":"core","note":"Under 10 minutes.","url":"https://leetcode.com/problems/customers-who-bought-all-products/"}]},{"day":5,"title":"The closers","mins":85,"problems":[{"n":253,"title":"Product Sales Analysis III","platform":"LeetCode","lc":1070,"diff":"Medium","tier":"core","note":"Under 10 minutes, window version.","url":"https://leetcode.com/problems/product-sales-analysis-iii/"},{"n":254,"title":"Department Top Three Salaries","platform":"LeetCode","lc":185,"diff":"Hard","tier":"core","note":"Hard. Under 12 minutes, window version.","url":"https://leetcode.com/problems/department-top-three-salaries/"},{"n":255,"title":"Human Traffic of Stadium","platform":"LeetCode","lc":601,"diff":"Hard","tier":"core","note":"Hard. Under 20 minutes. Clear this and you clear the round.","url":"https://leetcode.com/problems/human-traffic-of-stadium/"}]}]}];
+const PROBS = {"1":{"n":1,"title":"Combine Two Tables","platform":"LeetCode","lc":175,"diff":"Easy","tier":"core","note":"LEFT JOIN keeps the unmatched row. INNER would silently drop it — the whole distinction in one problem.","url":"https://leetcode.com/problems/combine-two-tables/"},"2":{"n":2,"title":"Replace Employee ID With The Unique Identifier","platform":"LeetCode","lc":1378,"diff":"Easy","tier":"core","note":"Same shape, reversed direction. Confirms you read which table is preserved.","url":"https://leetcode.com/problems/replace-employee-id-with-the-unique-identifier/"},"3":{"n":3,"title":"Product Sales Analysis I","platform":"LeetCode","lc":1068,"diff":"Easy","tier":"core","note":"Join on a two-column key.","url":"https://leetcode.com/problems/product-sales-analysis-i/"},"4":{"n":4,"title":"Customer Who Visited but Did Not Make Any Transactions","platform":"LeetCode","lc":1581,"diff":"Easy","tier":"core","note":"Your first anti-join. Write it as LEFT JOIN … IS NULL, then again as NOT EXISTS.","url":"https://leetcode.com/problems/customer-who-visited-but-did-not-make-any-transactions/"},"5":{"n":5,"title":"Rising Temperature","platform":"LeetCode","lc":197,"diff":"Easy","tier":"core","note":"Self-join on a date offset. Do not use LAG yet — that is Week 3.","url":"https://leetcode.com/problems/rising-temperature/"},"6":{"n":6,"title":"Revising the Select Query I","platform":"HackerRank","lc":null,"diff":null,"tier":"extra","note":"","url":"https://www.hackerrank.com/challenges/revising-the-select-query/problem?isFullScreen=true"},"7":{"n":7,"title":"Japanese Cities' Attributes","platform":"HackerRank","lc":null,"diff":null,"tier":"extra","note":"","url":"https://www.hackerrank.com/challenges/japanese-cities-attributes/problem?isFullScreen=false"},"8":{"n":8,"title":"Weather Observation Station 3","platform":"HackerRank","lc":null,"diff":null,"tier":"extra","note":"","url":"https://www.hackerrank.com/challenges/weather-observation-station-3/problem?isFullScreen=false"},"9":{"n":9,"title":"Weather Observation Station 5","platform":"HackerRank","lc":null,"diff":null,"tier":"extra","note":"","url":"https://www.hackerrank.com/challenges/weather-observation-station-5/problem?isFullScreen=false"},"10":{"n":10,"title":"Higher Than 75 Marks","platform":"HackerRank","lc":null,"diff":null,"tier":"extra","note":"","url":"https://www.hackerrank.com/challenges/more-than-75-marks/problem?isFullScreen=true"},"11":{"n":11,"title":"Find Customer Referee","platform":"LeetCode","lc":584,"diff":"Easy","tier":"extra","note":"","url":"https://leetcode.com/problems/find-customer-referee/"},"12":{"n":12,"title":"Big Countries","platform":"LeetCode","lc":595,"diff":"Easy","tier":"extra","note":"","url":"https://leetcode.com/problems/big-countries/"},"13":{"n":13,"title":"Recyclable and Low Fat Products","platform":"LeetCode","lc":1757,"diff":"Easy","tier":"extra","note":"","url":"https://leetcode.com/problems/recyclable-and-low-fat-products/"},"17":{"n":17,"title":"Average Time of Process per Machine","platform":"LeetCode","lc":1661,"diff":"Easy","tier":"core","note":"Self-join, then aggregate the difference.","url":"https://leetcode.com/problems/average-time-of-process-per-machine/"},"18":{"n":18,"title":"Employee Bonus","platform":"LeetCode","lc":577,"diff":"Easy","tier":"core","note":"LEFT JOIN with a NULL-aware filter. The NULL row must survive.","url":"https://leetcode.com/problems/employee-bonus/"},"19":{"n":19,"title":"Students and Examinations","platform":"LeetCode","lc":1280,"diff":"Easy","tier":"core","note":"CROSS JOIN builds the full grid, LEFT JOIN fills it. The only place CROSS JOIN is the right answer.","url":"https://leetcode.com/problems/students-and-examinations/"},"20":{"n":20,"title":"Managers with at Least 5 Direct Reports","platform":"LeetCode","lc":570,"diff":"Medium","tier":"core","note":"Self-join plus HAVING.","url":"https://leetcode.com/problems/managers-with-at-least-5-direct-reports/"},"21":{"n":21,"title":"Confirmation Rate","platform":"LeetCode","lc":1934,"diff":"Medium","tier":"core","note":"LEFT JOIN plus conditional aggregate; absent rows must round to 0.00, not NULL.","url":"https://leetcode.com/problems/confirmation-rate/"},"22":{"n":22,"title":"Project Employees I","platform":"LeetCode","lc":1075,"diff":"Easy","tier":"extra","note":"","url":"https://leetcode.com/problems/project-employees-i/"},"23":{"n":23,"title":"Average Selling Price","platform":"LeetCode","lc":1251,"diff":"Easy","tier":"extra","note":"","url":"https://leetcode.com/problems/average-selling-price/"},"24":{"n":24,"title":"Queries Quality and Percentage","platform":"LeetCode","lc":1211,"diff":"Easy","tier":"extra","note":"","url":"https://leetcode.com/problems/queries-quality-and-percentage/"},"25":{"n":25,"title":"Percentage of Users Attended a Contest","platform":"LeetCode","lc":1633,"diff":"Easy","tier":"extra","note":"","url":"https://leetcode.com/problems/percentage-of-users-attended-a-contest/"},"26":{"n":26,"title":"Average Population","platform":"HackerRank","lc":null,"diff":null,"tier":"extra","note":"","url":"https://www.hackerrank.com/challenges/average-population/problem?isFullScreen=true"},"27":{"n":27,"title":"Japan Population","platform":"HackerRank","lc":null,"diff":null,"tier":"extra","note":"","url":"https://www.hackerrank.com/challenges/japan-population/problem?isFullScreen=true"},"33":{"n":33,"title":"Top Travellers","platform":"LeetCode","lc":1407,"diff":"Easy","tier":"core","note":"Aggregate over an outer join — COALESCE the NULL before it reaches SUM.","url":"https://leetcode.com/problems/top-travellers/"},"34":{"n":34,"title":"Market Analysis I","platform":"LeetCode","lc":1158,"diff":"Medium","tier":"core","note":"Two joins, one aggregate, one date filter. Watch the fan-out.","url":"https://leetcode.com/problems/market-analysis-i/"},"36":{"n":36,"title":"Employees Earning More Than Their Managers","platform":"LeetCode","lc":181,"diff":"Easy","tier":"core","note":"Self-join comparison — asked verbatim in interviews.","url":"https://leetcode.com/problems/employees-earning-more-than-their-managers/"},"37":{"n":37,"title":"Employees With Missing Information","platform":"LeetCode","lc":1965,"diff":"Easy","tier":"core","note":"UNION of two anti-joins, ordered.","url":"https://leetcode.com/problems/employees-with-missing-information/"},"48":{"n":48,"title":"Number of Unique Subjects Taught by Each Teacher","platform":"LeetCode","lc":2356,"diff":"Easy","tier":"core","note":"COUNT(DISTINCT) vs COUNT.","url":"https://leetcode.com/problems/number-of-unique-subjects-taught-by-each-teacher/"},"49":{"n":49,"title":"Classes With at Least 5 Students","platform":"LeetCode","lc":596,"diff":"Easy","tier":"core","note":"HAVING after GROUP BY — the template for every threshold question.","url":"https://leetcode.com/problems/classes-with-at-least-5-students/"},"50":{"n":50,"title":"Find Followers Count","platform":"LeetCode","lc":1729,"diff":"Easy","tier":"core","note":"The simplest group-and-count. Two minutes.","url":"https://leetcode.com/problems/find-followers-count/"},"51":{"n":51,"title":"Biggest Single Number","platform":"LeetCode","lc":619,"diff":"Easy","tier":"core","note":"HAVING COUNT = 1, then MAX over the result.","url":"https://leetcode.com/problems/biggest-single-number/"},"52":{"n":52,"title":"Duplicate Emails","platform":"LeetCode","lc":182,"diff":"Easy","tier":"core","note":"HAVING COUNT > 1 — memorise this shape, it returns all course.","url":"https://leetcode.com/problems/duplicate-emails/"},"64":{"n":64,"title":"Customer Placing the Largest Number of Orders","platform":"LeetCode","lc":586,"diff":"Easy","tier":"core","note":"Group, order, limit. Then ask yourself what happens on a tie.","url":"https://leetcode.com/problems/customer-placing-the-largest-number-of-orders/"},"65":{"n":65,"title":"Actors and Directors Who Cooperated At Least Three Times","platform":"LeetCode","lc":1050,"diff":"Easy","tier":"core","note":"GROUP BY on two columns.","url":"https://leetcode.com/problems/actors-and-directors-who-cooperated-at-least-three-times/"},"66":{"n":66,"title":"Sales Analysis III","platform":"LeetCode","lc":1084,"diff":"Easy","tier":"core","note":"HAVING with MIN and MAX over a date range — both bounds must be inside.","url":"https://leetcode.com/problems/sales-analysis-iii/"},"67":{"n":67,"title":"Daily Leads and Partners","platform":"LeetCode","lc":1693,"diff":"Easy","tier":"core","note":"Two COUNT(DISTINCT) in a single pass.","url":"https://leetcode.com/problems/daily-leads-and-partners/"},"68":{"n":68,"title":"Find Total Time Spent by Each Employee","platform":"LeetCode","lc":1741,"diff":"Easy","tier":"core","note":"SUM of a difference, grouped on two keys.","url":"https://leetcode.com/problems/find-total-time-spent-by-each-employee/"},"79":{"n":79,"title":"Customers Who Bought All Products","platform":"LeetCode","lc":1045,"diff":"Medium","tier":"core","note":"Relational division: COUNT(DISTINCT) equals the total. A real interview favourite.","url":"https://leetcode.com/problems/customers-who-bought-all-products/"},"80":{"n":80,"title":"Product Sales Analysis III","platform":"LeetCode","lc":1070,"diff":"Medium","tier":"core","note":"First year per product. Solve it without windows now — you will rewrite it in Week 3.","url":"https://leetcode.com/problems/product-sales-analysis-iii/"},"81":{"n":81,"title":"Trips and Users","platform":"LeetCode","lc":262,"diff":"Hard","tier":"core","note":"Hard. Two joins, a filtered aggregate and rounding. Budget 25 minutes and do not look.","url":"https://leetcode.com/problems/trips-and-users/"},"88":{"n":88,"title":"Customers Who Never Order","platform":"LeetCode","lc":183,"diff":"Easy","tier":"core","note":"NOT IN — and the one case where it is safe, because the column is NOT NULL.","url":"https://leetcode.com/problems/customers-who-never-order/"},"89":{"n":89,"title":"Sales Person","platform":"LeetCode","lc":607,"diff":"Easy","tier":"core","note":"NOT IN over a subquery that itself joins.","url":"https://leetcode.com/problems/sales-person/"},"90":{"n":90,"title":"Employees Whose Manager Left the Company","platform":"LeetCode","lc":1978,"diff":"Easy","tier":"core","note":"Anti-join with an extra condition.","url":"https://leetcode.com/problems/employees-whose-manager-left-the-company/"},"100":{"n":100,"title":"Delete Duplicate Emails","platform":"LeetCode","lc":196,"diff":"Easy","tier":"core","note":"DELETE driven by a subquery. MySQL forces the derived-table wrapper — learn why.","url":"https://leetcode.com/problems/delete-duplicate-emails/"},"101":{"n":101,"title":"The Number of Employees Which Report to Each Employee","platform":"LeetCode","lc":1731,"diff":"Easy","tier":"core","note":"Self-join, aggregate, ROUND.","url":"https://leetcode.com/problems/the-number-of-employees-which-report-to-each-employee/"},"102":{"n":102,"title":"Primary Department for Each Employee","platform":"LeetCode","lc":1789,"diff":"Easy","tier":"core","note":"UNION of two mutually exclusive cases.","url":"https://leetcode.com/problems/primary-department-for-each-employee/"},"103":{"n":103,"title":"Consecutive Numbers","platform":"LeetCode","lc":180,"diff":"Medium","tier":"core","note":"Three-way self-join. This is the pre-window way — you need it to appreciate LAG.","url":"https://leetcode.com/problems/consecutive-numbers/"},"111":{"n":111,"title":"Product Price at a Given Date","platform":"LeetCode","lc":1164,"diff":"Medium","tier":"core","note":"Correlated MAX(date) on or before a target. The classic as-of query.","url":"https://leetcode.com/problems/product-price-at-a-given-date/"},"112":{"n":112,"title":"Last Person to Fit in the Bus","platform":"LeetCode","lc":1204,"diff":"Medium","tier":"core","note":"Running total written as a correlated sum — before windows exist.","url":"https://leetcode.com/problems/last-person-to-fit-in-the-bus/"},"113":{"n":113,"title":"Count Salary Categories","platform":"LeetCode","lc":1907,"diff":"Medium","tier":"core","note":"UNION of counted buckets, including buckets with zero rows.","url":"https://leetcode.com/problems/count-salary-categories/"},"114":{"n":114,"title":"Exchange Seats","platform":"LeetCode","lc":626,"diff":"Medium","tier":"core","note":"CASE on parity with a correlated COUNT for the last row.","url":"https://leetcode.com/problems/exchange-seats/"},"119":{"n":119,"title":"Movie Rating","platform":"LeetCode","lc":1341,"diff":"Medium","tier":"core","note":"Two independent aggregates, UNION-ed, each tie-broken by name.","url":"https://leetcode.com/problems/movie-rating/"},"120":{"n":120,"title":"Investments in 2016","platform":"LeetCode","lc":585,"diff":"Medium","tier":"core","note":"Two correlated conditions on the same table at once.","url":"https://leetcode.com/problems/investments-in-2016/"},"121":{"n":121,"title":"Restaurant Growth","platform":"LeetCode","lc":1321,"diff":"Medium","tier":"core","note":"Rolling 7-day sum by hand. Painful — that is the point.","url":"https://leetcode.com/problems/restaurant-growth/"},"127":{"n":127,"title":"Second Highest Salary","platform":"LeetCode","lc":176,"diff":"Medium","tier":"core","note":"Three ways: subquery, LIMIT/OFFSET, and later DENSE_RANK. The NULL-on-empty case is the trap.","url":"https://leetcode.com/problems/second-highest-salary/"},"128":{"n":128,"title":"Nth Highest Salary","platform":"LeetCode","lc":177,"diff":"Medium","tier":"core","note":"The same, parameterised. Know the OFFSET arithmetic cold.","url":"https://leetcode.com/problems/nth-highest-salary/"},"129":{"n":129,"title":"Department Top Three Salaries","platform":"LeetCode","lc":185,"diff":"Hard","tier":"core","note":"Hard. Subquery version only today — Week 3 rewrites it in three lines.","url":"https://leetcode.com/problems/department-top-three-salaries/"},"133":{"n":133,"title":"Analyze Organization Hierarchy","platform":"LeetCode","lc":3482,"diff":"Hard","tier":"core","note":"Hard. Recursive CTE: anchor term, recursive term, termination. Then re-solve anything above you could not finish in 15 minutes.","url":"https://leetcode.com/problems/analyze-organization-hierarchy/"},"139":{"n":139,"title":"Rank Scores","platform":"LeetCode","lc":178,"diff":"Medium","tier":"core","note":"DENSE_RANK in one line. Then write it with RANK and diff the output.","url":"https://leetcode.com/problems/rank-scores/"},"140":{"n":140,"title":"Department Highest Salary","platform":"LeetCode","lc":184,"diff":"Medium","tier":"core","note":"RANK with PARTITION BY — partitioning keeps rows, grouping collapses them.","url":"https://leetcode.com/problems/department-highest-salary/"},"146":{"n":146,"title":"Capital Gain/Loss","platform":"LeetCode","lc":1393,"diff":"Medium","tier":"core","note":"Conditional SUM expressed as a window.","url":"https://leetcode.com/problems/capital-gainloss/"},"147":{"n":147,"title":"Game Play Analysis IV","platform":"LeetCode","lc":550,"diff":"Medium","tier":"core","note":"MIN date per player plus a date offset — retention, asked constantly.","url":"https://leetcode.com/problems/game-play-analysis-iv/"},"148":{"n":148,"title":"Human Traffic of Stadium","platform":"LeetCode","lc":601,"diff":"Hard","tier":"core","note":"Hard. Gaps and islands, the canonical version. Budget 30 minutes.","url":"https://leetcode.com/problems/human-traffic-of-stadium/"},"153":{"n":153,"title":"Find Students Who Improved","platform":"LeetCode","lc":3421,"diff":"Medium","tier":"core","note":"LAG inside a partition — the simplest previous-row comparison.","url":"https://leetcode.com/problems/find-students-who-improved/"},"154":{"n":154,"title":"Seasonal Sales Analysis","platform":"LeetCode","lc":3564,"diff":"Medium","tier":"core","note":"Rank within a group after aggregating.","url":"https://leetcode.com/problems/seasonal-sales-analysis/"},"162":{"n":162,"title":"Reformat Department Table","platform":"LeetCode","lc":1179,"diff":"Easy","tier":"core","note":"SUM(CASE WHEN) pivot. Memorise this shape.","url":"https://leetcode.com/problems/reformat-department-table/"},"164":{"n":164,"title":"Odd and Even Transactions","platform":"LeetCode","lc":3220,"diff":"Medium","tier":"core","note":"Two conditional sums side by side.","url":"https://leetcode.com/problems/odd-and-even-transactions/"},"165":{"n":165,"title":"Monthly Transactions I","platform":"LeetCode","lc":1193,"diff":"Medium","tier":"core","note":"Group by month, then aggregate conditionally.","url":"https://leetcode.com/problems/monthly-transactions-i/"},"171":{"n":171,"title":"The Latest Login in 2020","platform":"LeetCode","lc":1890,"diff":"Easy","tier":"core","note":"MAX under a year filter.","url":"https://leetcode.com/problems/the-latest-login-in-2020/"},"172":{"n":172,"title":"Analyze Subscription Conversion","platform":"LeetCode","lc":3497,"diff":"Medium","tier":"core","note":"Date arithmetic across two event types.","url":"https://leetcode.com/problems/analyze-subscription-conversion/"},"182":{"n":182,"title":"Find Users With Valid E-Mails","platform":"LeetCode","lc":1517,"diff":"Easy","tier":"core","note":"REGEXP. Write the pattern before you touch the editor.","url":"https://leetcode.com/problems/find-users-with-valid-e-mails/"},"183":{"n":183,"title":"DNA Pattern Recognition","platform":"LeetCode","lc":3475,"diff":"Medium","tier":"core","note":"Several regex conditions in one SELECT.","url":"https://leetcode.com/problems/dna-pattern-recognition/"},"191":{"n":191,"title":"Tree Node","platform":"LeetCode","lc":608,"diff":"Medium","tier":"core","note":"CASE over a self-referencing table — the exact structure you are normalising this week.","url":"https://leetcode.com/problems/tree-node/"},"192":{"n":192,"title":"Immediate Food Delivery II","platform":"LeetCode","lc":1174,"diff":"Medium","tier":"core","note":"First order per customer.","url":"https://leetcode.com/problems/immediate-food-delivery-ii/"},"195":{"n":195,"title":"Find Overbooked Employees","platform":"LeetCode","lc":3611,"diff":"Medium","tier":"core","note":"Overlap detection across rows.","url":"https://leetcode.com/problems/find-overbooked-employees/"},"196":{"n":196,"title":"Find Stores with Inventory Imbalance","platform":"LeetCode","lc":3626,"diff":"Medium","tier":"core","note":"Correlated comparison against a group aggregate.","url":"https://leetcode.com/problems/find-stores-with-inventory-imbalance/"},"199":{"n":199,"title":"Find Books with Polarized Opinions","platform":"LeetCode","lc":3642,"diff":"Medium","tier":"core","note":"Aggregate with two opposing conditions.","url":"https://leetcode.com/problems/find-books-with-polarized-opinions/"},"200":{"n":200,"title":"Find Loyal Customers","platform":"LeetCode","lc":3657,"diff":"Medium","tier":"core","note":"Multi-condition HAVING.","url":"https://leetcode.com/problems/find-loyal-customers/"},"203":{"n":203,"title":"Find Drivers with Improved Fuel Efficiency","platform":"LeetCode","lc":3601,"diff":"Medium","tier":"core","note":"Period-over-period comparison.","url":"https://leetcode.com/problems/find-drivers-with-improved-fuel-efficiency/"},"204":{"n":204,"title":"Find Emotionally Consistent Users","platform":"LeetCode","lc":3808,"diff":"Medium","tier":"core","note":"Variance-style reasoning in SQL.","url":"https://leetcode.com/problems/find-emotionally-consistent-users/"},"207":{"n":207,"title":"Find Product Recommendation Pairs","platform":"LeetCode","lc":3521,"diff":"Medium","tier":"core","note":"Self-join producing unordered pairs — the a.id < b.id trick.","url":"https://leetcode.com/problems/find-product-recommendation-pairs/"},"208":{"n":208,"title":"Find Category Recommendation Pairs","platform":"LeetCode","lc":3554,"diff":"Hard","tier":"core","note":"Hard. The same trick, one level up.","url":"https://leetcode.com/problems/find-category-recommendation-pairs/"},"211":{"n":211,"title":"First Letter Capitalization II","platform":"LeetCode","lc":3374,"diff":"Hard","tier":"core","note":"Hard. String manipulation with edge cases everywhere.","url":"https://leetcode.com/problems/first-letter-capitalization-ii/"},"212":{"n":212,"title":"Find Invalid IP Addresses","platform":"LeetCode","lc":3451,"diff":"Hard","tier":"core","note":"Hard. Regex plus numeric range validation.","url":"https://leetcode.com/problems/find-invalid-ip-addresses/"},"215":{"n":215,"title":"Find Students with Study Spiral Pattern","platform":"LeetCode","lc":3617,"diff":"Hard","tier":"core","note":"Hard. Windowed pattern detection.","url":"https://leetcode.com/problems/find-students-with-study-spiral-pattern/"},"218":{"n":218,"title":"Find Zombie Sessions","platform":"LeetCode","lc":3673,"diff":"Hard","tier":"core","note":"Hard. Sessionisation by idle gap — exactly the product-interview question.","url":"https://leetcode.com/problems/find-zombie-sessions/"},"221":{"n":221,"title":"Most Common Course Pairs","platform":"LeetCode","lc":3764,"diff":"Hard","tier":"core","note":"Hard. Pair generation plus frequency ranking.","url":"https://leetcode.com/problems/most-common-course-pairs/"},"224":{"n":224,"title":"Find Churn Risk Customers","platform":"LeetCode","lc":3716,"diff":"Medium","tier":"core","note":"Recency logic against a threshold.","url":"https://leetcode.com/problems/find-churn-risk-customers/"},"227":{"n":227,"title":"Group Sold Products By The Date","platform":"LeetCode","lc":1484,"diff":"Easy","tier":"core","note":"GROUP_CONCAT / STRING_AGG.","url":"https://leetcode.com/problems/group-sold-products-by-the-date/"},"230":{"n":230,"title":"List the Products Ordered in a Period","platform":"LeetCode","lc":1327,"diff":"Easy","tier":"core","note":"Date range plus HAVING.","url":"https://leetcode.com/problems/list-the-products-ordered-in-a-period/"},"233":{"n":233,"title":"Combine Two Tables","platform":"LeetCode","lc":175,"diff":"Easy","tier":"core","note":"Under 4 minutes.","url":"https://leetcode.com/problems/combine-two-tables/"},"234":{"n":234,"title":"Employees Earning More Than Their Managers","platform":"LeetCode","lc":181,"diff":"Easy","tier":"core","note":"Under 4 minutes.","url":"https://leetcode.com/problems/employees-earning-more-than-their-managers/"},"235":{"n":235,"title":"Duplicate Emails","platform":"LeetCode","lc":182,"diff":"Easy","tier":"core","note":"Under 3 minutes.","url":"https://leetcode.com/problems/duplicate-emails/"},"236":{"n":236,"title":"Revising the Select Query II","platform":"HackerRank","lc":null,"diff":null,"tier":"extra","note":"","url":"https://www.hackerrank.com/challenges/revising-the-select-query-2/problem?isFullScreen=true"},"237":{"n":237,"title":"Weather Observation Station 4","platform":"HackerRank","lc":null,"diff":null,"tier":"extra","note":"","url":"https://www.hackerrank.com/challenges/weather-observation-station-4/problem?isFullScreen=false"},"238":{"n":238,"title":"Customers Who Never Order","platform":"LeetCode","lc":183,"diff":"Easy","tier":"core","note":"Under 3 minutes.","url":"https://leetcode.com/problems/customers-who-never-order/"},"239":{"n":239,"title":"Rising Temperature","platform":"LeetCode","lc":197,"diff":"Easy","tier":"core","note":"Under 6 minutes.","url":"https://leetcode.com/problems/rising-temperature/"},"240":{"n":240,"title":"Classes With at Least 5 Students","platform":"LeetCode","lc":596,"diff":"Easy","tier":"core","note":"Under 3 minutes.","url":"https://leetcode.com/problems/classes-with-at-least-5-students/"},"241":{"n":241,"title":"Japanese Cities' Names","platform":"HackerRank","lc":null,"diff":null,"tier":"extra","note":"","url":"https://www.hackerrank.com/challenges/japanese-cities-name/problem?isFullScreen=true"},"242":{"n":242,"title":"Weather Observation Station 20","platform":"HackerRank","lc":null,"diff":null,"tier":"extra","note":"","url":"https://www.hackerrank.com/challenges/weather-observation-station-20?isFullScreen=true"},"243":{"n":243,"title":"Second Highest Salary","platform":"LeetCode","lc":176,"diff":"Medium","tier":"core","note":"All three solutions, spoken aloud as you write.","url":"https://leetcode.com/problems/second-highest-salary/"},"244":{"n":244,"title":"Nth Highest Salary","platform":"LeetCode","lc":177,"diff":"Medium","tier":"core","note":"Under 8 minutes.","url":"https://leetcode.com/problems/nth-highest-salary/"},"245":{"n":245,"title":"Rank Scores","platform":"LeetCode","lc":178,"diff":"Medium","tier":"core","note":"Under 5 minutes.","url":"https://leetcode.com/problems/rank-scores/"},"248":{"n":248,"title":"Department Highest Salary","platform":"LeetCode","lc":184,"diff":"Medium","tier":"core","note":"Under 8 minutes.","url":"https://leetcode.com/problems/department-highest-salary/"},"249":{"n":249,"title":"Exchange Seats","platform":"LeetCode","lc":626,"diff":"Medium","tier":"core","note":"Under 10 minutes.","url":"https://leetcode.com/problems/exchange-seats/"},"250":{"n":250,"title":"Customers Who Bought All Products","platform":"LeetCode","lc":1045,"diff":"Medium","tier":"core","note":"Under 10 minutes.","url":"https://leetcode.com/problems/customers-who-bought-all-products/"},"253":{"n":253,"title":"Product Sales Analysis III","platform":"LeetCode","lc":1070,"diff":"Medium","tier":"core","note":"Under 10 minutes, window version.","url":"https://leetcode.com/problems/product-sales-analysis-iii/"},"254":{"n":254,"title":"Department Top Three Salaries","platform":"LeetCode","lc":185,"diff":"Hard","tier":"core","note":"Hard. Under 12 minutes, window version.","url":"https://leetcode.com/problems/department-top-three-salaries/"},"255":{"n":255,"title":"Human Traffic of Stadium","platform":"LeetCode","lc":601,"diff":"Hard","tier":"core","note":"Hard. Under 20 minutes. Clear this and you clear the round.","url":"https://leetcode.com/problems/human-traffic-of-stadium/"}};
 
 const store = {
-  get(k, d){ try{ const v = localStorage.getItem('dbmsplan:'+k); return v===null ? d : JSON.parse(v); }catch(e){ return d; } },
-  set(k, v){ try{ localStorage.setItem('dbmsplan:'+k, JSON.stringify(v)); }catch(e){} }
+  get(k, d){ try{ const v = localStorage.getItem('dbms7:'+k); return v===null ? d : JSON.parse(v); }catch(e){ return d; } },
+  set(k, v){ try{ localStorage.setItem('dbms7:'+k, JSON.stringify(v)); }catch(e){} }
 };
 let done = new Set(store.get('done', []));
 let me = STUDENTS.find(s => s.enrol === store.get('me', null)) || null;
-let curWeek = store.get('week', 1);
+let curDay = store.get('day', 1);
+const deckSel = {};
 
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const fmt = d => d.toLocaleDateString('en-GB', {day:'numeric', month:'short'});
-function weekRange(w){ const a = new Date(START); a.setDate(a.getDate()+7*w); const b = new Date(a); b.setDate(b.getDate()+6); return fmt(a)+' to '+fmt(b); }
-function noteText(n){ return n.replace(/ — /g, '. ').replace(/—/g, ', ').replace(/\.\. /g, '. ').replace(/\. ([a-z])/g, (m,c)=>'. '+c.toUpperCase()); }
+function dayDate(d){ const a = new Date(START); a.setDate(a.getDate()+d-1); return a.toLocaleDateString('en-GB', {weekday:'long', day:'numeric', month:'long'}); }
+function noteText(n){ return n.replace(/ — /g, '. ').replace(/—/g, ', ').replace(/\. ([a-z])/g, (m,c)=>'. '+c.toUpperCase()); }
 
-function status(track, w, p){
-  if(!track) return 'do';
-  const core = p.tier === 'core';
-  switch(track){
+function status(tr, day, kind, p){
+  if(kind === 'warmup') return (tr === 'F' || (me && me.notes.includes('bridge'))) ? 'do' : 'opt';
+  if(!tr) return 'do';
+  const core = kind === 'core';
+  if(kind === 'theory') return (tr === 'M' && day !== 7) ? 'opt' : 'do';
+  switch(tr){
     case 'P': return 'do';
     case 'S': return core ? 'do' : 'opt';
     case 'F': return core && p.diff !== 'Hard' ? 'do' : 'opt';
-    case 'D': return (w <= 3 || core) ? 'do' : 'opt';
-    case 'M': return ((w === 3 || w === 6) && core) ? 'do' : 'opt';
+    case 'D': return (day <= 4 || core) ? 'do' : 'opt';
+    case 'M': return ((day === 4 || day === 7) && core) ? 'do' : 'opt';
   }
 }
 
 function renderTracks(){
   const counts = {}; STUDENTS.forEach(s => counts[s.track] = (counts[s.track]||0)+1);
   document.querySelector('#trackTable tbody').innerHTML = Object.entries(TRACKS).map(([k,t]) =>
-    `<tr class="${me && me.track===k ? 'mine' : ''}"><td>${esc(t.name)}</td><td>${esc(t.text)}</td><td>${esc(t.hrs)}</td><td>${counts[k]||0}</td></tr>`).join('');
+    `<tr class="${me && me.track===k ? 'mine' : ''}"><td>${esc(t.name)}</td><td>${esc(t.text)}</td><td>${counts[k]||0}</td></tr>`).join('');
 }
 
 function renderMe(){
   const box = document.getElementById('me');
-  if(!me){ box.innerHTML = '<p class="small" style="margin:12px 0 0">Pick your name and the ladder below will mark what is required for you and what is optional.</p>'; return; }
-  const t = TRACKS[me.track];
-  const first = me.name.split(' ')[0];
+  if(!me){ box.innerHTML = '<p class="small" style="margin:12px 0 0">Pick your name and each day below will mark what is required for you and what is optional.</p>'; return; }
+  const t = TRACKS[me.track], first = me.name.split(' ')[0];
   const notes = me.notes.map(n => `<li>${esc(NOTES[n])}</li>`).join('');
-  box.innerHTML = `<div class="me"><h3>${esc(first)}, you are on the ${esc(t.name)} track</h3>
-    <p>${esc(t.text)}</p><p class="small">Expected load: ${esc(t.hrs)}.${me.notes.includes('bridge') ? ' Start with Week 0 on 30 November.' : ' Start with Week 1 on 7 December.'}</p>
+  box.innerHTML = `<div class="me"><h3>${esc(first)}, you are on the ${esc(t.name)} track</h3><p>${esc(t.text)}</p>
     ${notes ? `<p style="margin-top:12px;font-weight:600">Specifically for you</p><ul>${notes}</ul>` : ''}</div>`;
 }
 
-function setMe(s){
-  me = s; store.set('me', s ? s.enrol : null);
-  renderMe(); renderTracks(); renderWeek();
-}
+function setMe(s){ me = s; store.set('me', s ? s.enrol : null); renderMe(); renderTracks(); renderDay(); }
 
 function initFinder(){
-  const dl = document.getElementById('roster');
-  dl.innerHTML = STUDENTS.map(s => `<option value="${esc(s.name)} (${s.enrol})"></option>`).join('');
+  document.getElementById('roster').innerHTML = STUDENTS.map(s => `<option value="${esc(s.name)} (${s.enrol})"></option>`).join('');
   const inp = document.getElementById('who');
   if(me) inp.value = `${me.name} (${me.enrol})`;
   inp.addEventListener('input', () => {
-    const v = inp.value.trim().toLowerCase();
-    const m = v.match(/(\d{6})/);
+    const v = inp.value.trim().toLowerCase(), m = v.match(/(\d{6})/);
     let s = m ? STUDENTS.find(x => String(x.enrol) === m[1]) : null;
     if(!s){ const hits = STUDENTS.filter(x => x.name.toLowerCase() === v); if(hits.length === 1) s = hits[0]; }
     if(s) setMe(s);
@@ -485,104 +470,105 @@ function initFinder(){
 }
 
 function renderTabs(){
-  const tabs = [{w:0,l:'Week 0'}].concat(WEEKS.map(w => ({w:w.week, l:'Week '+w.week})));
-  document.getElementById('weekTabs').innerHTML = tabs.map(t =>
-    `<button role="tab" data-w="${t.w}" aria-selected="${t.w===curWeek}">${t.l}</button>`).join('');
-  document.querySelectorAll('#weekTabs button').forEach(b => b.onclick = () => {
-    curWeek = +b.dataset.w; store.set('week', curWeek); renderTabs(); renderWeek();
-    const nav = document.querySelector('.weeknav'); window.scrollTo({top: nav.offsetTop, behavior:'smooth'});
+  document.getElementById('dayTabs').innerHTML = DAYS.map(d =>
+    `<button role="tab" data-d="${d.day}" aria-selected="${d.day===curDay}">Day ${d.day}</button>`).join('');
+  document.querySelectorAll('#dayTabs button').forEach(b => b.onclick = () => {
+    curDay = +b.dataset.d; store.set('day', curDay); renderTabs(); renderDay();
+    window.scrollTo({top: document.querySelector('.weeknav').offsetTop, behavior:'smooth'});
   });
 }
 
-function decksHtml(ids, note){
-  if(!ids.length) return note ? `<p class="small">${esc(note)}</p>` : '';
-  return `<p style="margin:14px 0 0;font-weight:600">Data World slides for this week</p><ul class="decks">${ids.map(i => `<li><a href="${DW[i][1]}" target="_blank" rel="noopener">${esc(DW[i][0])}</a></li>`).join('')}</ul>${note ? `<p class="small" style="margin-top:6px">${esc(note)}</p>` : ''}`;
+function quizHtml(k){
+  const qs = quizFor(k); if(!qs.length) return '';
+  return `<div class="quiz"><h4>Quick check: ${esc(DW[k][0])}</h4>${qs.map((q,i) => `<div class="q"><div>${esc(q.q)}</div><div class="opts">${q.options.map((o,j) =>
+    `<button type="button" data-ans="${q.ans}" data-j="${j}">${esc(o)}</button>`).join('')}</div></div>`).join('')}</div>`;
 }
 
-function renderBridge(){
-  const b = BRIDGE, required = me && me.notes.includes('bridge');
-  let h = `<div class="weekhead"><div class="kicker">Week 0 &middot; ${weekRange(0)}</div><h2>The bridge</h2></div>
-    <p class="memo">${esc(b.lede)}</p>`;
-  if(me) h += `<div class="callout${required ? ' warn' : ''}">${required ? 'This week is required for you.' : 'You can skip this week. Do the day 6 check if you want to be sure.'}</div>`;
-  h += decksHtml(b.decks);
-  b.days.forEach(d => {
-    h += `<div class="day"><div class="dayhead"><strong>Day ${d.d} &middot; ${esc(d.t)}</strong><span>${d.m} min</span></div><div style="margin-top:10px">`;
-    d.items.forEach(([t,u], i) => {
-      const id = `b${d.d}-${i}`;
-      const label = u ? `<a href="${u}" target="_blank" rel="noopener">${esc(t)}</a>` : esc(t);
-      h += `<label class="prob${done.has(id)?' done':''}"><input type="checkbox" data-id="${id}"${done.has(id)?' checked':''}><span class="body">${label}</span></label>`;
+function deckHtml(D){
+  const sel = deckSel[D.day] || D.decks[0];
+  return `<div class="deckbar" role="group" aria-label="Decks">${D.decks.map(k =>
+      `<button type="button" data-deck="${k}" aria-pressed="${k===sel}">${esc(DW[k][0])}</button>`).join('')}</div>
+    <div class="frame"><iframe loading="lazy" src="${deckEmbed(sel)}" title="${esc(DW[sel][0])} slides" allowfullscreen allow="fullscreen"></iframe></div>
+    <div class="deckmeta"><span class="small">Use the arrows inside the slides to move through the deck.</span><a href="${deckView(sel)}" target="_blank" rel="noopener">Open ${esc(DW[sel][0])} in Canva</a></div>
+    ${quizHtml(sel)}`;
+}
+
+function probRow(p, st, tr){
+  const id = 'p'+p.n, isDone = done.has(id);
+  const meta = p.platform === 'LeetCode' ? `LeetCode ${p.lc} &middot; ${p.diff}` : esc(p.platform);
+  return `<label class="prob${st==='opt'?' opt':''}${isDone?' done':''}"><input type="checkbox" data-id="${id}"${isDone?' checked':''}>
+    <span class="num">${String(p.n).padStart(3,'0')}</span><span class="body"><a href="${esc(p.url)}" target="_blank" rel="noopener">${esc(p.title)}</a>
+    <span class="meta"> &middot; ${meta}</span>${st==='opt' && tr ? '<span class="tag">optional for you</span>' : ''}
+    ${p.note ? `<div class="note">${esc(noteText(p.note))}</div>` : ''}</span></label>`;
+}
+
+function requiredIds(D){
+  const tr = me ? me.track : null, ids = [];
+  (D.theory||[]).forEach((t,i) => { if(status(tr, D.day, 'theory') === 'do') ids.push(`t${D.day}-${i}`); });
+  ['warmup','core','extra'].forEach(kind => (D[kind]||[]).forEach(n => { if(status(tr, D.day, kind, PROBS[n]) === 'do') ids.push('p'+n); }));
+  return ids;
+}
+function progText(D){ const ids = requiredIds(D); return `${ids.filter(i=>done.has(i)).length} of ${ids.length} ${me ? 'required items' : 'items'} done today.`; }
+
+function renderDay(){
+  const D = DAYS[curDay-1], tr = me ? me.track : null;
+  let h = `<div class="weekhead"><div class="kicker">Day ${D.day} &middot; ${dayDate(D.day)}</div><h2>${esc(D.title)}</h2></div>
+    <p class="memo">${esc(D.why)}</p>`;
+
+  h += `<div class="step"><span class="n">1</span><h3>Data World slides</h3></div>
+    <p class="small">${D.decks.length > 1 ? `${D.decks.length} decks today. Go through them in order.` : 'One deck today.'}</p><div id="decks">${deckHtml(D)}</div>`;
+
+  h += `<div class="step"><span class="n">2</span><h3>Today's assignment</h3></div>
+    <p style="font-weight:600;margin-bottom:2px">Make sure you can explain</p><ul class="learn">${D.learn.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>
+    <p class="progress" id="prog">${progText(D)}</p>`;
+
+  if(D.theory){
+    h += `<div class="tier">Theory tasks</div>`;
+    D.theory.forEach(([t,where,mins], i) => {
+      const id = `t${D.day}-${i}`, st = status(tr, D.day, 'theory'), isDone = done.has(id);
+      h += `<label class="task${st==='opt'?' opt':''}${isDone?' done':''}"><input type="checkbox" data-id="${id}"${isDone?' checked':''}><span class="body"><span>${esc(t)}</span>
+        <span class="meta"> &middot; ${esc(where)} &middot; ${mins} min</span>${st==='opt' && tr ? '<span class="tag">optional for you</span>' : ''}</span></label>`;
     });
-    h += `</div></div>`;
-  });
-  return h;
-}
-
-function renderWeek(){
-  const panel = document.getElementById('weekPanel');
-  if(curWeek === 0){ panel.innerHTML = renderBridge(); bindChecks(); return; }
-  const w = WEEKS[curWeek-1], L = LADDER[curWeek-1], tr = me ? me.track : null;
-  const focusProduct = tr === 'P';
-  const focusService = tr === 'S' || tr === 'F';
-  let h = `<div class="weekhead"><div class="kicker">Week ${w.week} &middot; ${weekRange(w.week)} &middot; ${w.arc === 'SQL' ? 'SQL, for the online round' : 'Theory, for the interview'}</div><h2>${esc(w.title)}</h2></div>
-    <p class="memo">${esc(w.lede)}</p>${decksHtml(w.decks, w.deckNote)}`;
-
-  h += `<h3>Class ${w.week} &middot; 90 minutes</h3><div class="class">
-    <h4>Recap, 20 min</h4><ul>${w.recap.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>
-    <h4>Core teaching, 55 min</h4><ul>${w.core.map(([a,b])=>`<li><strong>${esc(a)}</strong>: ${esc(b)}</li>`).join('')}</ul>
-    <h4>Drill, 15 min, live and timed</h4><ul>${w.drill.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`;
-
-  h += `<h3>What you will be asked</h3><div class="asked">
-    <div class="${focusService?'focus':''}"><h4>Service companies ${focusService?'<span class="you">(your list)</span>':''}</h4><ol>${w.service.map(x=>`<li>${esc(x)}</li>`).join('')}</ol></div>
-    <div class="${focusProduct?'focus':''}"><h4>Product companies ${focusProduct?'<span class="you">(your list)</span>':''}</h4><ol>${w.product.map(x=>`<li>${esc(x)}</li>`).join('')}</ol></div></div>`;
-  if(tr === 'D') h += `<p class="small" style="margin-top:8px">Data and AIML track: prepare the service list fully, and the SQL questions from the product list.</p>`;
-
-  if(w.theory){
-    h += `<h3>Theory track</h3><p class="small">Same days as the ladder. Do the theory first, then the problems.${tr==='D' ? ' On your track, days 1, 2, 3 and 6 are the ones to prioritise.' : ''}${tr==='M' ? ' Optional for you unless an interview is coming up.' : ''}</p>
-      <div class="tablewrap"><table class="theory"><thead><tr><th>Day</th><th>Topic</th><th>Task</th><th>Time</th><th>Where</th></tr></thead><tbody>
-      ${w.theory.map(r=>`<tr><td>${r[0]}</td><td>${esc(r[1])}</td><td>${esc(r[2])}</td><td>${r[3]} min</td><td>${esc(r[4])}</td></tr>`).join('')}</tbody></table></div>`;
   }
+  if(D.warmup){
+    h += `<div class="tier">Warm-up: HackerRank basics</div><p class="small" style="margin-top:-2px">Required for the Foundations track and anyone told to start here. Others can skip straight to Core.</p>`;
+    D.warmup.forEach(n => h += probRow(PROBS[n], status(tr, D.day, 'warmup', PROBS[n]), tr));
+  }
+  h += `<div class="tier">${esc(D.coreLabel || 'Core: do these first')}</div>`;
+  D.core.forEach(n => h += probRow(PROBS[n], status(tr, D.day, 'core', PROBS[n]), tr));
+  h += `<div class="tier">Extra: when Core is done</div>`;
+  D.extra.forEach(n => h += probRow(PROBS[n], status(tr, D.day, 'extra', PROBS[n]), tr));
 
-  const all = L.days.flatMap(d => d.problems);
-  const req = all.filter(p => status(tr, w.week, p) === 'do');
-  const reqDone = req.filter(p => done.has('p'+p.n)).length;
-  h += `<h3>${w.week===6 ? 'Practice ladder: the Interview 15' : w.week>=4 ? 'Practice ladder: SQL maintenance' : 'Practice ladder'}</h3>`;
-  if(w.ladderNote) h += `<p class="small">${esc(w.ladderNote)}</p>`;
-  if(w.week===4 || w.week===5) h += `<p class="small">The SQL arc is over, so these are short maintenance sets to keep your speed up while the theory takes over.</p>`;
-  h += `<p class="progress" id="prog">${reqDone} of ${req.length} ${tr ? 'required problems' : 'problems'} done this week.</p>`;
+  const fp = tr === 'P', fs = tr === 'S' || tr === 'F';
+  h += `<div class="step"><span class="n">3</span><h3>What you will be asked</h3></div><div class="asked">
+    <div class="${fs?'focus':''}"><h4>Service companies ${fs?'<span class="you">(your list)</span>':''}</h4><ol>${D.service.map(x=>`<li>${esc(x)}</li>`).join('')}</ol></div>
+    <div class="${fp?'focus':''}"><h4>Product companies ${fp?'<span class="you">(your list)</span>':''}</h4><ol>${D.product.map(x=>`<li>${esc(x)}</li>`).join('')}</ol></div></div>`;
+  if(tr === 'D') h += `<p class="small" style="margin-top:8px">Data and AIML track: prepare the service list fully, and the SQL questions from the product list.</p>`;
+  if(D.day < 7) h += `<p class="small" style="margin-top:24px">Tomorrow: Day ${D.day+1}, ${esc(DAYS[D.day].title.toLowerCase())}.</p>`;
 
-  L.days.forEach(d => {
-    h += `<div class="day"><div class="dayhead"><strong>Day ${d.day} &middot; ${esc(d.title)}</strong><span>${d.mins} min</span></div>`;
-    let lastTier = null;
-    d.problems.forEach(p => {
-      if(p.tier !== lastTier){ h += `<div class="tier">${p.tier==='core' ? 'Core: do these first' : 'Extra volume: also free'}</div>`; lastTier = p.tier; }
-      const st = status(tr, w.week, p), id = 'p'+p.n, isDone = done.has(id);
-      const meta = p.platform === 'LeetCode' ? `LeetCode ${p.lc} &middot; ${p.diff}` : esc(p.platform);
-      h += `<label class="prob${st==='opt'?' opt':''}${isDone?' done':''}"><input type="checkbox" data-id="${id}"${isDone?' checked':''}>
-        <span class="num">${String(p.n).padStart(3,'0')}</span><span class="body"><a href="${esc(p.url)}" target="_blank" rel="noopener">${esc(p.title)}</a>
-        <span class="meta"> &middot; ${meta}</span>${st==='opt' && tr ? '<span class="tag">optional for you</span>' : ''}
-        ${p.note ? `<div class="note">${esc(noteText(p.note))}</div>` : ''}</span></label>`;
-    });
-    h += `</div>`;
-  });
-  if(w.week===6) h += `<div class="day"><div class="dayhead"><strong>Day 6 &middot; Peer mock interview</strong><span>75 min</span></div><p style="margin-top:10px">No new problems. A 45-minute SQL round, then a 30-minute theory viva, run by your partner from the question lists of all six weeks. Swap and repeat.</p></div>`;
-
-  h += `<div class="checkpoint"><h4>Day 7 &middot; Checkpoint ${String(w.week).padStart(2,'0')}</h4><p>${esc(w.checkpoint)}</p><p style="margin:0"><strong>${w.week===6 ? 'Done when' : 'Bring to Week '+(w.week+1)}:</strong> ${esc(w.carry.replace(/^Exit criterion: /,''))}</p></div>`;
-  panel.innerHTML = h;
-  bindChecks();
+  document.getElementById('dayPanel').innerHTML = h;
+  bind(D);
 }
 
-function bindChecks(){
-  document.querySelectorAll('#weekPanel input[type=checkbox]').forEach(cb => cb.onchange = () => {
-    const id = cb.dataset.id;
-    cb.checked ? done.add(id) : done.delete(id);
-    cb.closest('.prob').classList.toggle('done', cb.checked);
+function bind(D){
+  const panel = document.getElementById('dayPanel');
+  panel.querySelectorAll('input[type=checkbox]').forEach(cb => cb.onchange = () => {
+    cb.checked ? done.add(cb.dataset.id) : done.delete(cb.dataset.id);
+    cb.closest('label').classList.toggle('done', cb.checked);
     store.set('done', [...done]);
-    if(curWeek > 0){
-      const tr = me ? me.track : null;
-      const req = LADDER[curWeek-1].days.flatMap(d=>d.problems).filter(p => status(tr, curWeek, p)==='do');
-      document.getElementById('prog').textContent = `${req.filter(p=>done.has('p'+p.n)).length} of ${req.length} ${tr ? 'required problems' : 'problems'} done this week.`;
-    }
+    document.getElementById('prog').textContent = progText(D);
   });
+  const bindDecks = () => {
+    panel.querySelectorAll('.deckbar button').forEach(b => b.onclick = () => {
+      deckSel[D.day] = +b.dataset.deck; document.getElementById('decks').innerHTML = deckHtml(D); bindDecks();
+    });
+    panel.querySelectorAll('.quiz .opts button').forEach(b => b.onclick = () => {
+      const right = +b.dataset.j === +b.dataset.ans;
+      b.classList.add(right ? 'right' : 'wrong');
+      if(right) b.parentElement.querySelectorAll('button').forEach(x => x.disabled = true);
+    });
+  };
+  bindDecks();
 }
 
 function renderStatic(){
@@ -601,7 +587,7 @@ function renderStatic(){
   };
 })();
 
-renderTracks(); renderMe(); initFinder(); renderTabs(); renderWeek(); renderStatic();
+renderTracks(); renderMe(); initFinder(); renderTabs(); renderDay(); renderStatic();
 </script>
 </body>
 </html>
