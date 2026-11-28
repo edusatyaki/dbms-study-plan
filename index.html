@@ -127,6 +127,14 @@ ol.night li{margin-bottom:6px}
 .btn{border:1px solid var(--rule);background:var(--card);color:var(--ink);border-radius:8px;padding:9px 14px;font-size:14px}
 .btn.primary{background:var(--blue);border-color:var(--blue);color:#fff;font-weight:500}
 
+.labcard{margin-top:16px;border:1px solid var(--rule);border-left:4px solid var(--green);border-radius:var(--radius);background:var(--card);padding:14px 16px}
+.labcard h4{font-size:15px;margin-bottom:4px}
+.labcard p{margin:0 0 10px;font-size:14px;color:var(--muted)}
+.labcard .row{display:flex;gap:8px;flex-wrap:wrap}
+.labframe{margin-top:12px;height:78vh;min-height:560px;border:1px solid var(--rule);border-radius:var(--radius);overflow:hidden;background:#0b0d10}
+.labframe iframe{width:100%;height:100%;border:0;display:block}
+.btn.green{background:var(--green);border-color:var(--green);color:#fff;font-weight:500}
+
 /* ---------- right ---------- */
 .right h2{font-size:20px;margin:4px 0 4px}
 .prog{margin:12px 0 4px}
@@ -229,6 +237,20 @@ const DW = {
   14: ["14 Aggregation", "DAG5lQAWkwA/f4tO6lE3WHI56eQ7zYu33A"],
   15: ["15 Final Session", "DAG5zZWZ_i4/15f0EsxMki-pjqpD1Ak54Q"]
 };
+// MongoDB Atlas Shell Lab: browser mongosh practice, one chapter per Data World MongoDB deck.
+const LAB_BASE = "https://edusatyaki.github.io/MongoDB-Atlas-Shell-Lab/";
+const LAB = {
+  11: {ch: 1, title: "CRUD Operations", page: "index.html", qs: 18, mins: 40, core: true,
+       covers: "use, insertOne/Many, find, updateOne/Many, upsert, deleteOne/Many, drop, capped collections"},
+  12: {ch: 2, title: "Update & Query Operators", page: "chapter02.html", qs: 33, mins: 60, core: false,
+       covers: "comparison, logical, array and regex operators; $set, $unset, $inc, $push, $pull, positional updates"},
+  13: {ch: 3, title: "Embedding & Referencing", page: "chapter03.html", qs: 19, mins: 40, core: true,
+       covers: "embedded documents and arrays, dot notation, 1:1 / 1:few / 1:many / many:many, references, $lookup"},
+  14: {ch: 4, title: "Aggregation Pipeline", page: "chapter04.html", qs: 16, mins: 40, core: true,
+       covers: "$match, $count, $sort, $limit, $group with $sum/$avg/$min/$max, $lookup joins, with SQL equivalents"}
+};
+const labUrl = k => LAB_BASE + LAB[k].page + "#q1";
+
 const deckView = id => `https://www.canva.com/design/${DW[id][1]}/view`;
 const deckEmbed = id => `https://www.canva.com/design/${DW[id][1]}/view?embed`;
 
@@ -372,10 +394,10 @@ const DAYS = [
    service: ["Explain ACID with an example. Expect this one every single time.", "List the isolation levels and what each prevents.", "What is a deadlock and how do you avoid it?", "Clustered vs non-clustered index. Advantages and disadvantages of indexing."],
    product: ["Choose an isolation level for seat booking, then name what still breaks.", "Index on (a, b): does WHERE b = ? use it?", "This query takes 40s on 100M rows. Walk me through the plan.", "Why did the planner choose a sequential scan over your index?"]},
   {day: 7, title: "MongoDB, final session and the mock", decks: [10, 11, 12, 13, 14, 15],
-   why: "The last day closes the loop: enough MongoDB to answer SQL vs NoSQL with a reason, then the Interview 15 against the clock, then a mock with a partner.",
+   why: "The last day closes the loop: enough hands-on MongoDB to answer SQL vs NoSQL with a reason, then the Interview 15 against the clock, then a mock with a partner. The MongoDB practice runs in the Atlas Shell Lab, a mongosh simulator in the browser, so there is nothing to install.",
+   lab: [11, 12, 13, 14],
    learn: ["Documents vs rows; when to embed and when to reference", "insertOne, find, $set, $gt; a $match then $group pipeline", "SQL vs NoSQL as a choice with reasons, not a definition"],
    theory: [
-     ["Install MongoDB, insert ten documents, run one find with a filter and one $match + $group aggregation.", "MongoDB", 40],
      ["Solve the Interview 15 below in one sitting, timed. Aim for under 12 minutes per Medium.", "LeetCode, HackerRank", 120],
      ["Peer mock: 45-minute SQL round, then a 30-minute theory viva from the question lists of all seven days. Swap and repeat.", "Partner", 75],
      ["Write your one-page revision sheet by hand. This is what you reread before every interview.", "Paper", 30]],
@@ -388,6 +410,7 @@ const DAYS = [
 
 const PLATFORMS = [
   ["Data World", "Slides and quick checks", "The 15 module decks, each with a short knowledge check.", "https://satyakidas-sys.github.io/DBMS/"],
+  ["MongoDB Atlas Shell Lab", "MongoDB practice, Day 7", "A mongosh simulator in the browser: 86 questions across CRUD, operators, embedding and aggregation, checked by what your command does.", "https://edusatyaki.github.io/MongoDB-Atlas-Shell-Lab/"],
   ["LeetCode Database", "Main SQL practice", "The free problems in the database set are enough. Premium adds volume, not new patterns.", "https://leetcode.com/problemset/database/"],
   ["HackerRank SQL", "Volume and certification", "Good for join drills and the SQL (Intermediate) certificate, which several service recruiters recognise.", "https://www.hackerrank.com/domains/sql"],
   ["DataLemur", "Window functions, Day 4", "Questions from real FAANG and fintech rounds. The free tier is enough.", "https://datalemur.com/"],
@@ -432,6 +455,7 @@ function status(tr, day, kind, p){
   if(kind === 'warmup') return (tr === 'F' || (me && me.notes.includes('bridge'))) ? 'do' : 'opt';
   if(!tr) return 'do';
   if(kind === 'theory') return (tr === 'M' && day !== 7) ? 'opt' : 'do';
+  if(kind === 'lab') return p.core ? (tr === 'M' ? 'opt' : 'do') : ((tr === 'P' || tr === 'D') ? 'do' : 'opt');
   const core = kind === 'core';
   switch(tr){
     case 'P': return 'do';
@@ -444,6 +468,7 @@ function status(tr, day, kind, p){
 function requiredIds(D){
   const tr = me ? me.track : null, ids = [];
   (D.theory||[]).forEach((t,i) => { if(status(tr, D.day, 'theory') === 'do') ids.push(`t${D.day}-${i}`); });
+  (D.lab||[]).forEach(k => { if(status(tr, D.day, 'lab', LAB[k]) === 'do') ids.push('lab'+k); });
   ['warmup','core','extra'].forEach(kind => (D[kind]||[]).forEach(n => { if(status(tr, D.day, kind, PROBS[n]) === 'do') ids.push('p'+n); }));
   return ids;
 }
@@ -498,6 +523,16 @@ function quizHtml(k){
   return qs.map(q => `<div class="q"><div>${esc(q.q)}</div><div class="opts">${q.options.map((o,j) =>
     `<button type="button" data-ans="${q.ans}" data-j="${j}">${esc(o)}</button>`).join('')}</div></div>`).join('');
 }
+const labOpen = {};
+function labCard(k){
+  const L = LAB[k]; if(!L) return '';
+  return `<div class="labcard"><div class="kicker" style="color:var(--green)">Practise this deck</div>
+    <h4>Atlas Shell Lab, Chapter ${String(L.ch).padStart(2,'0')}: ${esc(L.title)}</h4>
+    <p>${L.qs} questions in a mongosh simulator, checked by what your command actually does. Covers ${esc(L.covers)}.</p>
+    <div class="row"><button type="button" class="btn green" data-lab="${k}">${labOpen[k] ? 'Hide the lab' : 'Open the lab here'}</button>
+    <a class="btn" href="${labUrl(k)}" target="_blank" rel="noopener">Open in a new tab</a></div>
+    ${labOpen[k] ? `<div class="labframe"><iframe src="${labUrl(k)}" title="Atlas Shell Lab chapter ${L.ch}" loading="lazy"></iframe></div>` : ''}</div>`;
+}
 function deckHtml(D){
   const sel = deckSel[D.day] || D.decks[0];
   return `<div class="deckbar" role="group" aria-label="Decks">${D.decks.map(k =>
@@ -505,6 +540,7 @@ function deckHtml(D){
     <div class="frame"><iframe loading="lazy" src="${deckEmbed(sel)}" title="${esc(DW[sel][0])} slides" allowfullscreen allow="fullscreen"></iframe></div>
     <div class="deckmeta"><span>Use the arrows inside the slides to move through the deck.</span><a href="${deckView(sel)}" target="_blank" rel="noopener">Open in Canva</a></div>
     <a class="jump" href="#right">Jump to today's assignment</a>
+    ${labCard(sel)}
     <div class="twocol">
       <div class="box quiz"><h4>Quick check: ${esc(DW[sel][0])}</h4>${quizHtml(sel)}</div>
       <div class="box"><h4>Make sure you can explain</h4><ul class="learn">${D.learn.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>
@@ -532,12 +568,23 @@ function bindDecks(D){
   mid.querySelectorAll('.deckbar button').forEach(b => b.onclick = () => {
     deckSel[D.day] = +b.dataset.deck; document.getElementById('decks').innerHTML = deckHtml(D); bindDecks(D);
   });
+  mid.querySelectorAll('[data-lab]').forEach(b => b.onclick = () => {
+    const k = +b.dataset.lab; labOpen[k] = !labOpen[k]; document.getElementById('decks').innerHTML = deckHtml(D); bindDecks(D);
+  });
   mid.querySelectorAll('.opts button').forEach(b => b.onclick = () => {
     const right = +b.dataset.j === +b.dataset.ans;
     b.classList.add(right ? 'right' : 'wrong');
     if(right) b.parentElement.querySelectorAll('button').forEach(x => x.disabled = true);
   });
 }
+
+.labcard{margin-top:16px;border:1px solid var(--rule);border-left:4px solid var(--green);border-radius:var(--radius);background:var(--card);padding:14px 16px}
+.labcard h4{font-size:15px;margin-bottom:4px}
+.labcard p{margin:0 0 10px;font-size:14px;color:var(--muted)}
+.labcard .row{display:flex;gap:8px;flex-wrap:wrap}
+.labframe{margin-top:12px;height:78vh;min-height:560px;border:1px solid var(--rule);border-radius:var(--radius);overflow:hidden;background:#0b0d10}
+.labframe iframe{width:100%;height:100%;border:0;display:block}
+.btn.green{background:var(--green);border-color:var(--green);color:#fff;font-weight:500}
 
 /* ---------- right ---------- */
 function probRow(p, st, tr){
@@ -560,6 +607,16 @@ function renderRight(D){
       const id = `t${D.day}-${i}`, st = status(tr, D.day, 'theory'), isDone = done.has(id);
       h += `<label class="item${st==='opt'?' opt':''}${isDone?' done':''}"><input type="checkbox" data-id="${id}"${isDone?' checked':''}><span class="body"><span class="title">${esc(t)}</span>
         <div class="meta">${esc(where)} &middot; ${mins} min${st==='opt' && tr ? '<span class="tag">optional for you</span>' : ''}</div></span></label>`;
+    });
+  }
+  if(D.lab){
+    h += `<div class="tier">MongoDB practice<span>Atlas Shell Lab</span></div><p class="hint">Do the chapter after its deck in the middle panel. Tick it once you have answered every question in it.</p>`;
+    D.lab.forEach(k => {
+      const L = LAB[k], id = 'lab'+k, st = status(tr, D.day, 'lab', L), isDone = done.has(id);
+      h += `<label class="item${st==='opt'?' opt':''}${isDone?' done':''}"><input type="checkbox" data-id="${id}"${isDone?' checked':''}>
+        <span class="num">Ch${L.ch}</span><span class="body"><a class="title" href="${labUrl(k)}" target="_blank" rel="noopener">${esc(L.title)}</a>
+        <div class="meta">${L.qs} questions &middot; about ${L.mins} min${st==='opt' && tr ? '<span class="tag">optional for you</span>' : ''}</div>
+        <div class="note">Goes with deck ${esc(DW[k][0])}. ${esc(L.covers.charAt(0).toUpperCase()+L.covers.slice(1))}.</div></span></label>`;
     });
   }
   if(D.warmup){
