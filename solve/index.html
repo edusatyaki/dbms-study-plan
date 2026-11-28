@@ -7,47 +7,61 @@
 <meta name="description" content="112 SQL and MongoDB placement questions, each with a step-by-step way to think it through before you see the query.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Mona+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Mona+Sans:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
+/* Newton School look: Mona Sans headings, Inter body, ink #16191D, blue #0673F9, amber eyebrow, dark top bar */
 :root{
-  --bg:#f6f7f9; --card:#ffffff; --ink:#16191D; --muted:#5b6370; --faint:#8a919c; --rule:#e2e5ea;
-  --blue:#0673F9; --blue-soft:#e8f1ff; --amber:#F5A623; --amber-soft:#fff4e0; --amber-ink:#8a5a00;
-  --ok:#1f8a4c; --ok-soft:#e6f5ec; --bad:#c0392b; --bad-soft:#fdecea; --code:#f2f4f7; --on-blue:#fff;
-  --easy:#1f8a4c; --med:#b7791f; --hard:#c0392b;
+  --bg:#f6f7f9; --card:#ffffff; --ink:#16191d; --muted:#5b6470; --faint:#8c95a6; --rule:#e1e5ea; --field:#c9cfd9;
+  --blue:#0673f9; --blue-hover:#005ed1; --blue-soft:#e5f1ff; --blue-line:#b8d7ff; --hl:#61a8ff;
+  --amber:#f59700; --amber-soft:#fff4e0; --amber-ink:#a35c00;
+  --ok:#007a51; --ok-soft:#d9fced; --bad:#d22d3a; --bad-soft:#ffe5e7; --purple:#6138d3; --purple-soft:#ece3fb;
+  --code:#f3f5f8; --on-blue:#fff; --bar:#0b0c0e; --bar-ink:#ffffff; --bar-muted:#b2b9c7; --bar-line:#24272d;
+  --easy:#007a51; --med:#d17300; --hard:#d22d3a;
 }
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
-  --bg:#111316; --card:#1a1d21; --ink:#e9eaec; --muted:#a4abb5; --faint:#7c838d; --rule:#2d3137;
-  --blue:#5aa2ff; --blue-soft:#17263b; --amber:#f5b54a; --amber-soft:#2b2312; --amber-ink:#f5c26b;
-  --ok:#5cc68a; --ok-soft:#13281c; --bad:#ef7a6c; --bad-soft:#2e1714; --code:#22262b; --on-blue:#0b1220;
-  --easy:#5cc68a; --med:#e0a94a; --hard:#ef7a6c; color-scheme:dark}}
+  --bg:#0b0c0e; --card:#16191d; --ink:#eef0f3; --muted:#b2b9c7; --faint:#8c95a6; --rule:#2a2e35; --field:#3a3f47;
+  --blue:#3d8dff; --blue-hover:#61a8ff; --blue-soft:#0f2340; --blue-line:#1f4a85; --hl:#61a8ff;
+  --amber:#f5a623; --amber-soft:#2b2108; --amber-ink:#f5b54a;
+  --ok:#3ccf91; --ok-soft:#0d2a1f; --bad:#ff6b76; --bad-soft:#33161a; --purple:#a98bf5; --purple-soft:#241a3d;
+  --code:#1f2329; --on-blue:#fff; --bar:#000000; --bar-line:#1f2227;
+  --easy:#3ccf91; --med:#f5a623; --hard:#ff6b76; color-scheme:dark}}
 :root[data-theme="dark"]{
-  --bg:#111316; --card:#1a1d21; --ink:#e9eaec; --muted:#a4abb5; --faint:#7c838d; --rule:#2d3137;
-  --blue:#5aa2ff; --blue-soft:#17263b; --amber:#f5b54a; --amber-soft:#2b2312; --amber-ink:#f5c26b;
-  --ok:#5cc68a; --ok-soft:#13281c; --bad:#ef7a6c; --bad-soft:#2e1714; --code:#22262b; --on-blue:#0b1220;
-  --easy:#5cc68a; --med:#e0a94a; --hard:#ef7a6c; color-scheme:dark}
+  --bg:#0b0c0e; --card:#16191d; --ink:#eef0f3; --muted:#b2b9c7; --faint:#8c95a6; --rule:#2a2e35; --field:#3a3f47;
+  --blue:#3d8dff; --blue-hover:#61a8ff; --blue-soft:#0f2340; --blue-line:#1f4a85; --hl:#61a8ff;
+  --amber:#f5a623; --amber-soft:#2b2108; --amber-ink:#f5b54a;
+  --ok:#3ccf91; --ok-soft:#0d2a1f; --bad:#ff6b76; --bad-soft:#33161a; --purple:#a98bf5; --purple-soft:#241a3d;
+  --code:#1f2329; --on-blue:#fff; --bar:#000000; --bar-line:#1f2227;
+  --easy:#3ccf91; --med:#f5a623; --hard:#ff6b76; color-scheme:dark}
 *{box-sizing:border-box}
 html,body{height:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 "Mona Sans",system-ui,-apple-system,sans-serif}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 "Inter",system-ui,-apple-system,sans-serif}
+h1,h2,h3,h4,.brand b,.btn,.dayhead,.it .t,.node,.stat b,.eyebrow{font-family:"Mona Sans",system-ui,sans-serif}
+h1,h2,h3{letter-spacing:.25px}
 button{font:inherit;cursor:pointer;color:inherit}
 code,pre,.mono{font-family:"JetBrains Mono",ui-monospace,Menlo,monospace}
 a{color:var(--blue)}
+.eyebrow{font-size:12px;font-weight:600;letter-spacing:1.6px;text-transform:uppercase;color:var(--amber)}
+.hlw{color:var(--hl)}
 
-/* top bar */
-.top{display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding:10px 18px;background:var(--card);border-bottom:1px solid var(--rule);position:sticky;top:0;z-index:10}
-.brand{display:flex;flex-direction:column;line-height:1.2;margin-right:auto;min-width:0}
-.brand b{font-size:17px;font-weight:700}
-.brand span{font-size:12px;color:var(--muted)}
+/* top bar: dark, like newtonschool.co */
+.top{display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding:12px 24px;background:var(--bar);color:var(--bar-ink);border-bottom:1px solid var(--bar-line);position:sticky;top:0;z-index:10}
+.brand{display:flex;flex-direction:column;line-height:1.25;margin-right:auto;min-width:0}
+.brand .eyebrow{font-size:11px;letter-spacing:1.4px;margin-bottom:2px}
+.brand b{font-size:20px;font-weight:700;color:#fff}
+.brand span.sub{font-size:12.5px;color:var(--bar-muted)}
 .stats{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-.stat{border:1px solid var(--rule);border-radius:8px;padding:4px 10px;font-size:13px;color:var(--muted);white-space:nowrap}
-.stat b{color:var(--ink);font-weight:600}
-.stat.xp b{color:var(--amber-ink)}
-.lvlbar{width:90px;height:6px;border-radius:9px;background:var(--rule);overflow:hidden;display:inline-block;vertical-align:middle;margin-left:6px}
-.lvlbar i{display:block;height:100%;background:var(--amber)}
-.ghost{border:1px solid var(--rule);background:transparent;border-radius:8px;padding:5px 10px;font-size:13px}
+.stat{border:1px solid var(--bar-line);background:#16191d;border-radius:8px;padding:6px 12px;font-size:13px;color:var(--bar-muted);white-space:nowrap}
+.stat b{color:#fff;font-weight:600}
+.stat.xp b{color:#f5a623}
+.lvlbar{width:90px;height:6px;border-radius:9px;background:#2a2e35;overflow:hidden;display:inline-block;vertical-align:middle;margin-left:8px}
+.lvlbar i{display:block;height:100%;background:#f5a623}
+.ghost{border:1px solid var(--rule);background:var(--card);color:var(--ink);border-radius:8px;padding:6px 12px;font-size:13px;font-weight:600}
 .ghost:hover{border-color:var(--blue);color:var(--blue)}
+.top .ghost{background:#fff;color:#16191d;border-color:#fff}
+.top .ghost:hover{background:#e5f1ff;color:#0673f9}
 
 /* layout */
-.app{display:grid;grid-template-columns:300px minmax(0,1fr) minmax(0,440px);height:calc(100vh - 59px)}
+.app{display:grid;grid-template-columns:300px minmax(0,1fr) minmax(0,440px);height:calc(100vh - 71px)}
 .app>section{overflow:auto;min-width:0}
 .left{background:var(--card);border-right:1px solid var(--rule);display:flex;flex-direction:column}
 .mid{padding:22px 26px 60px}
@@ -140,19 +154,58 @@ pre code{background:none;padding:0}
 .shake{animation:shake .25s 2}
 .tabs{display:none}
 
+/* Newton School components */
+.filters input,.filters select{background:var(--card);border:1px solid var(--field);padding:8px 12px;font-family:"Inter",sans-serif}
+.filters input:focus,.filters select:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 3px var(--blue-soft)}
+.dayhead{color:var(--amber);letter-spacing:1.4px;font-size:11.5px}
+.it{border-radius:0}
+.it.on{background:var(--blue-soft);border-left-color:var(--blue)}
+.it.on .t{color:var(--blue)}
+.qhead .id{font-family:"Mona Sans",sans-serif;font-size:12px;font-weight:600;letter-spacing:1.4px;text-transform:uppercase;color:var(--amber)}
+.qhead h1{font-size:30px;font-weight:700;line-height:1.2;margin:6px 0 12px}
+.chip{border-radius:99px;border:0;background:var(--code);color:var(--muted);padding:3px 10px;font-weight:500}
+.chip.k{background:var(--blue-soft);color:var(--blue)}
+.chip.Easy{background:var(--ok-soft)}.chip.Medium{background:var(--amber-soft)}.chip.Hard{background:var(--bad-soft)}
+.card{border-radius:12px;border:1px solid var(--rule);padding:20px 24px}
+.card h2{font-size:17px;font-weight:600}
+.card.ai{background:var(--amber-soft);border-color:#f3e7d0}
+.right .rhead h2{font-size:22px;font-weight:700}
+.step{border-radius:12px;background:var(--bg);border-color:var(--rule)}
+.step.active{border:1px solid var(--blue-line);background:var(--card);box-shadow:0 8px 24px rgba(6,115,249,.08)}
+.step .sn{font-family:"Mona Sans",sans-serif;font-size:11.5px;font-weight:600;letter-spacing:1.4px;text-transform:uppercase;color:var(--amber)}
+.step h3{font-size:18px;font-weight:600}
+.opt{border-radius:8px;border-color:var(--rule);padding:10px 14px}
+.opt .lt{width:22px;height:22px;border-radius:6px;background:var(--code);display:inline-flex;align-items:center;justify-content:center;font-size:12px;font-family:"Mona Sans",sans-serif}
+.opt:hover:not(:disabled){border-color:var(--blue);background:var(--blue-soft)}
+.opt.right .lt{background:var(--ok);color:#fff}
+.opt.wrong .lt{background:var(--bad);color:#fff}
+.note{border-left-color:var(--ok)}
+.btn{background:var(--blue);border:1px solid var(--blue);color:#fff;border-radius:8px;padding:11px 22px;font-size:14px;font-weight:600}
+.btn:hover{background:var(--blue-hover);border-color:var(--blue-hover)}
+.btn.alt{background:var(--card);color:var(--ink);border:1px solid var(--rule)}
+.btn.alt:hover{border-color:var(--blue);color:var(--blue);background:var(--card)}
+.node{font-family:"Mona Sans",sans-serif}
+.node.cur{box-shadow:0 0 0 4px var(--blue-soft)}
+.final{border:1px solid var(--rule);border-top:4px solid var(--ok);border-radius:12px}
+.trap{background:var(--amber-soft);border:1px solid #f3e7d0;border-radius:8px}
+.locked{border-radius:12px}
+.tabs button[aria-pressed="true"]{background:var(--blue);border-color:var(--blue);color:#fff}
+
 /* small screens */
 @media (max-width:1180px){
   .app{grid-template-columns:270px minmax(0,1fr)}
   .right{grid-column:2;border-left:0;border-top:1px solid var(--rule)}
   .app{height:auto}
   .app>section{overflow:visible}
-  .left{position:sticky;top:59px;height:calc(100vh - 59px);overflow:auto;grid-row:span 2}
+  .left{position:sticky;top:71px;height:calc(100vh - 71px);overflow:auto;grid-row:span 2}
 }
 @media (max-width:760px){
   .top{padding:8px 16px;position:static;gap:8px}
   .brand{width:100%}
   .brand b{font-size:15px}
-  .brand span{display:none}
+  .brand .sub{display:none}
+  .brand b{font-size:18px}
+  .stat{background:#16191d}
   .stats{flex:1;gap:5px}
   .stat{padding:3px 7px;font-size:12px}
   .lvlbar{display:none}
@@ -167,7 +220,7 @@ pre code{background:none;padding:0}
   .right{padding:16px}
   .tabs{display:flex;gap:6px;padding:10px 16px;position:sticky;top:0;background:var(--bg);z-index:5;border-bottom:1px solid var(--rule)}
   .tabs button{flex:1;border:1px solid var(--rule);background:var(--card);border-radius:8px;padding:8px}
-  .tabs button[aria-pressed="true"]{border-color:var(--blue);color:var(--blue);font-weight:600}
+  .tabs button[aria-pressed="true"]{border-color:var(--blue);background:var(--blue);color:#fff;font-weight:600}
   body.show-think .mid{display:none}
   body:not(.show-think) .right{display:none}
   .card{padding:14px}
@@ -278,7 +331,7 @@ if(!cur) cur=Q[0];
 var root=document.getElementById('root');
 root.innerHTML =
  '<header class="top">'+
-   '<div class="brand"><b>DBMS Solve Path</b><span>Satyaki Das &middot; 112 SQL and MongoDB placement questions, one way of thinking at a time</span></div>'+
+   '<div class="brand"><span class="eyebrow">RU23 placement prep &middot; Satyaki Das</span><b>DBMS Solve <span class="hlw">Path</span></b><span class="sub">112 SQL and MongoDB questions, one way of thinking at a time</span></div>'+
    '<div class="stats" id="stats"></div>'+
    '<button class="ghost" id="themeBtn" type="button" aria-label="Toggle colour theme">Theme</button>'+
  '</header>'+
@@ -396,7 +449,7 @@ function open(q){
   renderList(); renderMid(); renderRight();
   document.getElementById('mid').scrollTop=0; document.getElementById('right').scrollTop=0;
   if(window.innerWidth<=760){ document.body.classList.remove('show-list'); var lb=document.getElementById('listBtn'); if(lb) lb.textContent='Show the full list'; }
-  if(window.innerWidth<=1180){ var tb=document.getElementById(window.innerWidth<=760?'tabs':'mid'); window.scrollTo(0, tb.getBoundingClientRect().top + window.scrollY - (window.innerWidth<=760?0:59)); }
+  if(window.innerWidth<=1180){ var tb=document.getElementById(window.innerWidth<=760?'tabs':'mid'); window.scrollTo(0, tb.getBoundingClientRect().top + window.scrollY - (window.innerWidth<=760?0:71)); }
   setTab('q');
 }
 
