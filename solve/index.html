@@ -191,8 +191,32 @@ pre code{background:none;padding:0}
 .locked{border-radius:12px}
 .tabs button[aria-pressed="true"]{background:var(--blue);border-color:var(--blue);color:#fff}
 
+/* full screen and focus views */
+.ptools{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end;margin:-6px 0 10px}
+.ptools .ghost,.rhead .ghost{display:inline-flex;align-items:center;gap:6px}
+.ico{width:14px;height:14px;flex:none}
+.top .ghost{display:inline-flex;align-items:center;gap:6px}
+body.hide-list .app{grid-template-columns:minmax(0,1fr) minmax(0,480px)}
+body.hide-list .left{display:none}
+body.solo-q .app,body.solo-t .app{grid-template-columns:minmax(0,1fr)}
+body.solo-q .left,body.solo-q .right,body.solo-t .left,body.solo-t .mid{display:none}
+body.solo-q .mid>*{max-width:1100px;margin-left:auto;margin-right:auto}
+body.solo-q .mid .card{max-width:1100px}
+body.solo-q .mid pre{font-size:13.5px}
+body.solo-t .right{border-left:0;background:var(--bg)}
+body.solo-t .right>*{max-width:780px;margin-left:auto;margin-right:auto}
+body.solo-t .right .opt{font-size:15px;padding:12px 16px}
+body.solo-t .right .step h3{font-size:20px}
+.peek{display:none}
+body.solo-t .peek{display:block;max-width:780px;margin:0 auto 14px;background:var(--card);border:1px solid var(--rule);border-radius:12px;padding:12px 16px}
+body.solo-t .peek summary{cursor:pointer;font-weight:600;font-family:"Mona Sans",sans-serif}
+body.solo-t .peek .md{margin-top:10px;max-height:55vh;overflow:auto}
+:fullscreen .app,:-webkit-full-screen .app{height:calc(100vh - 71px)}
+
 /* small screens */
 @media (max-width:1180px){
+  body.hide-list .app{grid-template-columns:minmax(0,1fr)}
+  body.hide-list .right{grid-column:1}
   .app{grid-template-columns:270px minmax(0,1fr)}
   .right{grid-column:2;border-left:0;border-top:1px solid var(--rule)}
   .app{height:auto}
@@ -200,6 +224,12 @@ pre code{background:none;padding:0}
   .left{position:sticky;top:71px;height:calc(100vh - 71px);overflow:auto;grid-row:span 2}
 }
 @media (max-width:760px){
+  .ptools,.rhead .focusBtn{display:none !important}
+  body.solo-q .app,body.solo-t .app,body.hide-list .app{display:block}
+  body.solo-q .left,body.solo-t .left,body.hide-list .left{display:block}
+  body.solo-q .right,body.solo-t .mid{display:block}
+  body.solo-t .peek{display:none}
+  .top .fsLabel{display:none}
   .top{padding:8px 16px;position:static;gap:8px}
   .brand{width:100%}
   .brand b{font-size:15px}
@@ -328,11 +358,20 @@ try { var last=localStorage.getItem(STORE_KEY+':last'); if(last && BYID[last]) c
 var hashId = decodeURIComponent((location.hash||'').slice(1)); if(BYID[hashId]) cur=BYID[hashId];
 if(!cur) cur=Q[0];
 
+var SV='<svg class="ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">';
+var ICON={
+  full:SV+'<path d="M2 6V2h4M10 2h4v4M14 10v4h-4M6 14H2v-4"/></svg>',
+  exit:SV+'<path d="M6 2v4H2M14 6h-4V2M10 14v-4h4M2 10h4v4"/></svg>',
+  list:SV+'<path d="M2 3h12M2 8h12M2 13h12"/></svg>',
+  think:SV+'<circle cx="8" cy="7" r="4.5"/><path d="M6.5 13.5h3"/></svg>',
+  q:SV+'<rect x="2.5" y="2" width="11" height="12" rx="1.5"/><path d="M5 6h6M5 9h6"/></svg>'
+};
 var root=document.getElementById('root');
 root.innerHTML =
  '<header class="top">'+
    '<div class="brand"><span class="eyebrow">RU23 placement prep &middot; Satyaki Das</span><b>DBMS Solve <span class="hlw">Path</span></b><span class="sub">112 SQL and MongoDB questions, one way of thinking at a time</span></div>'+
    '<div class="stats" id="stats"></div>'+
+   '<button class="ghost" id="fsBtn" type="button" title="Full screen (F)">'+ICON.full+'<span class="fsLabel">Full screen</span></button>'+
    '<button class="ghost" id="themeBtn" type="button" aria-label="Toggle colour theme">Theme</button>'+
  '</header>'+
  '<div class="tabs" id="tabs"><button type="button" data-v="q" aria-pressed="true">Question</button><button type="button" data-v="t" aria-pressed="false">Way to think</button></div>'+
@@ -354,6 +393,45 @@ root.innerHTML =
    '<section class="mid" id="mid" aria-label="Question"></section>'+
    '<section class="right" id="right" aria-label="Way to think"></section>'+
  '</div>';
+
+// ---- full screen + focus views ----
+function fsEl(){ return document.fullscreenElement || document.webkitFullscreenElement; }
+function fsToggle(){
+  var d=document.documentElement;
+  if(fsEl()){ (document.exitFullscreen||document.webkitExitFullscreen).call(document); }
+  else if(d.requestFullscreen){ d.requestFullscreen().catch(function(){ toast('Full screen is blocked in this browser'); }); }
+  else if(d.webkitRequestFullscreen){ d.webkitRequestFullscreen(); }
+  else toast('Full screen is not supported here. Use the focus buttons instead.');
+}
+function fsSync(){ var b=document.getElementById('fsBtn'); if(!b) return; var on=!!fsEl(); b.innerHTML=(on?ICON.exit:ICON.full)+'<span class="fsLabel">'+(on?'Exit full screen':'Full screen')+'</span>'; }
+document.addEventListener('fullscreenchange',fsSync); document.addEventListener('webkitfullscreenchange',fsSync);
+document.getElementById('fsBtn').onclick=fsToggle;
+if(!(document.fullscreenEnabled||document.webkitFullscreenEnabled)) document.getElementById('fsBtn').style.display='none';
+var VIEW='all'; try{ VIEW=localStorage.getItem(STORE_KEY+':view')||'all'; }catch(e){}
+function setView(v){
+  VIEW=v; document.body.classList.remove('hide-list','solo-q','solo-t');
+  if(v!=='all') document.body.classList.add(v);
+  try{ localStorage.setItem(STORE_KEY+':view',v); }catch(e){}
+  renderMid(); renderRight();
+}
+document.addEventListener('keydown',function(e){
+  var tag=(e.target.tagName||'').toLowerCase(); if(tag==='input'||tag==='select'||tag==='textarea'||e.metaKey||e.ctrlKey||e.altKey) return;
+  if(e.key==='f'||e.key==='F'){ e.preventDefault(); fsToggle(); }
+  else if(e.key==='q'||e.key==='Q'){ setView(VIEW==='solo-q'?'all':'solo-q'); }
+  else if(e.key==='t'||e.key==='T'){ setView(VIEW==='solo-t'?'all':'solo-t'); }
+  else if(e.key==='l'||e.key==='L'){ setView(VIEW==='hide-list'?'all':'hide-list'); }
+  else if(e.key==='Escape' && VIEW!=='all' && !fsEl()){ setView('all'); }
+});
+document.addEventListener('click',function(e){ var b=e.target.closest('[data-view]'); if(b) setView(b.getAttribute('data-view')); });
+function midTools(){
+  if(VIEW==='solo-q') return '<div class="ptools"><button type="button" class="ghost" data-view="solo-t" title="T">'+ICON.think+'Switch to Way to think</button><button type="button" class="ghost" data-view="all" title="Esc">'+ICON.exit+'All panels</button></div>';
+  return '<div class="ptools">'+(VIEW==='hide-list'?'<button type="button" class="ghost" data-view="all" title="L">'+ICON.list+'Show list</button>':'<button type="button" class="ghost" data-view="hide-list" title="L">'+ICON.list+'Hide list</button>')+
+    '<button type="button" class="ghost" data-view="solo-q" title="Q">'+ICON.full+'Question full width</button></div>';
+}
+function rightTools(){
+  if(VIEW==='solo-t') return '<button type="button" class="ghost focusBtn" data-view="solo-q" title="Q">'+ICON.q+'Question</button><button type="button" class="ghost focusBtn" data-view="all" title="Esc">'+ICON.exit+'All panels</button>';
+  return '<button type="button" class="ghost focusBtn" data-view="solo-t" title="T">'+ICON.full+'Focus</button>';
+}
 
 // theme toggle
 (function(){
@@ -455,6 +533,7 @@ function open(q){
 
 function renderMid(){
   var q=cur, h='';
+  h+=midTools();
   h+='<div class="qhead"><div class="id mono">'+q.id+' &middot; Day '+q.day+'</div><h1>'+esc(title(q))+'</h1>'+
      '<div class="chips"><span class="chip k">'+q.kind+'</span><span class="chip '+q.diff+'">'+q.diff+'</span><span class="chip">'+q.minutes+' min</span><span class="chip">Pattern: '+esc(q.pattern)+'</span>'+
      q.topics.map(function(t){return '<span class="chip">'+esc(t)+'</span>';}).join('')+'</div></div>';
@@ -485,7 +564,8 @@ function noteHtml(step){
 
 function renderRight(){
   var q=cur, s=qs(q.id), n=q.steps.length, h='';
-  h+='<div class="rhead"><h2>Way to think</h2><button type="button" class="ghost" id="resetQ">Start over</button></div>';
+  h+='<div class="rhead"><h2>Way to think</h2><span style="display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end">'+rightTools()+'<button type="button" class="ghost" id="resetQ">Start over</button></span></div>';
+  h+='<details class="peek"><summary>Read the question again: '+esc(title(q))+'</summary><div class="md">'+md(q.desc)+'</div><div class="lbl">Expected output on the sample data</div><pre>'+esc(q.sample_out)+'</pre></details>';
   h+='<p class="intro">Work through '+n+' checkpoints. At each one, pick what you would do next. A right first pick earns 10 XP, a right second pick 5 XP. Finish every checkpoint to unlock the full answer and a 20 XP bonus.</p>';
   // path
   h+='<div class="path">';
@@ -564,6 +644,7 @@ function finish(){
     toast(lvAfter>lvBefore? 'Level up: '+LEVEL_NAMES[lvAfter] : 'Question solved. +20 XP bonus.'); }
 }
 
+if(VIEW!=='all') document.body.classList.add(VIEW);
 renderList(); renderMid(); renderRight();
 var on=document.querySelector('.it.on'), lp=document.querySelector('.left');
 if(on && lp && window.innerWidth>1180) lp.scrollTop = on.offsetTop - lp.clientHeight/2;
